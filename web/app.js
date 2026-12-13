@@ -67,7 +67,7 @@ function show(r){
   $('levels').replaceChildren(...levels);
   sources('headlines',e.items);sources('links',e.links);
   list('newsWarnings',e.warnings);
-  showAi(r.ai);$('report').hidden=false;
+  showAi(r.ai);$('report').hidden=false;window.dispatchEvent(new CustomEvent('jjzs-report',{detail:r}));
 }
 let active,current;
 async function search(withAi=false){

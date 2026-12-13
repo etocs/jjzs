@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>星悦夕 · 基金与股票复盘</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/watchlist.css"><script src="/app.js" defer></script><script src="/watchlist.js" defer></script><link rel="stylesheet" href="/holdings.css"><script type="module" src="/holdings.js"></script></head>
+<title>星悦夕 · 基金与股票复盘</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/watchlist.css"><script src="/app.js" defer></script><script src="/watchlist.js" defer></script><script src="/stock-lab.js" defer></script><link rel="stylesheet" href="/holdings.css"><script type="module" src="/holdings.js"></script></head>
 <body>
 <header class="mast"><div><span class="mark">XY</span><strong>星悦夕</strong><span class="muted mid">市场观测台</span></div><a href="/portfolio.html" class="portfolio">打开原持仓工具 ↗</a></header>
 <main>
@@ -23,6 +23,13 @@
 </section>
 <section class="hero"><p class="kicker">FUND / A-SHARES</p><h1>先看证据，再看趋势</h1><p class="deck">查基金净值与 A 股收盘，比较近期走势、观察区间与公开资讯。行情与模型观点分开显示。</p>
 <form id="search"><label>类型<select id="kind"><option value="fund">公募基金</option><option value="stock">A 股</option></select></label><label class="input">证券代码<input name="code" id="code" pattern="[0-9]{6}" inputmode="numeric" maxlength="6" value="110022" required autocomplete="off"></label><button type="submit">查看复盘</button></form>
+<form id="stock-lookup">
+    <label>沪深股票名称／代码搜索<input id="stock-keyword" maxlength="24" placeholder="如 茅台" autocomplete="off"></label><button class="secondary" type="submit">搜索股票</button>
+  </form><div id="stock-lookup-results" class="examples" role="status"></div>
+  <form id="stock-batch">
+    <label>自选批量复盘（最多 8 只沪深股票）<input id="stock-batch-codes" maxlength="70" placeholder="600519, 000001"></label>
+    <button class="secondary" type="submit">逐只查看</button>
+  </form><div id="stock-batch-results" class="examples" role="status"></div>
 <div class="examples" aria-label="常用示例"><button type="button" data-kind="fund" data-code="110022">110022 基金</button><button type="button" data-kind="stock" data-code="600519">600519 A 股</button><button type="button" data-kind="stock" data-code="000001">000001 A 股</button></div>
 </section>
 <section id="watchlist"></section>
@@ -31,7 +38,13 @@
 <article class="panel market"><header class="split"><div><div class="kicker" id="ticker"></div><h2 id="name"></h2></div><div class="quote"><strong id="price"></strong><small id="basis"></small></div></header>
 <div id="chart"></div><p id="provenance" class="small"></p>
 </article>
-<div class="grid">
+<article id="stock-lab" class="panel market" hidden>
+  <p class="kicker">A-SHARES / TECHNICAL</p><h2>股票技术工作台</h2>
+  <h3>前复权 K 线</h3><div id="stock-candles" class="stock-graph"></div><p class="small">圆点：已确认局部峰谷；色带：最近三段重叠区（仅在有数据时显示）。</p>
+  <h3>近期分时</h3><div id="stock-minute" class="stock-graph"></div><div id="stock-benchmark"></div>
+  <h3>趋势、突破、量价与结构</h3><div id="stock-indicators"></div>
+  <p class="small">量价不是主动资金净流入。无可核对财报、市场宽度或机构持仓时不打完整 CAN SLIM 分。结构图形不是买卖指令。</p>
+</article><div class="grid">
 <article class="panel"><p class="kicker">01 / 走势</p><h2 id="trend">走势与情景</h2><p id="analysis"></p><div id="metrics" class="metrics"></div><p id="scenario" class="notice"></p><ul id="warnings" class="messages"></ul></article>
 <article class="panel"><p class="kicker">02 / 条件</p><h2>关注区间</h2><p class="small">不预测最佳成交点。区间需满足触发条件，过期或样本不足不展示。</p><div id="decisions"></div><div id="levels"></div></article>
 <article class="panel"><p class="kicker">03 / 复盘</p><h2>AI 摘要</h2><p id="aiState" class="small"></p><div id="aiBody"></div><button id="AI" type="button" class="secondary">生成 AI 摘要</button><p class="small">AI 只参考已取得的公开资讯标题与行情摘要，可能有误。它不生成价格或买卖区间。</p></article>
