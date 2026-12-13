@@ -50,7 +50,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
         }
         let quote;
         if(kind==='fund'){
-          const providers=[quoteLoader(kind,code,{timeoutMs:4000}),publishedLoader(code,{timeoutMs:3500})];
+          const providers=[quoteLoader(kind,code,{timeoutMs:4000}),publishedLoader(code,{timeoutMs:6000})];
           if(env.GUGU_APP_KEY)providers.push(guguLoader(code,{appKey:env.GUGU_APP_KEY,timeoutMs:3500}));
           const settled=await Promise.allSettled(providers);
           const valid=settled.flatMap(x=>x.status==='fulfilled'&&x.value?.status==='available'?[x.value]:[]);
