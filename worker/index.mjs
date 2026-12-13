@@ -1,0 +1,56 @@
+import {loadMarket,loadEvidence} from './market.mjs';
+import {analyzeSeries} from './analysis.mjs';
+import {getAi} from './ai.mjs';
+
+const states={'fund':'基金','stock':'A股'};
+const HEADERS={'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','permissions-policy':'camera=(), microphone=(), geolocation=()','x-frame-options':'DENY'};
+function json(value,status=200){
+  return new Response(JSON.stringify(value),{status,headers:{...HEADERS,'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
+}
+export function validCode(kind,code){
+  return Object.hasOwn(states,kind)&&typeof code==='string'&&/^\d{6}$/.test(code);
+}
+export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries){
+  async function review(kind,code,env,withAi){
+    const market=await marketLoader(kind,code);
+    if(!market||!Array.isArray(market.points)||!market.points.length){
+      return json({error:'暂时没有可核对的行情。请确认市场和代码，稍后再试。'},503);
+    }
+    const analysis=analyzer(market.points,{kind,priceKind:market.priceKind,source:market.source});
+    let evidence;
+    try{evidence=await evidenceLoader(market.name,code,{kind});}
+    catch{evidence={items:[],links:[],warnings:['新闻源暂不可用。']};}
+    const ai=await getAi(env,kind+':'+code,{...market,asOf:analysis.asOf??market.asOf},analysis,evidence,{generate:withAi});
+    return json({kind,code,market,analysis,evidence,ai});
+  }
+  return {
+    async fetch(req,env){
+      let url=new URL(req.url);
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.1.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/review'){
+        if(!['GET','POST'].includes(req.method)) return json({error:'方法不支持。'},405);
+        if(req.method==='POST'&&(req.headers.get('origin')!==url.origin||req.headers.get('sec-fetch-site')==='cross-site')){
+          return json({error:'请在本站发出请求。'},403);
+        }
+        const kind=url.searchParams.get('kind'),code=url.searchParams.get('code');
+        if(!validCode(kind,code))return json({error:'请选择基金或 A 股，输入六位代码。'},400);
+        try {return await review(kind,code,env,req.method==='POST');}
+        catch {return json({error:'行情源暂不可用。回顾报告不使用示例数据替代。'},503);}
+      }
+      if(url.pathname.startsWith('/api/'))return json({error:'页面不存在。'},404);
+      if(req.method!=='GET'&&req.method!=='HEAD')return json({error:'方法不支持。'},405);
+      const served=await env.ASSETS.fetch(req);
+      const hdr=new Headers(served.headers);
+      for(const [k,v] of Object.entries(HEADERS))hdr.set(k,v);
+      if(url.pathname!=='/portfolio'&&url.pathname!=='/portfolio.html')hdr.set('content-security-policy',
+        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+      return new Response(served.body,{status:served.status,headers:hdr});
+    },
+    async scheduled(event,env,ctx){
+      if(!env.AI||!env.REVIEW_DB) return;
+      const watch=String(env.WATCHLIST??'').split(',').slice(0,4);
+      ctx.waitUntil(Promise.allSettled(watch.map(s=>s.split(':')).filter(([k,c])=>validCode(k,c)).map(([k,c])=>review(k,c,env,true))));
+    }
+  };
+}
+export default createWorker();

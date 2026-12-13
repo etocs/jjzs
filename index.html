@@ -304,7 +304,9 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     checkWelcome();
-    loadData(); initTheme(); initSortable(); 
+    privacyMode = localStorage.getItem('hideAmounts') === '1';
+    document.getElementById('set_hideAmount').checked = privacyMode;
+    loadData(); initTheme(); initSortable();
     refreshData();
     setInterval(refreshData, 10000);
   });
@@ -324,7 +326,8 @@
     if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.body.setAttribute('data-theme', 'dark');
   }
   function loadData() {
-    try { funds = JSON.parse(localStorage.getItem('myFunds_v5') || '[]'); } catch(e) { funds = []; }
+    try { funds = readBackup(localStorage.getItem('myFunds_v5') || '[]'); }
+    catch(e) { funds = []; alert('本地自选数据异常，未覆盖原记录。请检查备份。'); }
     renderList();
   }
   function saveData() {
@@ -332,23 +335,31 @@
     updateTotal();
   }
 
-  const pendingRequests = {};
+  const pendingRequests = new Map();
   window.jsonpgz = function(data) {
-    if (data && data.fundcode && pendingRequests[data.fundcode]) {
-      pendingRequests[data.fundcode](data);
-      delete pendingRequests[data.fundcode];
-    }
+    const pending = data && pendingRequests.get(data.fundcode);
+    if (pending && document.currentScript === pending.script) pending.finish(data);
   };
 
   function fetchFundRealtime(code) {
-    return new Promise(resolve => {
-      pendingRequests[code] = resolve;
-      const script = document.createElement('script');
-      script.src = `https://fundgz.1234567.com.cn/js/${code}.js?rt=${Date.now()}`;
-      script.onerror = () => { delete pendingRequests[code]; resolve(null); script.remove(); };
-      script.onload = () => { script.remove(); setTimeout(() => { if(pendingRequests[code]) { resolve(null); delete pendingRequests[code]; }}, 500); };
-      document.body.appendChild(script);
-    });
+    if (!/^\d{6}$/.test(code)) return Promise.resolve(null);
+    if (pendingRequests.has(code)) return pendingRequests.get(code).promise;
+    const script = document.createElement('script');
+    let complete;
+    const promise = new Promise(resolve => { complete = resolve; });
+    function finish(data) {
+      if (pendingRequests.get(code)?.script !== script) return;
+      clearTimeout(timer);
+      pendingRequests.delete(code);
+      script.remove();
+      complete(data);
+    }
+    const timer = setTimeout(() => finish(null), 8000);
+    pendingRequests.set(code, { promise, script, finish });
+    script.src = `https://fundgz.1234567.com.cn/js/${code}.js?rt=${Date.now()}`;
+    script.onerror = script.onload = () => finish(null);
+    document.body.appendChild(script);
+    return promise;
   }
 
   function fetchManagerData(code) {
@@ -369,16 +380,66 @@
     });
   }
 
+  function dailyProfit(f) {
+    const nav = Number(f.gsz);
+    const rate = Number(f.gszzl);
+    // 涨跌幅的基数是前一净值，而非当前估值；优先使用接口提供的单位净值。
+    const previous = Number(f.dwjz) > 0 ? Number(f.dwjz) : nav / (1 + rate / 100);
+    if (!(nav > 0 && previous > 0 && Number.isFinite(previous))) return null;
+    return (nav - previous) * f.share;
+  }
+
+  let refreshVersion = 0;
   async function refreshData() {
-    const now = new Date();
-    document.getElementById('lastUpdate').innerText = `更新: ${now.toTimeString().split(' ')[0]}`;
-    const tasks = funds.map(async (f) => {
-      const res = await fetchFundRealtime(f.code);
-      if (res) { f.name = res.name; f.gsz = res.gsz; f.gszzl = res.gszzl; f.gztime = res.gztime; }
-      return f;
+    const version = ++refreshVersion;
+    const status = document.getElementById('lastUpdate');
+    status.innerText = '更新中…';
+    const results = await Promise.all(funds.map(f => fetchFundRealtime(f.code)));
+    if (version !== refreshVersion) return;
+    const byCode = new Map(results.filter(Boolean).map(res => [res.fundcode, res]));
+    let count = 0;
+    funds.forEach(f => {
+      const res = byCode.get(f.code);
+      if (!res || !(Number(res.gsz) > 0) || !Number.isFinite(Number(res.gsz)) ||
+          !Number.isFinite(Number(res.gszzl))) return;
+      Object.assign(f, { name: String(res.name || f.code), gsz: Number(res.gsz),
+        dwjz: Number(res.dwjz) || null, gszzl: Number(res.gszzl), gztime: res.gztime });
+      count++;
     });
-    await Promise.all(tasks);
+    status.innerText = count === funds.length
+      ? `更新: ${new Date().toTimeString().split(' ')[0]}`
+      : `已更新 ${count}/${funds.length}，其余保留上次数据`;
     renderList();
+  }
+
+  function readBackup(text) {
+    const items = JSON.parse(text);
+    if (!Array.isArray(items)) throw new Error('应为自选基金列表');
+    const seen = new Set();
+    return items.map(item => {
+      if (!item || typeof item.code !== 'string' || !/^\d{6}$/.test(item.code) ||
+          seen.has(item.code)) throw new Error('基金代码重复或格式不正确');
+      seen.add(item.code);
+      if (!['string','number'].includes(typeof item.share) ||
+          (item.cost != null && !['string','number'].includes(typeof item.cost))) {
+        throw new Error('数据类型无效');
+      }
+      const share = Number(item.share), cost = Number(item.cost ?? 0);
+      if (item.share == null || item.share === '' || !Number.isFinite(share) ||
+          !Number.isFinite(cost) || share < 0 || cost < 0) throw new Error('份额或成本无效');
+      const fund = { code: item.code, name: String(item.name || item.code),
+        fav: item.fav === true, share, cost };
+      if (Number.isFinite(Number(item.gsz)) && Number(item.gsz) > 0 &&
+          Number.isFinite(Number(item.gszzl))) {
+        Object.assign(fund, { gsz: Number(item.gsz), gszzl: Number(item.gszzl),
+          dwjz: Number(item.dwjz) || null, gztime: item.gztime });
+      }
+      return fund;
+    });
+  }
+
+  function escapeText(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
   async function showManagerInfo(code) {
@@ -427,7 +488,7 @@
     const list = document.getElementById('fundList');
     const searchVal = document.getElementById('searchInput').value.toLowerCase();
     list.innerHTML = '';
-    if(funds.length===0){ document.getElementById('emptyTip').style.display='block'; return; }
+    if(funds.length===0){ document.getElementById('emptyTip').style.display='block'; updateTotal(); return; }
     document.getElementById('emptyTip').style.display='none';
 
     funds.forEach((f, idx) => {
@@ -438,13 +499,13 @@
       card.className = 'fund-card';
       const isUp = parseFloat(f.gszzl)>=0;
       const color = isUp?'text-red':'text-green';
-      const dayIncome = (f.gsz*f.gszzl*0.01*f.share).toFixed(2);
-      const holdIncome = f.cost>0 ? ((f.gsz-f.cost)*f.share).toFixed(2) : '--';
+      const dayIncome = dailyProfit(f)?.toFixed(2) ?? '--';
+      const holdIncome = f.gsz>0 && f.cost>0 ? ((f.gsz-f.cost)*f.share).toFixed(2) : '--';
 
       card.innerHTML = `
         <div class="fund-drag-handle"><i class="fas fa-bars"></i></div>
         <div class="f-info">
-          <h3>${f.fav?'<i class="fas fa-star text-red"></i>':''} ${f.name||'加载中...'} <span class="f-tag">${f.gszzl>=0?'+':''}${f.gszzl}%</span></h3>
+          <h3>${f.fav?'<i class="fas fa-star text-red"></i>':''} ${escapeText(f.name||'加载中...')} <span class="f-tag">${f.gszzl>=0?'+':''}${f.gszzl ?? '--'}%</span></h3>
           <div class="f-meta">
             <span class="f-code">${f.code}</span>
             <button class="btn-manager" onclick="showManagerInfo('${f.code}')"><i class="fas fa-user-tie"></i> 经理</button>
@@ -454,9 +515,9 @@
         <div class="f-val-box"><div class="f-label">今日</div><div class="f-num ${color}">${privacyMode?'***':(dayIncome>0?'+'+dayIncome:dayIncome)}</div></div>
         <div class="f-val-box"><div class="f-label">持有收益</div><div class="f-num ${parseFloat(holdIncome)>=0?'text-red':'text-green'}">${privacyMode?'***':holdIncome}</div></div>
         <div class="f-action">
-          <button class="action-btn" onclick="toggleMenu(this, ${idx})"><i class="fas fa-ellipsis-v"></i></button>
+          <button class="action-btn" onclick="toggleMenu(event, ${idx})"><i class="fas fa-ellipsis-v"></i></button>
           <div class="more-menu" id="menu-${idx}">
-            <div class="menu-item" onclick="openChart('${f.code}','${f.name}')"><i class="fas fa-chart-line"></i> 走势</div>
+            <div class="menu-item" onclick="openChart('${f.code}',funds[${idx}].name)"><i class="fas fa-chart-line"></i> 走势</div>
             <div class="menu-item" onclick="editFund(${idx})"><i class="fas fa-edit"></i> 编辑</div>
             <div class="menu-item danger" onclick="removeFund(${idx})"><i class="fas fa-trash"></i> 删除</div>
           </div>
@@ -469,7 +530,7 @@
 
   function updateTotal() {
     let ta=0, td=0, th=0;
-    funds.forEach(f=>{ if(f.gsz){ ta+=f.gsz*f.share; td+=f.gsz*f.share*f.gszzl*0.01; if(f.cost) th+=(f.gsz-f.cost)*f.share; }});
+    funds.forEach(f=>{ if(f.gsz){ ta+=f.gsz*f.share; td+=dailyProfit(f) ?? 0; if(f.cost) th+=(f.gsz-f.cost)*f.share; }});
     document.getElementById('totalAsset').innerText = privacyMode?'****':ta.toLocaleString('zh-CN',{minimumFractionDigits:2});
     document.getElementById('dayProfit').innerText = privacyMode?'***':(td>0?'+':'')+td.toLocaleString('zh-CN',{minimumFractionDigits:2});
     document.getElementById('totalProfitBox').innerText = privacyMode?'总: ***':`总: ${(th>0?'+':'')+th.toFixed(2)}`;
@@ -496,8 +557,9 @@
   }
 
   async function checkFundName(code) {
-    if(code.length!==6)return;
+    if(!/^\d{6}$/.test(code))return;
     const res = await fetchFundRealtime(code);
+    if (document.getElementById('f_code').value !== code) return;
     const el=document.getElementById('f_name_preview');
     if(res){ el.innerText=res.name; el.style.color='var(--primary)'; } else { el.innerText='未找到'; el.style.color='red'; }
   }
@@ -507,6 +569,9 @@
     const code=document.getElementById('f_code').value;
     const share=parseFloat(document.getElementById('f_share').value);
     const cost=parseFloat(document.getElementById('f_cost').value)||0;
+    if (!Number.isFinite(share) || !Number.isFinite(cost) || share < 0 || cost < 0) {
+      alert('请输入有效的非负份额和成本'); return;
+    }
     const fav=document.getElementById('f_fav').checked;
     const name=document.getElementById('f_name_preview').innerText;
     const fName = (name&&!name.includes('未找到'))?name:code;
@@ -519,11 +584,13 @@
 
   function removeFund(idx) { if(confirm('删除?')){ funds.splice(idx,1); saveData(); renderList(); } }
   function editFund(idx) { openAddModal(idx); document.querySelectorAll('.more-menu').forEach(el=>el.classList.remove('show')); }
-  function toggleMenu(btn, idx) { event.stopPropagation(); document.querySelectorAll('.more-menu').forEach(el=>el.classList.remove('show')); document.getElementById(`menu-${idx}`).classList.toggle('show'); }
+  function toggleMenu(event, idx) { event.stopPropagation(); document.querySelectorAll('.more-menu').forEach(el=>el.classList.remove('show')); document.getElementById(`menu-${idx}`).classList.toggle('show'); }
   document.addEventListener('click', ()=>document.querySelectorAll('.more-menu').forEach(el=>el.classList.remove('show')));
 
   function initSortable() {
+    if (!window.Sortable) return;
     new Sortable(document.getElementById('fundList'), { handle:'.fund-drag-handle', animation:150, ghostClass:'dragging', onEnd: function(evt){
+      if (document.getElementById('searchInput').value) { renderList(); return; }
       const item=funds.splice(evt.oldIndex,1)[0]; funds.splice(evt.newIndex,0,item); saveData(); renderList();
     }});
   }
@@ -531,17 +598,34 @@
   function toggleTheme() { document.body.setAttribute('data-theme', document.body.getAttribute('data-theme')==='dark'?'light':'dark'); }
   function toggleGrayscale() { document.body.classList.toggle('grayscale'); }
   function showSettings() { document.getElementById('settingModal').classList.add('active'); }
-  function togglePrivacy() { privacyMode=document.getElementById('set_hideAmount').checked; renderList(); updateTotal(); }
+  function togglePrivacy() { privacyMode=document.getElementById('set_hideAmount').checked; localStorage.setItem('hideAmounts', privacyMode?'1':'0'); renderList(); updateTotal(); }
   function closeModal(id) { document.getElementById(id).classList.remove('active'); }
   function filterFunds() { renderList(); }
 
   function exportData() {
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(funds,null,2)],{type:"application/json"}));
     a.download=`fund_backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
   function importData(input) {
-    const r=new FileReader(); r.onload=function(e){ try{ funds=JSON.parse(e.target.result); saveData(); renderList(); refreshData(); alert('成功'); closeModal('settingModal'); }catch(err){alert('格式错误');} };
-    if(input.files[0]) r.readAsText(input.files[0]);
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    const reader = new FileReader();
+    reader.onerror = () => alert('无法读取备份');
+    reader.onload = () => {
+      let next;
+      try { next = readBackup(reader.result); }
+      catch (error) { alert('备份格式错误，原自选未变更'); return; }
+      if (!confirm(`导入 ${next.length} 只基金，替换当前 ${funds.length} 只自选？`)) return;
+      try { localStorage.setItem('myFunds_v5', JSON.stringify(next)); }
+      catch (error) { alert('保存失败，原自选未变更'); return; }
+      funds = next;
+      renderList();
+      refreshData();
+      closeModal('settingModal');
+    };
+    reader.readAsText(file);
   }
 </script>
 </body>
