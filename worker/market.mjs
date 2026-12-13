@@ -1,5 +1,6 @@
 // Public daily series and source metadata. Never evaluate provider scripts or
 // follow links from the returned data. Extracted text remains untrusted.
+import {stockRow} from './technical.mjs';
 const hosts = new Set([
   'fund.eastmoney.com', 'web.ifzq.gtimg.cn', 'push2his.eastmoney.com',
   'news.google.com', 'np-anotice-stock.eastmoney.com'
@@ -58,14 +59,14 @@ function clean(value, n = 96) {
 
 function series(name, rows, source, sourceUrl, priceKind, lastAllowed) {
   const values = new Map()
-  for (const [date, raw, corporateAction] of rows) {
+  for (const [date, raw, corporateAction, extras] of rows) {
     const close = typeof raw === 'number' ? raw :
       typeof raw === 'string' && /^\d+(?:\.\d+)?$/.test(raw) ? Number(raw) : NaN
     if (validDay(date) && date <= lastAllowed && date >= '1990-01-01' &&
         Number.isFinite(close) && close > 0) {
       const prior = values.get(date)
       if (prior && prior.close !== close) throw Error('同一交易日有冲突报价')
-      const point = {date, close}
+      const point = {date, close, ...(extras??{})}
       if (corporateAction || prior?.corporateAction) point.corporateAction = true
       values.set(date, point)
     }
@@ -110,7 +111,7 @@ export async function loadMarket(kind, code, options = {}) {
     const item = JSON.parse(await read(url, options)).data[symbol]
     const quote = item.qt[symbol]
     if (quote[2] !== code) throw Error()
-    const rows = item.qfqday.map(r => [r[0], r[2]])
+    const rows = item.qfqday.map(stockRow)
     return series(quote[1], rows, '腾讯自选股', 'https://gu.qq.com/' + symbol + '/gp', '前复权收盘价', through)
   } catch {
     // Never splice providers or substitute unadjusted rows for adjusted prices.
@@ -119,7 +120,7 @@ export async function loadMarket(kind, code, options = {}) {
         '&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56&klt=101&fqt=1&end=20500101&lmt=160'
       const item = JSON.parse(await read(url, options)).data
       if (item.code !== code || Number(item.market) !== (sh ? 1 : 0)) throw Error()
-      const rows = item.klines.map(line => line.split(',')).map(r => [r[0], r[2]])
+      const rows = item.klines.map(line => stockRow(line.split(',')))
       return series(item.name, rows, '东方财富', 'https://quote.eastmoney.com/' + symbol + '.html', '前复权收盘价', through)
     } catch {
       throw Error('未取到沪深 A 股前复权日线，请核对代码或稍后再试')

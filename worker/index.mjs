@@ -3,6 +3,8 @@ import {analyzeSeries} from './analysis.mjs';
 import {getAi} from './ai.mjs';
 import {getSnapshot} from './snapshot.mjs';
 import {evaluateConditions} from './decisions.mjs';
+import {analyzeTechnical} from './technical.mjs';
+import {loadStockExtras,loadStockEarnings,searchStocks} from './stock-extras.mjs';
 import {loadQuote} from './quotes.mjs';
 import {loadPublishedNav,loadGuguQuote} from './nav-sources.mjs';
 
@@ -31,12 +33,43 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
     const analysis=analyzer(market.points,{kind,priceKind:market.priceKind,source:market.source});
     const decisions=evaluateConditions(market,analysis);
     const ai=await getAi(env,kind+':'+code,{...market,asOf:analysis.asOf??market.asOf},{...analysis,decisions},evidence,{generate:withAi});
-    return json({kind,code,market,analysis,evidence,ai,decisions});
+    return json({kind,code,market,analysis,evidence,ai,decisions,technical:kind==='stock'?analyzeTechnical(market.points,{kind}):null});
   }
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.3.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/search-stock'){
+        if(req.method!=='GET')return json({error:'方法不支持。'},405);
+        const term=(url.searchParams.get('q')??'').trim();
+        if(!/^[\p{Script=Han}A-Za-z0-9 ]{2,24}$/u.test(term))return json({error:'请输入股票名称或代码。'},400);
+        let result;
+        try{result=await searchStocks(term,{timeoutMs:4500});}catch{}
+        if(result?.items?.length)return json(result);
+        // A transparent bounded catalog fallback, not a full market search.
+        const fallback=[{kind:'stock',code:'600519',name:'贵州茅台',exchange:'sh'},{kind:'stock',code:'000001',name:'平安银行',exchange:'sz'}]
+          .filter(x=>x.name.includes(term)||x.code.includes(term));
+        return json({items:fallback,warnings:['搜索源暂无可核对结果；这里只补充站内示例。']});
+      }
+      if(url.pathname==='/api/stock-extras'){
+        if(req.method!=='GET')return json({error:'方法不支持。'},405);
+        const code=url.searchParams.get('code');
+        if(!validCode('stock',code))return json({error:'请输入六位股票代码。'},400);
+        let result,earnings;
+        const loaded=await Promise.allSettled([loadStockExtras(code,{timeoutMs:4800}),loadStockEarnings(code,{timeoutMs:4800})]);
+        if(loaded[0].status==='fulfilled')result=loaded[0].value;
+        if(loaded[1].status==='fulfilled')earnings=loaded[1].value;
+        if(result?.minute?.status==='ok'&&result?.benchmark?.status==='ok'&&earnings?.status==='ok')return json({...result,earnings});
+        let snap;
+        try{snap=(await snapshotLoader('stock:'+code))?.extras;}catch{}
+        const useMinute=result?.minute?.status!=='ok'&&snap?.minute?.status==='ok';
+        const useBench=result?.benchmark?.status!=='ok'&&snap?.benchmark?.status==='ok';
+        return json({code,minute:useMinute?snap.minute:(result?.minute??{status:'unavailable'}),
+          benchmark:useBench?snap.benchmark:(result?.benchmark??{status:'unavailable'}),
+          earnings:earnings?.status==='ok'?earnings:(snap?.earnings??{status:'unavailable'}),
+          via:useMinute?'snapshot':'source',warnings:[...(result?.warnings??[]),
+            ...(useBench?['指数为最近已验证的备用收盘；不是实时市场宽度。']:[])]});
+      }
       if(url.pathname==='/api/quote'){
         if(req.method!=='GET') return json({error:'方法不支持。'},405);
         const kind=url.searchParams.get('kind'),code=url.searchParams.get('code');
