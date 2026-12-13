@@ -84,13 +84,21 @@ test('D1 SQLite equivalent preserves the 12-per-day cap and prefetch cache',asyn
 test('quote distinguishes reported intraday estimate from published daily NAV',async()=>{
   const url='https://fund.example/api/quote?kind=fund&code=110022';
   let w=createWorker(async()=>m,undefined,undefined,async()=>null,async()=>({kind:'fund',code:'110022',
-    price:1.8,priceKind:'盘中估算',observedAt:'2026-12-11T14:00:00+08:00',previousNav:1.77,status:'available'}));
+    price:1.8,priceKind:'盘中估算',observedAt:'2026-12-11T14:00:00+08:00',previousNav:1.77,fresh:true,status:'available'}),async()=>null);
   let j=await (await w.fetch(new Request(url),{})).json();
   assert.equal(j.quote.priceKind,'盘中估算');assert.equal(j.quote.previousNav,1.77);
-  w=createWorker(async()=>m,undefined,undefined,async()=>null,async()=>null);
+  w=createWorker(async()=>m,undefined,undefined,async()=>null,async()=>null,async()=>null);
   j=await (await w.fetch(new Request(url),{})).json();
   assert.equal(j.quote.priceKind,'已披露单位净值');assert.equal(j.quote.fresh,false);
   assert.match(j.quote.note,/不可用/);
   assert.equal(j.quote.price,1.77);
   assert.equal((await w.fetch(new Request(url,{method:'POST'}),{})).status,405);
+});
+test('public alternate NAV can serve fund quote without any intraday estimate',async()=>{
+  const r=await createWorker(async()=>{throw Error('history should not run');},undefined,undefined,undefined,
+    async()=>null,async()=>({kind:'fund',code:'110022',price:3.1,observedAt:'2026-12-11',
+      priceKind:'已披露单位净值',fresh:false,status:'available',source:'公开净值源'}))
+    .fetch(new Request('https://fund.example/api/quote?kind=fund&code=110022'),{});
+  assert.equal(r.status,200);
+  const j=await r.json();assert.equal(j.quote.priceKind,'已披露单位净值');assert.equal(j.quote.fresh,false);
 });
