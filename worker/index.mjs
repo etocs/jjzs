@@ -1,3 +1,4 @@
+import {catalogQuote} from './nav-catalog.mjs';
 import {filterFundEvidence} from './evidence-identity.mjs';
 import {loadMarket,loadEvidence} from './market.mjs';
 import {analyzeSeries} from './analysis.mjs';
@@ -17,7 +18,7 @@ function json(value,status=200){
 export function validCode(kind,code){
   return Object.hasOwn(states,kind)&&typeof code==='string'&&/^\d{6}$/.test(code);
 }
-export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries,snapshotLoader=getSnapshot,quoteLoader=loadQuote,publishedLoader=loadPublishedNav,guguLoader=loadGuguQuote){
+export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries,snapshotLoader=getSnapshot,quoteLoader=loadQuote,publishedLoader=loadPublishedNav,guguLoader=loadGuguQuote,catalogLoader=catalogQuote){
   async function review(kind,code,env,withAi){
     let market=null;
     try{market=await marketLoader(kind,code);}catch{}
@@ -40,7 +41,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.1',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.2',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
       if(url.pathname==='/api/search-stock'){
         if(req.method!=='GET')return json({error:'方法不支持。'},405);
         const term=(url.searchParams.get('q')??'').trim();
@@ -85,7 +86,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
         }
         let quote;
         if(kind==='fund'){
-          const providers=[quoteLoader(kind,code,{timeoutMs:4000}),publishedLoader(code,{timeoutMs:6000})];
+          const providers=[quoteLoader(kind,code,{timeoutMs:4000}),publishedLoader(code,{timeoutMs:6000}),catalogLoader(code,env.ASSETS)];
           if(env.GUGU_APP_KEY)providers.push(guguLoader(code,{appKey:env.GUGU_APP_KEY,timeoutMs:3500}));
           const settled=await Promise.allSettled(providers);
           const valid=settled.flatMap(x=>x.status==='fulfilled'&&x.value?.status==='available'?[x.value]:[]);
@@ -130,6 +131,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
         try {return await review(kind,code,env,req.method==='POST');}
         catch {return json({error:'行情源暂不可用。回顾报告不使用示例数据替代。'},503);}
       }
+      if(url.pathname.startsWith('/_nav/'))return json({error:'页面不存在。'},404);
       if(url.pathname.startsWith('/api/'))return json({error:'页面不存在。'},404);
       if(req.method!=='GET'&&req.method!=='HEAD')return json({error:'方法不支持。'},405);
       const served=await env.ASSETS.fetch(req);
