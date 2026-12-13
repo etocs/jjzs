@@ -1,0 +1,27 @@
+name: Refresh public daily fund NAV
+on:
+  schedule:
+    - cron: '20 14 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-public-fund-nav
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'etocs/jjzs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/refresh-nav-catalog.mjs
+      - run: node --test test/nav-catalog.test.mjs
+      - name: Save verified daily data
+        run: |
+          git diff --quiet -- data/nav-catalog && exit 0
+          git add data/nav-catalog
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public daily fund NAV catalog'
+          git push origin HEAD:main
