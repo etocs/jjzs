@@ -58,13 +58,19 @@ function clean(value, n = 96) {
 
 function series(name, rows, source, sourceUrl, priceKind, lastAllowed) {
   const values = new Map()
-  for (const [date, raw] of rows) {
+  for (const [date, raw, corporateAction] of rows) {
     const close = typeof raw === 'number' ? raw :
       typeof raw === 'string' && /^\d+(?:\.\d+)?$/.test(raw) ? Number(raw) : NaN
     if (validDay(date) && date <= lastAllowed && date >= '1990-01-01' &&
-        Number.isFinite(close) && close > 0) values.set(date, close)
+        Number.isFinite(close) && close > 0) {
+      const prior = values.get(date)
+      if (prior && prior.close !== close) throw Error('同一交易日有冲突报价')
+      const point = {date, close}
+      if (corporateAction || prior?.corporateAction) point.corporateAction = true
+      values.set(date, point)
+    }
   }
-  const points = Array.from(values.keys()).sort().slice(-160).map(date => ({ date, close: values.get(date) }))
+  const points = Array.from(values.keys()).sort().slice(-160).map(date => values.get(date))
   name = clean(name, 64)
   if (!name || !points.length) throw Error('暂无行情')
   return { name, points, source, sourceUrl, asOf: points.at(-1).date, priceKind }
@@ -81,8 +87,14 @@ export async function loadMarket(kind, code, options = {}) {
       if (script.match(/\bvar\s+fS_code\s*=\s*"(\d{6})"/)?.[1] !== code) throw Error()
       const name = script.match(/\bvar\s+fS_name\s*=\s*"([^"]{1,90})"/)?.[1]
       const data = JSON.parse(script.match(/\bvar\s+Data_netWorthTrend\s*=\s*(\[[^;]*\])\s*;/)?.[1] || '[]')
-      const rows = data.slice(-240).flatMap(p => Number.isSafeInteger(p?.x) && p.x > 0 && p.x <= now
-        ? [[todayCN(p.x), p.y]] : [])
+      // Eastmoney's trend runs oldest to newest. Mark reported dividends or
+      // share conversions so a raw NAV drop need not trigger a trading signal.
+      const recent = data[0]?.x > data.at(-1)?.x ? data.slice(0, 240) : data.slice(-240)
+      const rows = recent.flatMap(p => {
+        if (!Number.isSafeInteger(p?.x) || p.x <= 0 || p.x > now) return []
+        const event = String(p.unitMoney ?? '').trim()
+        return [[todayCN(p.x), p.y, !!event && event !== '--' && Number(event) !== 0]]
+      })
       return series(name, rows, '天天基金', 'https://fund.eastmoney.com/' + code + '.html', '单位净值', day)
     } catch {
       if (/\bvar\s+ishb\s*=\s*true\b/.test(script)) throw Error('货币基金收益口径不同，不适用单位净值分析')

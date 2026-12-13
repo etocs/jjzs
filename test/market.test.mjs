@@ -25,9 +25,9 @@ test('reject paths, unsupported markets and untyped codes before any network req
   assert.equal(requests, 0)
 })
 
-test('fund data is JSON only; Beijing date, positive finite closes, ascending, last value wins', async () => {
+test('fund data is JSON only; Beijing date, positive finite closes, ascending, duplicate dates deduplicated', async () => {
   const input = trend([
-    { x: now + 86400000, y: 80 }, { x: now, y: 1.23 }, { x: now, y: null },
+    { x: now + 86400000, y: 80 }, { x: now, y: 1.24 }, { x: now, y: null },
     { x: now - 86400000, y: -1 }, { x: Date.parse('2026-06-04T16:00:00Z'), y: 1.01 },
     { x: now, y: 1.24 }, { y: 9 }
   ]) + 'throw new Error("never run remote script");'
@@ -43,6 +43,16 @@ test('reject wrong security, money-market yields, oversized body and empty data'
   for (const data of [trend([{x: now, y: 2}]).replace('110022', '000001'),
       fund + 'var ishb=true;', trend([{x: now, y: 2}]) + 'x'.repeat(2097152), trend([])])
     await assert.rejects(loadMarket('fund', '110022', { now, fetch: fixture(data) }), /货币基金|历史单位净值/)
+})
+
+test('mark NAV distributions or splits, refuse conflicting quotes for a day', async () => {
+  const data = trend([{x: now - 86400000, y: 1.05, unitMoney: '0.00'},
+    {x: now, y: 1.03, unitMoney: '每份派现金0.02元'}])
+  const {points} = await loadMarket('fund', '110022', {now, fetch: fixture(data)})
+  assert.equal(points[0].corporateAction, undefined)
+  assert.equal(points[1].corporateAction, true)
+  const conflicting = trend([{x: now, y: 1.05}, {x: now, y: 1.03}])
+  await assert.rejects(loadMarket('fund', '110022', {now, fetch: fixture(conflicting)}))
 })
 
 test('series is limited to the latest 160 points', async () => {
