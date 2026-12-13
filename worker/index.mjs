@@ -1,3 +1,4 @@
+import {filterFundEvidence} from './evidence-identity.mjs';
 import {loadMarket,loadEvidence} from './market.mjs';
 import {analyzeSeries} from './analysis.mjs';
 import {getAi} from './ai.mjs';
@@ -30,6 +31,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
       try{evidence=await evidenceLoader(market.name,code,{kind});}
       catch{evidence={items:[],links:[],warnings:['新闻源暂不可用。']};}
     }
+    if(kind==='fund') evidence=filterFundEvidence(evidence,market.name,code);
     const analysis=analyzer(market.points,{kind,priceKind:market.priceKind,source:market.source});
     const decisions=evaluateConditions(market,analysis);
     const ai=await getAi(env,kind+':'+code,{...market,asOf:analysis.asOf??market.asOf},{...analysis,decisions},evidence,{generate:withAi});
@@ -38,7 +40,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.1',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
       if(url.pathname==='/api/search-stock'){
         if(req.method!=='GET')return json({error:'方法不支持。'},405);
         const term=(url.searchParams.get('q')??'').trim();

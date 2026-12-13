@@ -21,3 +21,17 @@ test('fallback is labeled and unsupported codes do not fetch the snapshot servic
   assert.equal(j.market.asOf,market.asOf);
   assert.match(j.evidence.warnings[0],/备用快照/);
 });
+
+test('fallback and live evidence share the fund identity check, without changing stock:000001',async()=>{
+  const wrong={kind:'news',title:'华夏成长发现混合A基金重仓该股',date:'2026-12-11'};
+  const current={kind:'news',title:'华夏成长混合净值更新',date:'2026-12-11'};
+  const comment={kind:'comment',title:'基金吧评论',url:'https://guba.eastmoney.com/news,of000001,1800000012.html'};
+  const evidence={items:[wrong,current,comment],links:[],warnings:[]};
+  const fm={...market,name:'华夏成长混合'};
+  for(const live of [true,false]){
+    const app=createWorker(async()=>live?fm:null,async()=>evidence,undefined,async()=>({...sample,market:fm,evidence}));
+    const run=async kind=>(await app.fetch(new Request('https://fund.test/api/review?kind='+kind+'&code=000001'),{})).json();
+    assert.deepEqual((await run('fund')).evidence.items,[current,comment]);
+    assert.equal((await run('stock')).evidence.items.length,3);
+  }
+});

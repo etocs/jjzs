@@ -32,9 +32,19 @@ export async function getAi(env,key,market,analysis,evidence,{now=new Date(),gen
   const day=new Date(now).toISOString().slice(0,10), id=day+':'+key;
   const db=env.REVIEW_DB;
   try{
+    const payload=modelPayload(market,analysis,evidence);
+    const fund=key.startsWith('fund:');
+    const digest=fund ? Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+      new TextEncoder().encode(payload.messages[1].content))),x=>x.toString(16).padStart(2,'0')).join('') : null;
     const store=await db.prepare('SELECT as_of,result FROM ai_review WHERE id=?').bind(id).first();
     if(store?.result && store.as_of===market.asOf){
-      return {mode:'ai',model:MODEL,generatedDay:day,cached:true,...JSON.parse(store.result)};
+      const cached=JSON.parse(store.result);
+      if(!fund) return {mode:'ai',model:MODEL,generatedDay:day,cached:true,...cached};
+      if(cached?.digest===digest){
+        const result=parseAi({response:cached.result});
+        if(result)return {mode:'ai',model:MODEL,generatedDay:day,cached:true,...result};
+      }
+      return {mode:'rules',reason:'复盘依据已更新，暂不展示旧 AI 摘要。'};
     }
     if(!generate) return {mode:'rules',reason:'暂无当日 AI 摘要；可点击生成。'};
     if(!evidence.items?.length) return {mode:'rules',reason:'本次未取得可核对的公开资讯标题，未生成 AI 复盘。'};
@@ -47,9 +57,9 @@ export async function getAi(env,key,market,analysis,evidence,{now=new Date(),gen
       db.prepare('UPDATE ai_budget SET used=used+1 WHERE changes()=1 AND day=? AND used<?').bind(day,LIMIT)
     ]);
     if(results[1]?.meta?.changes!==1) return {mode:'rules',reason:'AI 当日限额已用完或该标的在生成中。'};
-    const result=parseAi(await env.AI.run(MODEL,modelPayload(market,analysis,evidence)));
+    const result=parseAi(await env.AI.run(MODEL,payload));
     if(!result) return {mode:'rules',reason:'模型未返回合格结构；不展示未经校验的结果。'};
-    await db.prepare('UPDATE ai_review SET result=? WHERE id=?').bind(JSON.stringify(result),id).run();
+    await db.prepare('UPDATE ai_review SET result=? WHERE id=?').bind(JSON.stringify(fund?{digest,result}:result),id).run();
     return {mode:'ai',model:MODEL,generatedDay:day,cached:false,...result};
   }catch{return {mode:'rules',reason:'AI 暂时不可用，先显示规则复盘。'};}
 }

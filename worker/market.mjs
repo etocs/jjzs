@@ -1,5 +1,6 @@
 // Public daily series and source metadata. Never evaluate provider scripts or
 // follow links from the returned data. Extracted text remains untrusted.
+import {matchesFundTitle} from './evidence-identity.mjs';
 import {stockRow} from './technical.mjs';
 const hosts = new Set([
   'fund.eastmoney.com', 'web.ifzq.gtimg.cn', 'push2his.eastmoney.com',
@@ -129,7 +130,7 @@ export async function loadMarket(kind, code, options = {}) {
 }
 
 // RSS headline and canonical Google article link only, never descriptions or HTML.
-async function news(name, options, now) {
+async function news(name, code, kind, options, now) {
   const query = encodeURIComponent(name)
   const xml = await read('https://news.google.com/rss/search?q=' + query + '&hl=zh-CN&gl=CN&ceid=CN:zh-Hans', options)
   const items = []
@@ -143,7 +144,8 @@ async function news(name, options, now) {
     const headline = clean(item.match(/<title>([\s\S]{1,450}?)<\/title>/)?.[1])
     const title = headline.endsWith(' - ' + source) ? headline.slice(0, -source.length - 3) : headline
     if (!url || !(time <= now && time >= now - 30 * DAY)) continue
-    if (!title.includes(name) && !(base.length >= 4 && title.includes(base)) &&
+    if (kind === 'fund' ? !matchesFundTitle(title, name, code) :
+        !title.includes(name) && !(base.length >= 4 && title.includes(base)) &&
         !(term.length >= 4 && title.includes(term))) continue
     const wechat = /<source url="https:\/\/mp\.weixin\.qq\.com\/?">/.test(item)
     items.push({ title, url, date: todayCN(time), source, kind: wechat ? 'wechat' : 'news' })
@@ -203,7 +205,7 @@ export async function loadEvidence(name, code, options = {}) {
       kind: 'news', source: '东方财富' }
   ]
   const results = await Promise.allSettled([
-    news(name, options, now),
+    news(name, code, kind, options, now),
     kind === 'fund' ? comments(code, options, now) : announcements(code, options)
   ])
   const seen = new Set(), warnings = []

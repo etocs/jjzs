@@ -1362,39 +1362,11 @@
     "evidence": {
       "items": [
         {
-          "title": "12月11日慧博云通跌13.26%，华夏成长发现混合A基金重仓该股",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObm1IWkhiLXh6VXhZQWpWeFdZT0Iyb1VXTy1lN3pYV2l5Uk9vLWJxQ3NXUXRkaGxiRVNkVkZuc053SFRHNE51Tlk0dlZIR2VpeC0xbXN3TFg4VzFMTkZfRzg4eklnaG95bGlNckVTbUVDaEdsaEMyYi11NmN0TkJKOUFFRzNmbmU1?oc=5",
-          "date": "2026-12-11",
-          "source": "Sohu",
-          "kind": "news"
-        },
-        {
-          "title": "12月10日慧博云通涨12.39%，华夏成长发现混合A基金重仓该股",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9CeEthaGh1YVY1THVlQ2dwajJEcXFKeVhNeWZkaGNzU2ZOSWZXb200RDVoeGxtQ0p6dlpoTjgyTWprSFlZWnZ1dzhLdEY?oc=5",
-          "date": "2026-12-10",
-          "source": "凤凰网",
-          "kind": "news"
-        },
-        {
           "title": "今日的凈值与十大持仓股的涨幅差距太大，偷吃太多，基金经理不能这样玩。太恶心了。",
           "date": "2026-12-10",
           "url": "https://guba.eastmoney.com/news,of000001,1808398480.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
-        },
-        {
-          "title": "12月9日慧博云通涨12.00%，华夏成长发现混合A基金重仓该股",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5SSU1NMXg4dTBqSThZb2JqQUllMXNjelc3bXNyOGY5S3RXYlNSU3VTVzlOMEdITDIxcm4wUlk5TDEtbGlLM1g2ZEx1dGZFamV5b2l2alRxQWNLbWhVMmc?oc=5",
-          "date": "2026-12-09",
-          "source": "同花顺",
-          "kind": "news"
-        },
-        {
-          "title": "12月8日赛恩斯涨13.48%，华夏成长发现混合A基金重仓该股",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9FaXZIbXdQMHdobkFtMjU1bWRPNVBxNUJJcHhBUENFWXE1S3ZtUlZxb3ZUOW9GRzZib3gxOWlKU25YOFEyczZNVXVJZ0E?oc=5",
-          "date": "2026-12-08",
-          "source": "凤凰网",
-          "kind": "news"
         },
         {
           "title": "华夏基金管理有限公司关于暂停部分电子交易的服务提示",
@@ -1433,7 +1405,9 @@
       ],
       "warnings": [
         "公众号仅提供检索入口，未纳入本次复盘",
-        "基金吧为未核实观点，日期按列表动态时间，不作交易依据"
+        "基金吧为未核实观点，日期按列表动态时间，不作交易依据",
+        "已排除不能确认属于该基金的资讯。",
+        "未获取到近 30 天相关公开新闻标题"
       ]
     }
   },

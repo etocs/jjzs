@@ -51,8 +51,9 @@ test('AI GET only reads cache; explicit generation respects global quota and val
   e=env();
   assert.equal((await getAi(e,'fund:110022',m,an,ev,{...opt,generate:true})).mode,'ai');
   assert.equal(e.calls.model,1);
-  let f=env({as_of:m.asOf,result:JSON.stringify({summary:'预生成'})});
-  assert.equal((await getAi(f,'fund:110022',m,an,ev,opt)).cached,true);
+  let f=env({as_of:m.asOf,result:JSON.stringify({summary:'预生成',evidence:'测试证据',risk:'测试风险'})});
+  assert.equal((await getAi(f,'fund:110022',m,an,ev,opt)).mode,'rules');
+  assert.equal((await getAi(f,'stock:000001',m,an,ev,opt)).cached,true);
   assert.equal(f.calls.model,0);
 });
 
@@ -78,6 +79,11 @@ test('D1 SQLite equivalent preserves the 12-per-day cap and prefetch cache',asyn
   assert.equal((await getAi(bindings,'stock:3',m,an,ev,{...opt,generate:false})).cached,true);
   assert.equal(model,12);
   assert.equal(d.prepare('SELECT used FROM ai_budget').get().used,12);
+  const dayTwo={...opt,now:new Date('2026-12-14T00:20:00Z')};
+  assert.equal((await getAi(bindings,'fund:000001',m,an,ev,dayTwo)).mode,'ai');
+  assert.equal((await getAi(bindings,'fund:000001',m,an,ev,dayTwo)).cached,true);
+  assert.equal((await getAi(bindings,'fund:000001',m,an,{items:[]},dayTwo)).mode,'rules');
+  assert.equal(d.prepare("SELECT used FROM ai_budget WHERE day='2026-12-14'").get().used,1);
   d.close();
 });
 
