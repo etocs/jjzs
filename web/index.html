@@ -1,9 +1,26 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>星悦夕 · 基金与股票复盘</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/watchlist.css"><script src="/app.js" defer></script><script src="/watchlist.js" defer></script></head>
+<title>星悦夕 · 基金与股票复盘</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/watchlist.css"><script src="/app.js" defer></script><script src="/watchlist.js" defer></script><link rel="stylesheet" href="/holdings.css"><script type="module" src="/holdings.js"></script></head>
 <body>
 <header class="mast"><div><span class="mark">XY</span><strong>星悦夕</strong><span class="muted mid">市场观测台</span></div><a href="/portfolio.html" class="portfolio">打开原持仓工具 ↗</a></header>
 <main>
+<section id="holdings" class="panel" aria-labelledby="holding-title">
+  <p class="kicker">PORTFOLIO / FUND NAV</p>
+  <div class="split"><div><h1 id="holding-title">我的基金持仓估值</h1>
+  <p class="small">盘中估值和官方披露净值分开。资料仅存于当前浏览器。</p></div>
+  <button type="button" id="holding-refresh" class="secondary">刷新持仓</button></div>
+  <p id="holding-summary" role="status">还没有持仓，先填写下方信息。</p>
+  <div id="holding-totals"></div><div id="holding-rows"></div>
+  <form id="holding-form">
+    <label>基金代码<input id="holding-code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" type="text" required placeholder="如 110022"></label>
+    <label>成本输入方式<select id="holding-cost-mode"><option value="unit">每份成本</option><option value="total">总成本</option></select></label><label>成本金额<input id="holding-cost" type="number" inputmode="decimal" min="0" step="any" required placeholder="如 1.2000"></label>
+    <label>持有份额<input id="holding-shares" type="number" inputmode="decimal" min="0.0001" max="1000000000" step="any" required placeholder="如 800"></label>
+    <label>净值和成本币种<select id="holding-currency"><option value="CNY">人民币</option><option value="USD">美元</option><option value="OTHER">其他／原币</option></select></label>
+    <button id="holding-save" type="submit">保存持仓</button>
+  </form>
+  <button type="button" id="holding-import" class="secondary" hidden>复制本站旧持仓</button>
+  <p class="small">请用与该份额净值相同的币种填写成本。仅按已取到参考净值的持仓汇总；不含费用、已兑收益或分红现金。</p>
+</section>
 <section class="hero"><p class="kicker">FUND / A-SHARES</p><h1>先看证据，再看趋势</h1><p class="deck">查基金净值与 A 股收盘，比较近期走势、观察区间与公开资讯。行情与模型观点分开显示。</p>
 <form id="search"><label>类型<select id="kind"><option value="fund">公募基金</option><option value="stock">A 股</option></select></label><label class="input">证券代码<input name="code" id="code" pattern="[0-9]{6}" inputmode="numeric" maxlength="6" value="110022" required autocomplete="off"></label><button type="submit">查看复盘</button></form>
 <div class="examples" aria-label="常用示例"><button type="button" data-kind="fund" data-code="110022">110022 基金</button><button type="button" data-kind="stock" data-code="600519">600519 A 股</button><button type="button" data-kind="stock" data-code="000001">000001 A 股</button></div>

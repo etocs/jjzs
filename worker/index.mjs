@@ -4,6 +4,7 @@ import {getAi} from './ai.mjs';
 import {getSnapshot} from './snapshot.mjs';
 import {evaluateConditions} from './decisions.mjs';
 import {loadQuote} from './quotes.mjs';
+import {loadPublishedNav,loadGuguQuote} from './nav-sources.mjs';
 
 const states={'fund':'基金','stock':'A股'};
 const HEADERS={'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','permissions-policy':'camera=(), microphone=(), geolocation=()','x-frame-options':'DENY'};
@@ -13,7 +14,7 @@ function json(value,status=200){
 export function validCode(kind,code){
   return Object.hasOwn(states,kind)&&typeof code==='string'&&/^\d{6}$/.test(code);
 }
-export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries,snapshotLoader=getSnapshot,quoteLoader=loadQuote){
+export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries,snapshotLoader=getSnapshot,quoteLoader=loadQuote,publishedLoader=loadPublishedNav,guguLoader=loadGuguQuote){
   async function review(kind,code,env,withAi){
     let market=null;
     try{market=await marketLoader(kind,code);}catch{}
@@ -35,7 +36,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.2.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.3.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
       if(url.pathname==='/api/quote'){
         if(req.method!=='GET') return json({error:'方法不支持。'},405);
         const kind=url.searchParams.get('kind'),code=url.searchParams.get('code');
@@ -48,7 +49,22 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
           try{const hit=await cache.match(cacheKey);if(hit)return hit;}catch{}
         }
         let quote;
-        try{quote=await quoteLoader(kind,code,{timeoutMs:4000});}catch{}
+        if(kind==='fund'){
+          const providers=[quoteLoader(kind,code,{timeoutMs:4000}),publishedLoader(code,{timeoutMs:3500})];
+          if(env.GUGU_APP_KEY)providers.push(guguLoader(code,{appKey:env.GUGU_APP_KEY,timeoutMs:3500}));
+          const settled=await Promise.allSettled(providers);
+          const valid=settled.flatMap(x=>x.status==='fulfilled'&&x.value?.status==='available'?[x.value]:[]);
+          const estimate=valid.filter(x=>x.fresh===true&&['盘中估值','盘中估算'].includes(x.priceKind))
+            .sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt))[0];
+          const published=valid.filter(x=>x.priceKind==='已披露单位净值')
+            .sort((a,b)=>Date.parse(b.observedAt)-Date.parse(a.observedAt))[0];
+          quote=estimate??published;
+          if(estimate&&published&&Date.parse(published.observedAt)>Date.parse(estimate.previousNavDate??'1900-01-01')){
+            quote={...estimate,previousNav:published.price,previousNavDate:published.observedAt};
+          }
+        }else{
+          try{quote=await quoteLoader(kind,code,{timeoutMs:4000});}catch{}
+        }
         if(!quote||quote.status!=='available'){
           let m, via='day';
           try{m=await marketLoader(kind,code,{timeoutMs:2200});}catch{}

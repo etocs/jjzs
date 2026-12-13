@@ -1,0 +1,8 @@
+#holdings{margin:0 0 14px;overflow:hidden}#holding-title{font-size:clamp(24px,4.2vw,43px);line-height:1.2;margin:0 0 8px}
+#holding-refresh{white-space:nowrap}#holding-form{margin:14px 0 8px}#holding-form label{min-width:105px;flex:1}#holding-form input,#holding-form select{width:100%}#holding-import{font-size:13px;min-height:36px}
+#holding-totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:.5rem 0}
+.holding-total,.holding-item{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:#0e1c21}
+.holding-item{margin:.5rem 0}.holding-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:8px 0}
+.holding-kpis span{border-left:2px solid var(--line);padding-left:8px}.holding-kpis strong{display:block}.holding-actions{display:flex;gap:5px;flex-wrap:wrap}.holding-actions button{font-size:13px;min-height:35px;padding:4px 8px}
+.holding-local{font:700 17px ui-monospace,monospace;color:var(--mint)}#holding-summary{color:var(--muted)}
+@media(max-width:460px){#holding-form label{flex:1 1 43%}#holding-form button{width:100%}}
