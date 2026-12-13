@@ -1,0 +1,12 @@
+{
+  "name": "jjzs-market-review",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-12-13",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "fund.2020109.xyz", "custom_domain": true }],
+  "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": true },
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["15 13 * * 1-5"] },
+  "vars": { "WATCHLIST": "fund:110022,fund:000001,stock:600519,stock:000001" }
+}

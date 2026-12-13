@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS ai_budget (
+  day TEXT PRIMARY KEY,
+  used INTEGER NOT NULL CHECK (used BETWEEN 0 AND 12)
+);
+CREATE TABLE IF NOT EXISTS ai_review (
+  id TEXT PRIMARY KEY,
+  day TEXT NOT NULL,
+  as_of TEXT NOT NULL,
+  result TEXT
+);
+CREATE INDEX IF NOT EXISTS ai_review_day ON ai_review (day);
