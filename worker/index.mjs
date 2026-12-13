@@ -48,7 +48,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
           try{const hit=await cache.match(cacheKey);if(hit)return hit;}catch{}
         }
         let quote;
-        try{quote=await quoteLoader(kind,code);}catch{}
+        try{quote=await quoteLoader(kind,code,{timeoutMs:4000});}catch{}
         if(!quote||quote.status!=='available'){
           let m, via='day';
           try{m=await marketLoader(kind,code,{timeoutMs:2200});}catch{}

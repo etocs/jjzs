@@ -196,7 +196,7 @@
   async function query(row) {
     const call = new AbortController();
     row.request = call;
-    const timeout = setTimeout(() => call.abort(), 11000);
+    const timeout = setTimeout(() => call.abort(), 20000);
     try {
       const response = await fetch('/api/quote?' + new URLSearchParams(row.item), {signal:call.signal, cache:'no-store'});
       const q = response.ok && (await response.json())?.quote;
