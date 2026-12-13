@@ -80,3 +80,17 @@ test('D1 SQLite equivalent preserves the 12-per-day cap and prefetch cache',asyn
   assert.equal(d.prepare('SELECT used FROM ai_budget').get().used,12);
   d.close();
 });
+
+test('quote distinguishes reported intraday estimate from published daily NAV',async()=>{
+  const url='https://fund.example/api/quote?kind=fund&code=110022';
+  let w=createWorker(async()=>m,undefined,undefined,async()=>null,async()=>({kind:'fund',code:'110022',
+    price:1.8,priceKind:'盘中估算',observedAt:'2026-12-11T14:00:00+08:00',previousNav:1.77,status:'available'}));
+  let j=await (await w.fetch(new Request(url),{})).json();
+  assert.equal(j.quote.priceKind,'盘中估算');assert.equal(j.quote.previousNav,1.77);
+  w=createWorker(async()=>m,undefined,undefined,async()=>null,async()=>null);
+  j=await (await w.fetch(new Request(url),{})).json();
+  assert.equal(j.quote.priceKind,'已披露单位净值');assert.equal(j.quote.fresh,false);
+  assert.match(j.quote.note,/不可用/);
+  assert.equal(j.quote.price,1.77);
+  assert.equal((await w.fetch(new Request(url,{method:'POST'}),{})).status,405);
+});

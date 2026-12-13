@@ -49,6 +49,13 @@ function show(r){
   $('metrics').replaceChildren(...Object.entries(labels).filter(([k])=>a.metrics?.[k]!=null).map(([k,v])=>el('span',v+' '+format(a.metrics[k]))));
   $('scenario').textContent=a.scenario?`未来 ${a.scenario.horizon} 个观测期情景：${format(a.scenario.low)} / ${format(a.scenario.base)} / ${format(a.scenario.high)}。${a.scenario.method||''}`:'';
   list('warnings',a.warnings);
+  const d=r.decisions;
+  const decisions=d?['buy','sell'].map((key,i)=>{
+    const cell=el('div','','level');const value=d[key];
+    cell.append(el('b',(i===0?'买入观察':'卖出观察')+' · '+value.state),el('p',value.detail));return cell;
+  }):[];
+  if(d?.scope)decisions.push(el('p',[d.asOf,d.scope].filter(Boolean).join(' · '),'small'));
+  $('decisions').replaceChildren(...decisions);
   const levels=[];
   for(const [k,label] of [['buy','关注买点'],['watch','观察区'],['exit','关注卖点']]){
     const x=a.levels?.[k];if(!x)continue;

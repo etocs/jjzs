@@ -2,6 +2,8 @@ import {loadMarket,loadEvidence} from './market.mjs';
 import {analyzeSeries} from './analysis.mjs';
 import {getAi} from './ai.mjs';
 import {getSnapshot} from './snapshot.mjs';
+import {evaluateConditions} from './decisions.mjs';
+import {loadQuote} from './quotes.mjs';
 
 const states={'fund':'基金','stock':'A股'};
 const HEADERS={'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','permissions-policy':'camera=(), microphone=(), geolocation=()','x-frame-options':'DENY'};
@@ -11,7 +13,7 @@ function json(value,status=200){
 export function validCode(kind,code){
   return Object.hasOwn(states,kind)&&typeof code==='string'&&/^\d{6}$/.test(code);
 }
-export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries,snapshotLoader=getSnapshot){
+export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries,snapshotLoader=getSnapshot,quoteLoader=loadQuote){
   async function review(kind,code,env,withAi){
     let market=null;
     try{market=await marketLoader(kind,code);}catch{}
@@ -26,13 +28,47 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
       catch{evidence={items:[],links:[],warnings:['新闻源暂不可用。']};}
     }
     const analysis=analyzer(market.points,{kind,priceKind:market.priceKind,source:market.source});
-    const ai=await getAi(env,kind+':'+code,{...market,asOf:analysis.asOf??market.asOf},analysis,evidence,{generate:withAi});
-    return json({kind,code,market,analysis,evidence,ai});
+    const decisions=evaluateConditions(market,analysis);
+    const ai=await getAi(env,kind+':'+code,{...market,asOf:analysis.asOf??market.asOf},{...analysis,decisions},evidence,{generate:withAi});
+    return json({kind,code,market,analysis,evidence,ai,decisions});
   }
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.1.1',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.2.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/quote'){
+        if(req.method!=='GET') return json({error:'方法不支持。'},405);
+        const kind=url.searchParams.get('kind'),code=url.searchParams.get('code');
+        if(!validCode(kind,code))return json({error:'请选择基金或 A 股，输入六位代码。'},400);
+        // Public, location-independent quotes. Cache is optional, and URL supplied
+        // by the client is never forwarded to an upstream data provider.
+        const cache=globalThis.caches?.default;
+        const cacheKey=new Request(url.origin+'/api/quote?'+new URLSearchParams({kind,code}));
+        if(cache){
+          try{const hit=await cache.match(cacheKey);if(hit)return hit;}catch{}
+        }
+        let quote;
+        try{quote=await quoteLoader(kind,code,{timeoutMs:4000});}catch{}
+        if(!quote||quote.status!=='available'){
+          let m, via='day';
+          try{m=await marketLoader(kind,code,{timeoutMs:2200});}catch{}
+          if(!m?.points?.length){
+            try{m=(await snapshotLoader(kind+':'+code))?.market;via='snapshot';}catch{}
+          }
+          const last=m?.points?.at(-1), prev=m?.points?.at(-2);
+          if(!last)return json({error:'暂无可核实报价。请确认代码或稍后再试。'},503);
+          quote={kind,code,name:m.name,price:last.close,observedAt:m.asOf,
+            priceKind:kind==='fund'?'已披露单位净值':'前复权收盘价',source:m.source,sourceUrl:m.sourceUrl,
+            changePct:prev?.close>0?(last.close/prev.close-1)*100:null,fresh:false,status:'available',
+            note:(kind==='fund'?'盘中估算暂不可用。':'快照不是盘中报价。')+(via==='snapshot'?' 显示备用日线快照。':' 显示已结束观测日。')};
+        }
+        const reply=json({quote});
+        if(cache){
+          const saved=new Response(reply.clone().body,{headers:{...Object.fromEntries(reply.headers),'cache-control':'public, max-age=35'}});
+          try{await cache.put(cacheKey,saved);}catch{}
+        }
+        return reply;
+      }
       if(url.pathname==='/api/review'){
         if(!['GET','POST'].includes(req.method)) return json({error:'方法不支持。'},405);
         if(req.method==='POST'&&(req.headers.get('origin')!==url.origin||req.headers.get('sec-fetch-site')==='cross-site')){

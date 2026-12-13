@@ -1,0 +1,40 @@
+#watchlist{margin:14px 0 20px}
+#watchlist .wl-head,#watchlist .wl-controls,#watchlist .wl-actions,#watchlist .wl-meta,#watchlist .wl-price{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+#watchlist .wl-head{justify-content:space-between}
+#watchlist h2{margin:0}
+#watchlist .wl-count{margin-left:8px;font:13px ui-monospace,monospace;color:var(--muted)}
+#watchlist .wl-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#watchlist .wl-controls select,#watchlist .wl-item{background:#0e1c21}
+#watchlist .wl-empty{color:var(--muted);border:1px dashed var(--line);border-radius:9px;padding:12px 14px;margin:15px 0}
+#watchlist .wl-feedback{color:var(--mint);font-size:13px}
+#watchlist p:empty,#watchlist .wl-list:empty{display:none}
+#watchlist .wl-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+#watchlist .wl-item{border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;gap:12px;padding:12px 14px}
+#watchlist .wl-item.wl-alert{border-color:var(--accent)}
+#watchlist .wl-body{flex:1;display:grid;grid-template-columns:minmax(135px,1fr) minmax(160px,1fr) minmax(185px,1.3fr);align-items:center;gap:6px 14px;overflow-wrap:anywhere}
+#watchlist .wl-name span{display:block}
+#watchlist .wl-price{font:14px ui-monospace,monospace;gap:6px 10px}
+#watchlist .wl-price strong{font-size:19px}
+#watchlist .wl-up{color:#ffa6a0}
+#watchlist .wl-down{color:var(--mint)}
+#watchlist .wl-meta{gap:0 8px}
+#watchlist .wl-badge,#watchlist .wl-warning{color:var(--accent)}
+#watchlist .wl-badge{font:12px system-ui,sans-serif}
+#watchlist .wl-body>.wl-warning,#watchlist .wl-note{grid-column:1/-1}
+#watchlist .wl-actions{gap:6px}
+#watchlist .wl-actions button{font-size:13px}
+#watchlist .wl-remove{background:transparent;color:var(--muted)}
+#watchlist .wl-hint{margin:10px 0 0}
+@media(max-width:860px){
+  #watchlist .wl-body{grid-template-columns:1fr 1fr}
+  #watchlist .wl-meta{grid-column:1/-1}
+}
+@media(max-width:620px){
+  #watchlist .wl-item{align-items:stretch;flex-direction:column;gap:9px;padding:12px}
+  #watchlist .wl-controls{gap:6px}
+  #watchlist .wl-controls button,#watchlist .wl-controls select{padding:8px;font-size:13px}
+  #watchlist .wl-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #watchlist .wl-price{justify-content:flex-end}
+  #watchlist .wl-actions button:first-child{flex:1}
+  #watchlist .wl-actions button:last-child{padding-inline:16px}
+}
