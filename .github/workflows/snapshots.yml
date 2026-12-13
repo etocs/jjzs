@@ -1,0 +1,26 @@
+name: Refresh public market watchlist
+on:
+  schedule:
+    - cron: '45 12 * * 1-5'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: market-watchlist-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'etocs/jjzs' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/refresh-watchlist.mjs
+      - name: Commit validated snapshots only
+        run: |
+          git diff --quiet -- data/watchlist.json && exit 0
+          git add data/watchlist.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh verified watchlist observations'
+          git push origin HEAD:main

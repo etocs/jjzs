@@ -43,7 +43,7 @@ function show(r){
   $('basis').textContent=[m.priceKind,a.unit,asOf].filter(Boolean).join(' · ');
   chart(m.points.filter(p=>!asOf||p.date<=asOf));
   const p=$('provenance');p.replaceChildren(el('span','行情来源：'));
-  p.append(anchor(m.sourceUrl,m.source||'数据来源')||el('span',m.source||''),el('span',' · 不保证实时，请核对行情时间。'));
+  p.append(anchor(m.sourceUrl,m.source||'数据来源')||el('span',m.source||''),el('span',m.via==='snapshot'?' · 行情源暂不可用，正在显示备用快照；请核对上方观测日期。':' · 不保证实时，请核对行情时间。'));
   $('trend').textContent=a.trend||'走势与情景';$('analysis').textContent=[a.summary,a.trendMethod].filter(Boolean).join(' ');
   const labels={ma5:'MA5',ma20:'MA20',ma60:'MA60',momentum20Pct:'20期涨跌 %',volatility20Pct:'20期波动 %',drawdown20Pct:'20期回撤 %'};
   $('metrics').replaceChildren(...Object.entries(labels).filter(([k])=>a.metrics?.[k]!=null).map(([k,v])=>el('span',v+' '+format(a.metrics[k]))));
