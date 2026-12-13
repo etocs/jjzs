@@ -98,7 +98,7 @@ const row = (code, title) => '<tr><td><a href="http://guba.eastmoney.com/news,of
   '<td class="td05" width="15%">06-04 18:09</td></tr>'
 
 test('only relevant, recent, uniquely linked titles; comments isolated by fund; no author/body leaks', async () => {
-  const feed = rss('示例混合净值变动') + rss('示例混合净值变动') + rss('示例混合资产', 'https://evil.com') +
+  const feed = rss('示例混合A净值变动') + rss('示例混合A净值变动') + rss('示例混合资产', 'https://evil.com') +
     rss('示例混合净值变化', 'https://news.google.com/rss/articles/otherarticle', 'Wed, 01 Jan 2025 09:00:00 GMT') +
     rss('无关股票', 'https://news.google.com/rss/articles/otherstory')
   const html = row('000001', '其他基金讨论标题') + row('110022', '加群领福利现在报名') +
@@ -106,7 +106,7 @@ test('only relevant, recent, uniquely linked titles; comments isolated by fund; 
   const fetch = async url => new Response(url.includes('news.google.com') ? feed : html)
   const result = await loadEvidence('示例混合A', '110022', { now, kind:'fund', fetch })
   assert.deepEqual(result.items.map(i => [i.title, i.kind]), [
-    ['示例混合净值变动', 'news'], ['近期净值有波动', 'comment']
+    ['示例混合A净值变动', 'news'], ['近期净值有波动', 'comment']
   ])
   assert.doesNotMatch(JSON.stringify(result), /私密昵称|img src|evil\.com/)
   assert.match(result.warnings.join(' '), /未核实观点/)
@@ -129,3 +129,13 @@ test('links and explicit missing coverage survive upstream outages; search input
   assert.ok(result.warnings.length >= 2)
   assert.ok(result.links.every(link => link.url.startsWith('https://') && !link.url.includes('&a=1')))
 })
+
+test('fund RSS requires exact fund name or explicit fund code; overlapping fund names never match', async () => {
+  const titles = ['华夏成长发现混合A基金重仓该股', '华夏成长混合净值更新',
+    '华夏成长混合A净值更新', '基金代码：000001净值更新', '平安银行000001公告'];
+  const fetch = async url => new Response(url.includes('news.google') ?
+    titles.map((t,i)=>rss(t,'https://news.google.com/rss/articles/article00'+i)).join('') : '');
+  const evidence = (name,code)=>loadEvidence(name,code,{now,kind:'fund',fetch});
+  assert.deepEqual((await evidence('华夏成长混合','000001')).items.map(i=>i.title),[titles[1],titles[3]]);
+  assert.deepEqual((await evidence('华夏成长发现混合A','027193')).items.map(i=>i.title),[titles[0]]);
+});
