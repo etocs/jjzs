@@ -16,7 +16,7 @@ test('invalid dimensions, nonnumeric ids and cross origin AI fail closed',async(
   assert.equal(foreign.status,403);
 });
 test('failure supplies no synthetic fallback; catalog report is labeled',async()=>{
-  let w=createWorker(async()=>null);
+  let w=createWorker(async()=>null,undefined,undefined,async()=>null);
   let q=new Request('https://fund.example/api/review?kind=fund&code=110022');
   assert.equal((await w.fetch(q,{})).status,503);
   w=createWorker(async()=>m,async()=>ev,()=>an);

@@ -1,6 +1,7 @@
 import {loadMarket,loadEvidence} from './market.mjs';
 import {analyzeSeries} from './analysis.mjs';
 import {getAi} from './ai.mjs';
+import {getSnapshot} from './snapshot.mjs';
 
 const states={'fund':'基金','stock':'A股'};
 const HEADERS={'x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','permissions-policy':'camera=(), microphone=(), geolocation=()','x-frame-options':'DENY'};
@@ -10,23 +11,28 @@ function json(value,status=200){
 export function validCode(kind,code){
   return Object.hasOwn(states,kind)&&typeof code==='string'&&/^\d{6}$/.test(code);
 }
-export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries){
+export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence,analyzer=analyzeSeries,snapshotLoader=getSnapshot){
   async function review(kind,code,env,withAi){
-    const market=await marketLoader(kind,code);
+    let market=null;
+    try{market=await marketLoader(kind,code);}catch{}
+    let evidence;
     if(!market||!Array.isArray(market.points)||!market.points.length){
-      return json({error:'暂时没有可核对的行情。请确认市场和代码，稍后再试。'},503);
+      const snap=await snapshotLoader(kind+':'+code);
+      if(!snap)return json({error:'此标的行情源暂不可用，且没有备用快照。可稍后再试或查看首页示例。'},503);
+      market={...snap.market,via:'snapshot',collectedAt:snap.collectedAt};
+      evidence={...snap.evidence,warnings:['以下资讯为备用快照，不是当前实时检索。',...(snap.evidence?.warnings??[])]};
+    }else{
+      try{evidence=await evidenceLoader(market.name,code,{kind});}
+      catch{evidence={items:[],links:[],warnings:['新闻源暂不可用。']};}
     }
     const analysis=analyzer(market.points,{kind,priceKind:market.priceKind,source:market.source});
-    let evidence;
-    try{evidence=await evidenceLoader(market.name,code,{kind});}
-    catch{evidence={items:[],links:[],warnings:['新闻源暂不可用。']};}
     const ai=await getAi(env,kind+':'+code,{...market,asOf:analysis.asOf??market.asOf},analysis,evidence,{generate:withAi});
     return json({kind,code,market,analysis,evidence,ai});
   }
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.1.0',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.1.1',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
       if(url.pathname==='/api/review'){
         if(!['GET','POST'].includes(req.method)) return json({error:'方法不支持。'},405);
         if(req.method==='POST'&&(req.headers.get('origin')!==url.origin||req.headers.get('sec-fetch-site')==='cross-site')){
