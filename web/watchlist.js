@@ -68,7 +68,7 @@
   warning.setAttribute('role','alert');
   const empty = el('p','在上方选择基金或 A 股，输入六位代码，点击「加入自选」。','wl-empty');
   root.append(head, status, empty, feedback, warning, alerts, list,
-    el('p','自选仅存于本机浏览器。页面可见时每 60 秒查询一次，提醒只在本页显示。行情时间为北京时间，可能延迟；基金估值不等于实际净值。','small wl-hint'));
+    el('p','自选仅存于本机浏览器。页面可见时每 60 秒查询一次，提醒只在本页显示。行情时间为北京时间，可能延迟；基金估值不等于实际净值。站内报价缺失时，浏览器可向腾讯查询股票代码，不发送持仓。','small wl-hint'));
 
   function save() {
     try {
@@ -198,8 +198,17 @@
     row.request = call;
     const timeout = setTimeout(() => call.abort(), 20000);
     try {
-      const response = await fetch('/api/quote?' + new URLSearchParams(row.item), {signal:call.signal, cache:'no-store'});
-      const q = response.ok && (await response.json())?.quote;
+      let q;
+      try {
+        const response = await fetch('/api/quote?' + new URLSearchParams(row.item), {signal:call.signal, cache:'no-store'});
+        q = response.ok && (await response.json())?.quote;
+      } catch { if(call.signal.aborted)throw Error(); }
+      if(row.item.kind==='stock'&&!q?.fresh&&!call.signal.aborted){
+        try {
+          const {loadBrowserStockQuote}=await import('./quote-parser.js');
+          q=(await loadBrowserStockQuote(row.item.code,{signal:call.signal}))||q;
+        } catch { /* Same-origin snapshot remains the fallback if CORS or data fails. */ }
+      }
       if (call.signal.aborted || !valid(q) || key(q) !== key(row.item) || q.status !== 'available' ||
           !positive(q.price) || !q.priceKind || !stamp(q.observedAt)) throw Error();
       if (row.request !== call) return;

@@ -41,7 +41,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.2',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.3',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
       if(url.pathname==='/api/search-stock'){
         if(req.method!=='GET')return json({error:'方法不支持。'},405);
         const term=(url.searchParams.get('q')??'').trim();
@@ -80,9 +80,16 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
         // Public, location-independent quotes. Cache is optional, and URL supplied
         // by the client is never forwarded to an upstream data provider.
         const cache=globalThis.caches?.default;
-        const cacheKey=new Request(url.origin+'/api/quote?'+new URLSearchParams({kind,code}));
+        const cacheKey=new Request(url.origin+'/api/quote?'+new URLSearchParams({kind,code,...(kind==='stock'?{v:'2'}:{})}));
         if(cache){
-          try{const hit=await cache.match(cacheKey);if(hit)return hit;}catch{}
+          try{
+            const hit=await cache.match(cacheKey);
+            if(hit){
+              if(kind!=='stock')return hit;
+              const saved=(await hit.clone().json()).quote;
+              if(!saved?.fresh||Date.now()-Date.parse(saved.observedAt)<=300000)return hit;
+            }
+          }catch{}
         }
         let quote;
         if(kind==='fund'){
@@ -99,7 +106,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
             quote={...estimate,previousNav:published.price,previousNavDate:published.observedAt};
           }
         }else{
-          try{quote=await quoteLoader(kind,code,{timeoutMs:4000});}catch{}
+          try{quote=await quoteLoader(kind,code,{timeoutMs:6800});}catch{}
         }
         if(!quote||quote.status!=='available'){
           let m, via='day';
@@ -116,7 +123,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
         }
         const reply=json({quote});
         if(cache){
-          const saved=new Response(reply.clone().body,{headers:{...Object.fromEntries(reply.headers),'cache-control':'public, max-age=35'}});
+          const saved=new Response(reply.clone().body,{headers:{...Object.fromEntries(reply.headers),'cache-control':'public, max-age='+(kind==='stock'&&!quote.fresh?8:35)}});
           try{await cache.put(cacheKey,saved);}catch{}
         }
         return reply;
@@ -138,7 +145,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
       const hdr=new Headers(served.headers);
       for(const [k,v] of Object.entries(HEADERS))hdr.set(k,v);
       if(url.pathname!=='/portfolio'&&url.pathname!=='/portfolio.html')hdr.set('content-security-policy',
-        "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+        "default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://qt.gtimg.cn; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
       return new Response(served.body,{status:served.status,headers:hdr});
     },
     async scheduled(event,env,ctx){
