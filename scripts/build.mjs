@@ -7,3 +7,5 @@ const portfolio=(await readFile('index.html','utf8'))
 await writeFile('dist/portfolio.html',portfolio);
 
 await cp('data/nav-catalog','dist/_nav',{recursive:true});
+
+await copyFile('worker/quotes.mjs','dist/quote-parser.js');

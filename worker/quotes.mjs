@@ -7,12 +7,13 @@ const LIMIT = 64 * 1024
 
 async function read(url, options, encoding = 'utf-8') {
   const timerController = new AbortController()
-  const timeout = Math.min(4000, Math.max(1, Number(options.timeoutMs) || 1800))
+  const timeout = Math.min(7500, Math.max(1, Number(options.timeoutMs) || 1800))
   const timer = setTimeout(() => timerController.abort(), timeout)
   try {
     const decoder = new TextDecoder(encoding, {fatal:true})
     const res = await (options.fetch ?? options.fetchImpl ?? fetch)(url, {
-      redirect:'error', credentials:'omit', signal:timerController.signal
+      redirect:'error', credentials:'omit', referrerPolicy:'no-referrer',
+      signal:options.signal ? AbortSignal.any([options.signal,timerController.signal]) : timerController.signal
     })
     if (!res.ok || !res.body || Number(res.headers.get('content-length')) > LIMIT)
       throw Error('行情不可用')
@@ -47,7 +48,7 @@ function validDay(day) {
 }
 
 function timing(observedAt, now) {
-  if (!validDay(observedAt.slice(0, 10)) ||
+  if (!Number.isFinite(now) || !validDay(observedAt.slice(0, 10)) ||
       !/T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d\+08:00$/.test(observedAt)) throw Error()
   const ms = Date.parse(observedAt)
   if (!(ms <= now && now - ms < 14 * DAY) || new Date(ms + CN).getUTCDay() % 6 === 0) throw Error()
@@ -112,7 +113,8 @@ export async function loadQuote(kind, code, options = {}) {
   if (!['stock','fund'].includes(kind) || typeof code !== 'string' || !/^\d{6}$/.test(code) ||
       (kind === 'stock' && !/^(?:60[0135]|68[89]|00[0-3]|30[0-2])\d{3}$/.test(code)))
     throw TypeError('请使用六位基金或沪深 A 股代码')
-  const now = Number(options.now ?? Date.now())
+  const clock = options.clock ?? (() => options.now ?? Date.now())
+  const now = Number(clock())
   if (!Number.isFinite(now)) return null
   if (kind === 'fund') {
     if (!inSession(now)) return null
@@ -122,19 +124,45 @@ export async function loadQuote(kind, code, options = {}) {
     } catch { return null }
   }
   const symbol = (code.startsWith('6') ? 'sh' : 'sz') + code
-  let quote = null
-  try {
-    const text = await read('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=' + symbol + ',day,,,5,qfq', options)
-    // qt is the unadjusted ticker, not the adjusted qfqday series.
-    quote = parseStock(JSON.parse(text).data[symbol].qt[symbol], symbol, now)
-    if (quote.fresh || !inSession(now)) return quote
-  } catch { /* Try Tencent's compact feed, with the same validation. */ }
-  try {
-    const text = await read('https://qt.gtimg.cn/q=' + symbol, options, 'gbk')
-    const item = /^v_((?:sh|sz)\d{6})="([^"\r\n]+)";?$/.exec(text.trim())
-    if (item?.[1] !== symbol) return quote
-    const other = parseStock(item[2].split('~'), symbol, now)
-    if (!quote || other.observedAt > quote.observedAt) return other
-  } catch { /* Unavailable is different from a zero price or unchanged market. */ }
-  return quote
+  const stockOptions={...options,timeoutMs:options.timeoutMs??6800}
+  let latest=null
+  const accept=async loader=>{
+    const q=await loader()
+    if(!latest||q.observedAt>latest.observedAt)latest=q
+    if(!q.fresh)throw Error('delayed quote')
+    return q
+  }
+  const json=()=>accept(async()=>{
+    const text=await read('https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=' + symbol + ',day,,,5,qfq',stockOptions)
+    return parseStock(JSON.parse(text).data[symbol].qt[symbol],symbol,Number(clock()))
+  })
+  const compact=()=>accept(()=>compactStock(symbol,stockOptions,clock))
+  // Try both transports in-session. Validate as of receipt, not request start:
+  // the exchange can publish a new tick while either request is on the wire.
+  if(inSession(now)){
+    try{return await Promise.any([json(),compact()])}catch{return latest}
+  }
+  try{await json()}catch{}
+  if(!latest){try{await compact()}catch{}}
+  return latest
+}
+
+async function compactStock(symbol,options,clock){
+  const text=await read('https://qt.gtimg.cn/q=' + symbol,options,'gbk')
+  const item=/^v_((?:sh|sz)\d{6})="([^"\r\n]+)";?$/.exec(text.trim())
+  if(item?.[1]!==symbol)throw Error('unexpected ticker')
+  return parseStock(item[2].split('~'),symbol,Number(clock()))
+}
+
+// Browser-only last resort for A-share watchlist quotes when this site's
+// Worker cannot reach the provider. Only the public ticker is transmitted.
+export async function loadBrowserStockQuote(code,options={}){
+  if(!/^(?:60[0135]|68[89]|00[0-3]|30[0-2])\d{3}$/.test(code??''))return null
+  const clock=options.clock??Date.now
+  if(options.signal?.aborted||!inSession(Number(clock())))return null
+  const symbol=(code.startsWith('6')?'sh':'sz')+code
+  try{
+    const q=await compactStock(symbol,{...options,timeoutMs:options.timeoutMs??6500},clock)
+    return q.fresh?{...q,source:'腾讯自选股 · 浏览器直连'}:null
+  }catch{return null}
 }

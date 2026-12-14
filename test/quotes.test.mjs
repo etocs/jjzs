@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { loadQuote } from '../worker/quotes.mjs'
+import { loadQuote, loadBrowserStockQuote } from '../worker/quotes.mjs'
 
 const now = Date.parse('2026-12-11T10:03:00+08:00')
 const fund = {fundcode:'110022', name:'示例股票基金', jzrq:'2026-12-10', dwjz:'2.0000',
@@ -63,11 +63,12 @@ test('ticker uses unadjusted quote not adjusted close, validates SZ exchange and
     calls.push([url,init])
     return new Response(snapshot({0:'51',2:'000001'},'sz000001'))
   }})
-  assert.equal(calls.length,1)
+  assert.equal(calls.length,2)
   assert.equal(calls[0][0],'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz000001,day,,,5,qfq')
   assert.equal(calls[0][1].redirect,'error')
   assert.equal(calls[0][1].credentials,'omit')
   assert.ok(calls[0][1].signal)
+  assert.equal(calls[1][0],'https://qt.gtimg.cn/q=sz000001')
   assert.equal(q.price,19.5)
   assert.equal(q.previousClose,20)
   assert.equal(q.changePct,-2.5)
@@ -110,4 +111,39 @@ test('timeout, oversized responses and errors return null, not zero', async () =
   assert.equal(await loadQuote('fund','110022',{fetch,now,timeoutMs:5}),null)
   assert.equal(await getFund(' '.repeat(65537) + jsonp()),null)
   assert.equal(await loadQuote('stock','000001',{now,fetch:async () => {throw Error('test')}}),null)
+})
+
+test('both routes check in-flight ticks at receipt, rejecting genuinely future ticks',async()=>{
+  const tick=Date.parse('2026-12-11T10:01:00+08:00')
+  for(const transport of ['compact','json'])for(const offset of [-1,1000]){
+    let time=tick-1000
+    const q=await loadQuote('stock','600519',{clock:()=>time,fetch:async url=>{
+      const compact=url.startsWith('https://qt.gtimg.cn/')
+      if(compact!==(transport==='compact'))return new Response('',{status:502})
+      time=tick+offset
+      return new Response(compact?'v_sh600519="'+row({1:'Fixture'}).join('~')+'";':snapshot())
+    }})
+    assert.equal(q?.fresh??false,offset>=0)
+  }
+})
+test('usable compact observation does not wait for the unavailable JSON transport',async()=>{
+  const q=await loadQuote('stock','600519',{now,timeoutMs:400,fetch:async (url,init)=>{
+    if(url.includes('web.ifzq'))return new Promise((_,reject)=>init.signal.addEventListener('abort',()=>reject(Error()),{once:true}))
+    return new Response('v_sh600519="'+row({1:'Fixture'}).join('~')+'";')
+  }})
+  assert.equal(q.fresh,true)
+})
+test('browser fallback only requests matching stock in market hours, no credentials or referrer',async()=>{
+  let calls=0
+  const opts={clock:()=>now,fetch:async (url,init)=>{
+    calls++
+    assert.equal(url,'https://qt.gtimg.cn/q=sh600519')
+    assert.equal(init.credentials,'omit')
+    assert.equal(init.referrerPolicy,'no-referrer')
+    return new Response('v_sh600519="'+row({1:'Fixture'}).join('~')+'";')
+  }}
+  assert.equal((await loadBrowserStockQuote('600519',opts)).fresh,true)
+  assert.equal(await loadBrowserStockQuote('110022',opts),null)
+  assert.equal(await loadBrowserStockQuote('600519',{...opts,clock:()=>now+86400000}),null)
+  assert.equal(calls,1)
 })
