@@ -68,3 +68,27 @@ test('real bundled assets serve non-default codes through Worker and value exist
   const hidden=await make().fetch(new Request('https://example.test/_nav/0.txt'),{ASSETS:assets});
   assert.equal(hidden.status,404);
 });
+
+test('quotes read a newer remote catalog without redeployment and never downgrade on lag or failure',async()=>{
+  const bundled=assetsFor(packPages([parseNavPage(valid)],now));
+  const newer=valid.replace('2026-12-11','2026-12-12').replace('1.0761','1.0762');
+  const remote=assetsFor(packPages([parseNavPage(newer)],now));
+  const code='019700';
+  const quote=await catalogQuote(code,bundled,now,{fetcher:(url,init)=>{
+    assert.equal(url,'https://raw.githubusercontent.com/etocs/jjzs/main/data/nav-catalog/0.txt');
+    assert.equal(init.credentials,'omit');
+    assert.equal(init.redirect,'error');
+    return remote.fetch(new Request('https://example.test/_nav/0.txt'));
+  }});
+  assert.deepEqual([quote?.observedAt,quote?.price,quote?.fresh],['2026-12-12',1.0762,false]);
+  for(const fetcher of [
+    ()=>bundled.fetch(new Request('https://example.test/_nav/0.txt')),
+    ()=>new Response('not gzip'),
+    ()=>new Response('x',{headers:{'content-length':'200000'}}),
+    ()=>new Response('missing',{status:404}),
+    ()=>{throw Error('offline');},
+  ]){
+    const q=await catalogQuote(code,remote,now,{fetcher});
+    assert.deepEqual([q?.observedAt,q?.price,q?.source],['2026-12-12',1.0762,'天天基金 · 净值表备用']);
+  }
+});
