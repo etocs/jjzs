@@ -41,7 +41,7 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
   return {
     async fetch(req,env){
       let url=new URL(req.url);
-      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.3',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
+      if(url.pathname==='/api/health')return json({status:'ok',app:'jjzs',version:'1.4.4',aiConfigured:Boolean(env.AI&&env.REVIEW_DB)});
       if(url.pathname==='/api/search-stock'){
         if(req.method!=='GET')return json({error:'方法不支持。'},405);
         const term=(url.searchParams.get('q')??'').trim();
@@ -155,4 +155,5 @@ export function createWorker(marketLoader=loadMarket,evidenceLoader=loadEvidence
     }
   };
 }
-export default createWorker();
+export default createWorker(undefined,undefined,undefined,undefined,undefined,undefined,undefined,
+  (code,assets)=>catalogQuote(code,assets,Date.now(),{fetcher:fetch}));
