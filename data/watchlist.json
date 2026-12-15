@@ -1,13 +1,9 @@
 {
   "fund:110022": {
-    "collectedAt": "2026-12-13T05:17:09.469Z",
+    "collectedAt": "2026-12-15T10:20:59.857Z",
     "market": {
       "name": "易方达消费行业股票A",
       "points": [
-        {
-          "date": "2026-04-20",
-          "close": 3.146
-        },
         {
           "date": "2026-04-21",
           "close": 3.141
@@ -643,40 +639,44 @@
         {
           "date": "2026-12-11",
           "close": 3.1
+        },
+        {
+          "date": "2026-12-14",
+          "close": 3.128
         }
       ],
       "source": "天天基金",
       "sourceUrl": "https://fund.eastmoney.com/110022.html",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "priceKind": "单位净值"
     },
     "evidence": {
       "items": [
         {
-          "title": "你TM不想骂人的",
-          "date": "2026-12-12",
-          "url": "https://guba.eastmoney.com/news,of110022,1804801247.html",
+          "title": "这经理该用用心了！",
+          "date": "2026-12-15",
+          "url": "https://guba.eastmoney.com/news,of110022,1810121880.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
         },
         {
-          "title": "【收评|中证主要消费】中证主要消费微跌0.03%，茅台王子酒零售价下调15.5%",
-          "date": "2026-12-11",
-          "url": "https://guba.eastmoney.com/news,of110022,1809002940.html",
+          "title": "三大指数午后翻红！分歧加大，电池、芯片等我持基不动",
+          "date": "2026-12-15",
+          "url": "https://guba.eastmoney.com/news,of110022,1809970668.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
         },
         {
-          "title": "行情震荡，还是黑色周五来了",
-          "date": "2026-12-11",
-          "url": "https://guba.eastmoney.com/news,of110022,1808855838.html",
+          "title": "半导体设备板块异动拉升，直接带动科创50走强，盘中涨超1%。我的019768今天",
+          "date": "2026-12-15",
+          "url": "https://guba.eastmoney.com/news,of110022,1810022848.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
         },
         {
-          "title": "组合配置核心是对冲风险，股债走势错位。丰和纯债这条长债赛道，今日34蛋，一周21",
-          "date": "2026-12-11",
-          "url": "https://guba.eastmoney.com/news,of110022,1808976611.html",
+          "title": "算力链条里光模块热度一直在线，科技动力深耕光通信，精选产业链个股，继续看好。",
+          "date": "2026-12-15",
+          "url": "https://guba.eastmoney.com/news,of110022,1809912566.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
         }
@@ -709,14 +709,10 @@
     }
   },
   "fund:000001": {
-    "collectedAt": "2026-12-13T05:31:12.124Z",
+    "collectedAt": "2026-12-15T10:20:59.857Z",
     "market": {
       "name": "华夏成长混合",
       "points": [
-        {
-          "date": "2026-04-20",
-          "close": 1.127
-        },
         {
           "date": "2026-04-21",
           "close": 1.121
@@ -1352,35 +1348,46 @@
         {
           "date": "2026-12-11",
           "close": 1.04
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1.027
         }
       ],
       "source": "天天基金",
       "sourceUrl": "https://fund.eastmoney.com/000001.html",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-14",
       "priceKind": "单位净值"
     },
     "evidence": {
       "items": [
+        {
+          "title": "国证机器人指数今天盘中直接冲了近4%，这波反弹确实有点东西。手里这只020894",
+          "date": "2026-12-15",
+          "url": "https://guba.eastmoney.com/news,of000001,1810009935.html",
+          "source": "天天基金 · 基金吧动态",
+          "kind": "comment"
+        },
+        {
+          "title": "最近表现越来越差！",
+          "date": "2026-12-14",
+          "url": "https://guba.eastmoney.com/news,of000001,1809620104.html",
+          "source": "天天基金 · 基金吧动态",
+          "kind": "comment"
+        },
+        {
+          "title": "这个基金成立快25年了。今天的净值是1.04元。也就是说25前买入1元，过了25",
+          "date": "2026-12-14",
+          "url": "https://guba.eastmoney.com/news,of000001,1809598037.html",
+          "source": "天天基金 · 基金吧动态",
+          "kind": "comment"
+        },
         {
           "title": "今日的凈值与十大持仓股的涨幅差距太大，偷吃太多，基金经理不能这样玩。太恶心了。",
           "date": "2026-12-10",
           "url": "https://guba.eastmoney.com/news,of000001,1808398480.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
-        },
-        {
-          "title": "华夏基金管理有限公司关于暂停部分电子交易的服务提示",
-          "date": "2026-12-04",
-          "url": "https://guba.eastmoney.com/news,of000001,1806424269.html",
-          "source": "天天基金 · 公告动态",
-          "kind": "announcement"
-        },
-        {
-          "title": "华夏基金管理有限公司关于旗下证券投资基金估值调整情况的公告",
-          "date": "2026-12-03",
-          "url": "https://guba.eastmoney.com/news,of000001,1804851822.html",
-          "source": "天天基金 · 公告动态",
-          "kind": "announcement"
         }
       ],
       "links": [
@@ -1404,34 +1411,17 @@
         }
       ],
       "warnings": [
+        "未获取到近 30 天相关公开新闻标题",
         "公众号仅提供检索入口，未纳入本次复盘",
-        "基金吧为未核实观点，日期按列表动态时间，不作交易依据",
-        "已排除不能确认属于该基金的资讯。",
-        "未获取到近 30 天相关公开新闻标题"
+        "基金吧为未核实观点，日期按列表动态时间，不作交易依据"
       ]
     }
   },
   "stock:600519": {
-    "collectedAt": "2026-12-13T05:31:12.124Z",
+    "collectedAt": "2026-12-15T10:20:59.857Z",
     "market": {
       "name": "贵州茅台",
       "points": [
-        {
-          "date": "2026-04-20",
-          "close": 1382.866,
-          "o": 1374.976,
-          "h": 1385.916,
-          "l": 1371.976,
-          "volume": 36451
-        },
-        {
-          "date": "2026-04-21",
-          "close": 1383.986,
-          "o": 1382.976,
-          "h": 1391.876,
-          "l": 1381.976,
-          "volume": 21754
-        },
         {
           "date": "2026-04-22",
           "close": 1381.476,
@@ -2695,34 +2685,64 @@
           "h": 1550,
           "l": 1510.6,
           "volume": 49685
+        },
+        {
+          "date": "2026-12-14",
+          "close": 1539.8,
+          "o": 1535,
+          "h": 1549.89,
+          "l": 1533.01,
+          "volume": 27609
+        },
+        {
+          "date": "2026-12-15",
+          "close": 1525,
+          "o": 1535.8,
+          "h": 1558.73,
+          "l": 1520.9,
+          "volume": 36887
         }
       ],
       "source": "腾讯自选股",
       "sourceUrl": "https://gu.qq.com/sh600519/gp",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-15",
       "priceKind": "前复权收盘价"
     },
     "evidence": {
       "items": [
         {
-          "title": "年内11股市值增超千亿，贵州茅台位列第六",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBkZktzbFYzTWJTYi1XNllLckV1dTdDYjl1VlVBQk9KajZlRTFhUmhWSU5QdUtZSTdXaXdiMC0yYWRfNHcwVkxjZEwxTGVlbDdva1FFck1vRlNwSThLMGlGTnEyYkRmOWJidzN2dHJpQVNQeG14LVk3Rg?oc=5",
-          "date": "2026-12-13",
-          "source": "新浪财经",
+          "title": "贵州茅台独守千元股阵营，为何A股高价股难逃“茅台魔咒”？",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0RU5rbEV6aE10RGVPelZTSG9LZzhTNEVZV0NTMHNLdm42MUZYOExxQ19qYzJvM283T0MwdEdlYjBBMDN0d2czdEdfVkNTM3M1WTlfVUwybXNqSVpQbjZISzlvb1NGNGZCbkFEQUE2NEFBUQ?oc=5",
+          "date": "2026-12-15",
+          "source": "ThePaper.cn",
           "kind": "news"
         },
         {
-          "title": "贵州茅台中期分红超320亿元创三年新高，每10股派发现金红利256元",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1lNC1tU3FmcERTMUdRNHRnSC1KRm42WDhuMDNLZGYzX0VQU203TFJ2VGhybnkzbUozM2VQMnAyUlRueEJpT09KMDh2Q2UzU1BRTFUtUHRqMDFKaHo1UlFsNzFwdnh0UQ?oc=5",
-          "date": "2026-12-12",
-          "source": "东方财富网",
+          "title": "贵州茅台涨超1%，现报1558.67元，刷新年内新高，较阶段低点涨幅超25%。",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5RRTJiN2ZPTTFIMERncW1paF9seEYzbTYtQmQ1c2dNTUdkcklORW44Z0ZtclYwSXlXSVFWakM5N201UUJFNWxxTmhiMA?oc=5",
+          "date": "2026-12-15",
+          "source": "手机新浪网",
           "kind": "news"
         },
         {
-          "title": "贵州茅台将派发现金红利320亿",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB0SmZPQ2dJUmFJeVVwRU1QQTBKRGF1c0xEOS1SM0pzeGxUSWRWRjBXWVFPYUgyQTYxNWZ4TTBWS2dZcElqc1ZVaE1zdzc1WTlnaXlhNjNVTVBOMG01WENGWg?oc=5",
-          "date": "2026-12-12",
-          "source": "东方财富网",
+          "title": "贵州茅台捐赠1000万元支援甘肃会宁抗震救灾工作",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGNEZjRkF2XzgydFBxZllreTUwajhCQ28tREx0Zkd0c1cxX2V6RnFaXzBVY2FyeklycjZDQmVYdG5hRzlOTHA0Q3RqZjQyRmczUENCSURWS2NFczJnZ0ZHbjJULXk?oc=5",
+          "date": "2026-12-15",
+          "source": "新京报",
+          "kind": "news"
+        },
+        {
+          "title": "A股“股王”贵州茅台，股价再创年内新高",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCcXNZUXBnNXp6YTByUzMtbWNoQy1WZE0wZkVYRFFmWjBSajFnRG1pN0R5ZW5uQkZ1S0hRVG12QktvWTRqZWszLWV1X1NFUDE4bWpLTmNGTFpPYmM1?oc=5",
+          "date": "2026-12-15",
+          "source": "网易新闻客户端",
+          "kind": "news"
+        },
+        {
+          "title": "A股股王“贵州茅台”再创年内新高",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUU1nYjhpS3B6WHhSbmxTRG5TcGo4cmNxRklJRlVTV2lhLVE3Q0pNUkJoa2V6Z0xfVWRIbWpiRDVNbE9SUnBUc3BNTjdiMEFsZlI2OVlua0N5SkM1eGxJM1JxMXRLRDQtTXpEX21BODFNcThJeG1pSW9MaGNwV0R2OXNLQzYwaVNKU3JtXw?oc=5",
+          "date": "2026-12-15",
+          "source": "Sohu",
           "kind": "news"
         },
         {
@@ -2731,27 +2751,6 @@
           "url": "https://data.eastmoney.com/notices/detail/600519/AN202612111832628858.html",
           "source": "东方财富 · 公司公告",
           "kind": "announcement"
-        },
-        {
-          "title": "贵州茅台股价创年内新高 总市值1.93万亿元",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE93dFdZRG5zQnAyTTZBbTd5Mjd2MmtfRWFBU0pSd19hSFh0em94YnIzZzQ1d3BNYjVDd3NSZVZ5VExVdXBUd1Qyd2EwRld2WTRBaEZ1UF9iamtsMUY5MVoxdExB?oc=5",
-          "date": "2026-12-11",
-          "source": "观点网",
-          "kind": "news"
-        },
-        {
-          "title": "A股“一哥”重回1500元关口！贵州茅台创年内新高，6月触底反弹已超30%，当前唯一一只千元股",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9hR1ZwazJQV0pheGRjSy1mZlk1ZkhVMzNRYVRTZHh1cjBNRmJfcFpYdFY3X0txNXFFS205b0tTdTViX1ViUF92dm1nYjR2X0oxRHVkU0F2c2YtM0ttNmQ3dG54cw?oc=5",
-          "date": "2026-12-11",
-          "source": "金融界",
-          "kind": "news"
-        },
-        {
-          "title": "盘中一度涨至1550元/股！“股王”贵州茅台股价创年内新高",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DNndNcFFWaTJKcURadFByRExPdkppc0hXVnJySXNYc2xBSjFELUVqUzJYTzhrLTBTY3c0bllKbHJkSlVYV2FJeWhES1VLT1B2bDhFNjV3?oc=5",
-          "date": "2026-12-11",
-          "source": "中财网",
-          "kind": "news"
         },
         {
           "title": "贵州茅台:贵州茅台第五届董事会2026年度第八次会议决议公告",
@@ -2796,1474 +2795,1474 @@
       "code": "600519",
       "minute": {
         "status": "ok",
-        "date": "2026-12-11",
-        "asOf": "2026-12-11 15:00",
+        "date": "2026-12-15",
+        "asOf": "2026-12-15 15:00",
         "period": "1m",
         "points": [
           {
             "time": "09:30",
-            "price": 1538.68,
-            "avg": 1538.68,
-            "volume": 866
+            "price": 1535.8,
+            "avg": 1535.8,
+            "volume": 200
           },
           {
             "time": "09:31",
-            "price": 1526.25,
-            "avg": 1532.8764,
-            "volume": 2023
+            "price": 1542,
+            "avg": 1537.0784,
+            "volume": 920
           },
           {
             "time": "09:32",
-            "price": 1521.19,
-            "avg": 1530.9981,
-            "volume": 2577
+            "price": 1541.94,
+            "avg": 1538.0936,
+            "volume": 1169
           },
           {
             "time": "09:33",
-            "price": 1523.61,
-            "avg": 1528.358,
-            "volume": 3437
+            "price": 1543,
+            "avg": 1538.8328,
+            "volume": 1436
           },
           {
             "time": "09:34",
-            "price": 1525.53,
-            "avg": 1527.9238,
-            "volume": 4027
+            "price": 1545,
+            "avg": 1539.8687,
+            "volume": 1759
           },
           {
             "time": "09:35",
-            "price": 1524,
-            "avg": 1527.7416,
-            "volume": 4351
+            "price": 1544.78,
+            "avg": 1540.535,
+            "volume": 2051
           },
           {
             "time": "09:36",
-            "price": 1521.91,
-            "avg": 1527.5644,
-            "volume": 4636
+            "price": 1546.8,
+            "avg": 1541.3856,
+            "volume": 2415
           },
           {
             "time": "09:37",
-            "price": 1523.58,
-            "avg": 1527.1856,
-            "volume": 5057
+            "price": 1548,
+            "avg": 1541.9136,
+            "volume": 2640
           },
           {
             "time": "09:38",
-            "price": 1521.3,
-            "avg": 1526.9879,
-            "volume": 5288
+            "price": 1547.03,
+            "avg": 1542.1802,
+            "volume": 2764
           },
           {
             "time": "09:39",
-            "price": 1522.42,
-            "avg": 1526.5627,
-            "volume": 5652
+            "price": 1544.01,
+            "avg": 1542.3883,
+            "volume": 2960
           },
           {
             "time": "09:40",
-            "price": 1519.95,
-            "avg": 1526.3805,
-            "volume": 5891
+            "price": 1543.64,
+            "avg": 1542.4542,
+            "volume": 3090
           },
           {
             "time": "09:41",
-            "price": 1518.89,
-            "avg": 1526.049,
-            "volume": 6180
+            "price": 1542.42,
+            "avg": 1542.4353,
+            "volume": 3282
           },
           {
             "time": "09:42",
-            "price": 1518.21,
-            "avg": 1525.5565,
-            "volume": 6569
+            "price": 1542.6,
+            "avg": 1542.456,
+            "volume": 3434
           },
           {
             "time": "09:43",
-            "price": 1514.68,
-            "avg": 1524.9162,
-            "volume": 7017
+            "price": 1543.52,
+            "avg": 1542.4779,
+            "volume": 3579
           },
           {
             "time": "09:44",
-            "price": 1511.31,
-            "avg": 1524.238,
-            "volume": 7454
+            "price": 1544.04,
+            "avg": 1542.5188,
+            "volume": 3673
           },
           {
             "time": "09:45",
-            "price": 1511.6,
-            "avg": 1523.6656,
-            "volume": 7802
+            "price": 1543.04,
+            "avg": 1542.5727,
+            "volume": 3843
           },
           {
             "time": "09:46",
-            "price": 1513.7,
-            "avg": 1523.3822,
-            "volume": 8003
+            "price": 1544.96,
+            "avg": 1542.6477,
+            "volume": 3989
           },
           {
             "time": "09:47",
-            "price": 1512.05,
-            "avg": 1522.9899,
-            "volume": 8288
+            "price": 1546.49,
+            "avg": 1542.7605,
+            "volume": 4110
           },
           {
             "time": "09:48",
-            "price": 1512.18,
-            "avg": 1522.7136,
-            "volume": 8510
+            "price": 1547.11,
+            "avg": 1542.8721,
+            "volume": 4217
           },
           {
             "time": "09:49",
-            "price": 1512.51,
-            "avg": 1522.5174,
-            "volume": 8711
+            "price": 1548.28,
+            "avg": 1543.1581,
+            "volume": 4484
           },
           {
             "time": "09:50",
-            "price": 1514.9,
-            "avg": 1522.381,
-            "volume": 8852
+            "price": 1548.09,
+            "avg": 1543.3684,
+            "volume": 4674
           },
           {
             "time": "09:51",
-            "price": 1516,
-            "avg": 1522.289,
-            "volume": 8981
+            "price": 1550.99,
+            "avg": 1544.2347,
+            "volume": 5396
           },
           {
             "time": "09:52",
-            "price": 1516,
-            "avg": 1522.1927,
-            "volume": 9124
+            "price": 1553.87,
+            "avg": 1544.7386,
+            "volume": 5764
           },
           {
             "time": "09:53",
-            "price": 1514.04,
-            "avg": 1522.0675,
-            "volume": 9292
+            "price": 1552,
+            "avg": 1544.9671,
+            "volume": 5936
           },
           {
             "time": "09:54",
-            "price": 1514.95,
-            "avg": 1521.9895,
-            "volume": 9391
+            "price": 1551,
+            "avg": 1545.0924,
+            "volume": 6052
           },
           {
             "time": "09:55",
-            "price": 1518,
-            "avg": 1521.9186,
-            "volume": 9529
+            "price": 1552.8,
+            "avg": 1545.2671,
+            "volume": 6210
           },
           {
             "time": "09:56",
-            "price": 1516.6,
-            "avg": 1521.8463,
-            "volume": 9695
+            "price": 1550.62,
+            "avg": 1545.3882,
+            "volume": 6334
           },
           {
             "time": "09:57",
-            "price": 1515.04,
-            "avg": 1521.7215,
-            "volume": 9895
+            "price": 1549,
+            "avg": 1545.5119,
+            "volume": 6505
           },
           {
             "time": "09:58",
-            "price": 1519.1,
-            "avg": 1521.6478,
-            "volume": 10054
+            "price": 1552.51,
+            "avg": 1545.648,
+            "volume": 6673
           },
           {
             "time": "09:59",
-            "price": 1518.62,
-            "avg": 1521.6083,
-            "volume": 10203
+            "price": 1555.93,
+            "avg": 1546.4552,
+            "volume": 7341
           },
           {
             "time": "10:00",
-            "price": 1518,
-            "avg": 1521.5833,
-            "volume": 10298
+            "price": 1556.81,
+            "avg": 1546.7633,
+            "volume": 7581
           },
           {
             "time": "10:01",
-            "price": 1518.79,
-            "avg": 1521.5401,
-            "volume": 10423
+            "price": 1555.31,
+            "avg": 1547.0785,
+            "volume": 7830
           },
           {
             "time": "10:02",
-            "price": 1520.4,
-            "avg": 1521.518,
-            "volume": 10620
+            "price": 1557,
+            "avg": 1547.3767,
+            "volume": 8099
           },
           {
             "time": "10:03",
-            "price": 1523.69,
-            "avg": 1521.5308,
-            "volume": 10801
+            "price": 1557.99,
+            "avg": 1547.8304,
+            "volume": 8471
           },
           {
             "time": "10:04",
-            "price": 1521.98,
-            "avg": 1521.547,
-            "volume": 10923
+            "price": 1558.45,
+            "avg": 1548.1227,
+            "volume": 8716
           },
           {
             "time": "10:05",
-            "price": 1523.7,
-            "avg": 1521.5568,
-            "volume": 11027
+            "price": 1556.98,
+            "avg": 1548.3308,
+            "volume": 8900
           },
           {
             "time": "10:06",
-            "price": 1525.01,
-            "avg": 1521.6108,
-            "volume": 11298
+            "price": 1558,
+            "avg": 1548.5486,
+            "volume": 9120
           },
           {
             "time": "10:07",
-            "price": 1523.98,
-            "avg": 1521.651,
-            "volume": 11447
+            "price": 1554.25,
+            "avg": 1548.6078,
+            "volume": 9194
           },
           {
             "time": "10:08",
-            "price": 1525.54,
-            "avg": 1521.6924,
-            "volume": 11629
+            "price": 1554.99,
+            "avg": 1548.6572,
+            "volume": 9268
           },
           {
             "time": "10:09",
-            "price": 1524.15,
-            "avg": 1521.715,
-            "volume": 11715
+            "price": 1556.61,
+            "avg": 1548.7687,
+            "volume": 9410
           },
           {
             "time": "10:10",
-            "price": 1524.7,
-            "avg": 1521.743,
-            "volume": 11849
+            "price": 1555,
+            "avg": 1548.839,
+            "volume": 9505
           },
           {
             "time": "10:11",
-            "price": 1525.8,
-            "avg": 1521.788,
-            "volume": 11995
+            "price": 1554.7,
+            "avg": 1548.897,
+            "volume": 9594
           },
           {
             "time": "10:12",
-            "price": 1523.99,
-            "avg": 1521.8199,
-            "volume": 12101
+            "price": 1553,
+            "avg": 1548.9672,
+            "volume": 9729
           },
           {
             "time": "10:13",
-            "price": 1524.32,
-            "avg": 1521.8354,
-            "volume": 12198
+            "price": 1551.12,
+            "avg": 1549.0282,
+            "volume": 9940
           },
           {
             "time": "10:14",
-            "price": 1525.01,
-            "avg": 1521.8786,
-            "volume": 12345
+            "price": 1550.93,
+            "avg": 1549.0429,
+            "volume": 10025
           },
           {
             "time": "10:15",
-            "price": 1525.08,
-            "avg": 1521.8966,
-            "volume": 12432
+            "price": 1552.05,
+            "avg": 1549.0621,
+            "volume": 10102
           },
           {
             "time": "10:16",
-            "price": 1525.64,
-            "avg": 1521.9463,
-            "volume": 12618
+            "price": 1553.76,
+            "avg": 1549.1031,
+            "volume": 10200
           },
           {
             "time": "10:17",
-            "price": 1525.79,
-            "avg": 1521.9902,
-            "volume": 12793
+            "price": 1553.99,
+            "avg": 1549.1385,
+            "volume": 10272
           },
           {
             "time": "10:18",
-            "price": 1525.74,
-            "avg": 1522.0141,
-            "volume": 12881
+            "price": 1552.54,
+            "avg": 1549.1703,
+            "volume": 10365
           },
           {
             "time": "10:19",
-            "price": 1527.2,
-            "avg": 1522.1122,
-            "volume": 13153
+            "price": 1551.99,
+            "avg": 1549.1886,
+            "volume": 10428
           },
           {
             "time": "10:20",
-            "price": 1527.18,
-            "avg": 1522.1893,
-            "volume": 13330
+            "price": 1550.49,
+            "avg": 1549.2127,
+            "volume": 10621
           },
           {
             "time": "10:21",
-            "price": 1527.76,
-            "avg": 1522.2262,
-            "volume": 13423
+            "price": 1551.09,
+            "avg": 1549.2489,
+            "volume": 10769
           },
           {
             "time": "10:22",
-            "price": 1528.08,
-            "avg": 1522.2723,
-            "volume": 13531
+            "price": 1551,
+            "avg": 1549.2609,
+            "volume": 10835
           },
           {
             "time": "10:23",
-            "price": 1528.9,
-            "avg": 1522.3212,
-            "volume": 13637
+            "price": 1549.9,
+            "avg": 1549.2714,
+            "volume": 10952
           },
           {
             "time": "10:24",
-            "price": 1527.99,
-            "avg": 1522.4,
-            "volume": 13798
+            "price": 1549.77,
+            "avg": 1549.2761,
+            "volume": 11037
           },
           {
             "time": "10:25",
-            "price": 1527.83,
-            "avg": 1522.4422,
-            "volume": 13911
+            "price": 1548.2,
+            "avg": 1549.2726,
+            "volume": 11143
           },
           {
             "time": "10:26",
-            "price": 1526.5,
-            "avg": 1522.4777,
-            "volume": 14010
+            "price": 1547.04,
+            "avg": 1549.2462,
+            "volume": 11290
           },
           {
             "time": "10:27",
-            "price": 1524.22,
-            "avg": 1522.4924,
-            "volume": 14114
+            "price": 1546.03,
+            "avg": 1549.2206,
+            "volume": 11389
           },
           {
             "time": "10:28",
-            "price": 1522.87,
-            "avg": 1522.4978,
-            "volume": 14219
+            "price": 1545.81,
+            "avg": 1549.173,
+            "volume": 11559
           },
           {
             "time": "10:29",
-            "price": 1522.2,
-            "avg": 1522.5003,
-            "volume": 14326
+            "price": 1545.79,
+            "avg": 1549.133,
+            "volume": 11693
           },
           {
             "time": "10:30",
-            "price": 1522.59,
-            "avg": 1522.4953,
-            "volume": 14453
+            "price": 1546.31,
+            "avg": 1549.1097,
+            "volume": 11804
           },
           {
             "time": "10:31",
-            "price": 1526.49,
-            "avg": 1522.509,
-            "volume": 14555
+            "price": 1544.05,
+            "avg": 1549.0473,
+            "volume": 12005
           },
           {
             "time": "10:32",
-            "price": 1528.54,
-            "avg": 1522.5743,
-            "volume": 14720
+            "price": 1543.23,
+            "avg": 1548.9955,
+            "volume": 12125
           },
           {
             "time": "10:33",
-            "price": 1526.01,
-            "avg": 1522.6027,
-            "volume": 14811
+            "price": 1544.94,
+            "avg": 1548.9535,
+            "volume": 12223
           },
           {
             "time": "10:34",
-            "price": 1527.52,
-            "avg": 1522.6511,
-            "volume": 14975
+            "price": 1542.99,
+            "avg": 1548.866,
+            "volume": 12415
           },
           {
             "time": "10:35",
-            "price": 1526.67,
-            "avg": 1522.6682,
-            "volume": 15041
+            "price": 1542,
+            "avg": 1548.7689,
+            "volume": 12597
           },
           {
             "time": "10:36",
-            "price": 1526.58,
-            "avg": 1522.6848,
-            "volume": 15103
+            "price": 1541.87,
+            "avg": 1548.7165,
+            "volume": 12691
           },
           {
             "time": "10:37",
-            "price": 1526.93,
-            "avg": 1522.7245,
-            "volume": 15263
+            "price": 1542.97,
+            "avg": 1548.5911,
+            "volume": 12905
           },
           {
             "time": "10:38",
-            "price": 1526.92,
-            "avg": 1522.7676,
-            "volume": 15407
+            "price": 1541.05,
+            "avg": 1548.5193,
+            "volume": 13033
           },
           {
             "time": "10:39",
-            "price": 1527.9,
-            "avg": 1522.7959,
-            "volume": 15500
+            "price": 1542.27,
+            "avg": 1548.4912,
+            "volume": 13087
           },
           {
             "time": "10:40",
-            "price": 1526.95,
-            "avg": 1522.8324,
-            "volume": 15608
+            "price": 1541.51,
+            "avg": 1548.4426,
+            "volume": 13186
           },
           {
             "time": "10:41",
-            "price": 1526.73,
-            "avg": 1522.8545,
-            "volume": 15698
+            "price": 1541.01,
+            "avg": 1548.3593,
+            "volume": 13347
           },
           {
             "time": "10:42",
-            "price": 1527.66,
-            "avg": 1522.8708,
-            "volume": 15754
+            "price": 1540.48,
+            "avg": 1548.265,
+            "volume": 13511
           },
           {
             "time": "10:43",
-            "price": 1528.35,
-            "avg": 1522.9017,
-            "volume": 15848
+            "price": 1540.44,
+            "avg": 1548.2212,
+            "volume": 13586
           },
           {
             "time": "10:44",
-            "price": 1527.68,
-            "avg": 1522.9185,
-            "volume": 15901
+            "price": 1540.29,
+            "avg": 1548.151,
+            "volume": 13707
           },
           {
             "time": "10:45",
-            "price": 1526,
-            "avg": 1522.9428,
-            "volume": 15988
+            "price": 1539.01,
+            "avg": 1547.9834,
+            "volume": 13984
           },
           {
             "time": "10:46",
-            "price": 1527.43,
-            "avg": 1522.9623,
-            "volume": 16061
+            "price": 1538.21,
+            "avg": 1547.8904,
+            "volume": 14123
           },
           {
             "time": "10:47",
-            "price": 1528.47,
-            "avg": 1523.0127,
-            "volume": 16213
+            "price": 1538.44,
+            "avg": 1547.7588,
+            "volume": 14320
           },
           {
             "time": "10:48",
-            "price": 1529.88,
-            "avg": 1523.0823,
-            "volume": 16394
+            "price": 1539.99,
+            "avg": 1547.6351,
+            "volume": 14545
           },
           {
             "time": "10:49",
-            "price": 1530.3,
-            "avg": 1523.216,
-            "volume": 16700
+            "price": 1536.89,
+            "avg": 1547.4459,
+            "volume": 14845
           },
           {
             "time": "10:50",
-            "price": 1529.87,
-            "avg": 1523.267,
-            "volume": 16825
+            "price": 1537.1,
+            "avg": 1547.3661,
+            "volume": 14960
           },
           {
             "time": "10:51",
-            "price": 1529.83,
-            "avg": 1523.3349,
-            "volume": 16997
+            "price": 1534.2,
+            "avg": 1546.9517,
+            "volume": 15516
           },
           {
             "time": "10:52",
-            "price": 1530.79,
-            "avg": 1523.401,
-            "volume": 17166
+            "price": 1535.43,
+            "avg": 1546.8333,
+            "volume": 15664
           },
           {
             "time": "10:53",
-            "price": 1528.54,
-            "avg": 1523.4452,
-            "volume": 17281
+            "price": 1534.9,
+            "avg": 1546.7326,
+            "volume": 15798
           },
           {
             "time": "10:54",
-            "price": 1527.99,
-            "avg": 1523.4698,
-            "volume": 17385
+            "price": 1535,
+            "avg": 1546.5958,
+            "volume": 15979
           },
           {
             "time": "10:55",
-            "price": 1526.82,
-            "avg": 1523.5342,
-            "volume": 17619
+            "price": 1534.88,
+            "avg": 1546.5069,
+            "volume": 16104
           },
           {
             "time": "10:56",
-            "price": 1528.24,
-            "avg": 1523.5669,
-            "volume": 17751
+            "price": 1534.73,
+            "avg": 1546.3807,
+            "volume": 16280
           },
           {
             "time": "10:57",
-            "price": 1528.3,
-            "avg": 1523.5897,
-            "volume": 17845
+            "price": 1535.44,
+            "avg": 1546.3297,
+            "volume": 16355
           },
           {
             "time": "10:58",
-            "price": 1526.2,
-            "avg": 1523.6138,
-            "volume": 17960
+            "price": 1536.81,
+            "avg": 1546.2136,
+            "volume": 16552
           },
           {
             "time": "10:59",
-            "price": 1525.6,
-            "avg": 1523.6266,
-            "volume": 18038
+            "price": 1535.07,
+            "avg": 1546.1411,
+            "volume": 16668
           },
           {
             "time": "11:00",
-            "price": 1525.01,
-            "avg": 1523.6368,
-            "volume": 18133
+            "price": 1536.13,
+            "avg": 1546.092,
+            "volume": 16745
           },
           {
             "time": "11:01",
-            "price": 1525.27,
-            "avg": 1523.648,
-            "volume": 18248
+            "price": 1537.27,
+            "avg": 1546.0453,
+            "volume": 16829
           },
           {
             "time": "11:02",
-            "price": 1524.87,
-            "avg": 1523.6555,
-            "volume": 18361
+            "price": 1537.77,
+            "avg": 1546.0078,
+            "volume": 16902
           },
           {
             "time": "11:03",
-            "price": 1525.45,
-            "avg": 1523.6594,
-            "volume": 18433
+            "price": 1539.2,
+            "avg": 1545.9732,
+            "volume": 16980
           },
           {
             "time": "11:04",
-            "price": 1525.42,
-            "avg": 1523.6665,
-            "volume": 18527
+            "price": 1537.91,
+            "avg": 1545.9304,
+            "volume": 17078
           },
           {
             "time": "11:05",
-            "price": 1525.43,
-            "avg": 1523.6705,
-            "volume": 18582
+            "price": 1538.31,
+            "avg": 1545.9072,
+            "volume": 17129
           },
           {
             "time": "11:06",
-            "price": 1526.63,
-            "avg": 1523.694,
-            "volume": 18741
+            "price": 1538.31,
+            "avg": 1545.8871,
+            "volume": 17175
           },
           {
             "time": "11:07",
-            "price": 1527.12,
-            "avg": 1523.7042,
-            "volume": 18803
+            "price": 1538.7,
+            "avg": 1545.8561,
+            "volume": 17247
           },
           {
             "time": "11:08",
-            "price": 1526.87,
-            "avg": 1523.715,
-            "volume": 18873
+            "price": 1539.19,
+            "avg": 1545.8331,
+            "volume": 17305
           },
           {
             "time": "11:09",
-            "price": 1527.16,
-            "avg": 1523.7343,
-            "volume": 18977
+            "price": 1539.03,
+            "avg": 1545.8059,
+            "volume": 17375
           },
           {
             "time": "11:10",
-            "price": 1529.6,
-            "avg": 1523.7627,
-            "volume": 19095
+            "price": 1539,
+            "avg": 1545.7845,
+            "volume": 17430
           },
           {
             "time": "11:11",
-            "price": 1529.64,
-            "avg": 1523.7903,
-            "volume": 19186
+            "price": 1538.16,
+            "avg": 1545.7503,
+            "volume": 17518
           },
           {
             "time": "11:12",
-            "price": 1529.89,
-            "avg": 1523.8206,
-            "volume": 19285
+            "price": 1537.01,
+            "avg": 1545.7066,
+            "volume": 17615
           },
           {
             "time": "11:13",
-            "price": 1529.78,
-            "avg": 1523.8411,
-            "volume": 19351
+            "price": 1535.73,
+            "avg": 1545.6245,
+            "volume": 17766
           },
           {
             "time": "11:14",
-            "price": 1529.73,
-            "avg": 1523.8611,
-            "volume": 19416
+            "price": 1535.96,
+            "avg": 1545.5698,
+            "volume": 17868
           },
           {
             "time": "11:15",
-            "price": 1529.41,
-            "avg": 1523.8862,
-            "volume": 19499
+            "price": 1536.8,
+            "avg": 1545.5341,
+            "volume": 17936
           },
           {
             "time": "11:16",
-            "price": 1528.48,
-            "avg": 1523.9091,
-            "volume": 19600
+            "price": 1536.16,
+            "avg": 1545.4963,
+            "volume": 18014
           },
           {
             "time": "11:17",
-            "price": 1529.42,
-            "avg": 1523.9303,
-            "volume": 19677
+            "price": 1535.95,
+            "avg": 1545.4072,
+            "volume": 18186
           },
           {
             "time": "11:18",
-            "price": 1529.48,
-            "avg": 1523.9484,
-            "volume": 19742
+            "price": 1535.59,
+            "avg": 1545.3716,
+            "volume": 18252
           },
           {
             "time": "11:19",
-            "price": 1529.98,
-            "avg": 1523.9785,
-            "volume": 19847
+            "price": 1535,
+            "avg": 1545.2871,
+            "volume": 18403
           },
           {
             "time": "11:20",
-            "price": 1529.41,
-            "avg": 1524.0152,
-            "volume": 19973
+            "price": 1534.76,
+            "avg": 1545.1889,
+            "volume": 18578
           },
           {
             "time": "11:21",
-            "price": 1529.93,
-            "avg": 1524.0456,
-            "volume": 20085
+            "price": 1534.72,
+            "avg": 1545.1466,
+            "volume": 18655
           },
           {
             "time": "11:22",
-            "price": 1531.37,
-            "avg": 1524.1284,
-            "volume": 20341
+            "price": 1534.8,
+            "avg": 1545.1114,
+            "volume": 18719
           },
           {
             "time": "11:23",
-            "price": 1531,
-            "avg": 1524.153,
-            "volume": 20416
+            "price": 1534.73,
+            "avg": 1545.0716,
+            "volume": 18791
           },
           {
             "time": "11:24",
-            "price": 1531.77,
-            "avg": 1524.1933,
-            "volume": 20530
+            "price": 1534.09,
+            "avg": 1544.9908,
+            "volume": 18936
           },
           {
             "time": "11:25",
-            "price": 1531.77,
-            "avg": 1524.2192,
-            "volume": 20601
+            "price": 1534.08,
+            "avg": 1544.9418,
+            "volume": 19022
           },
           {
             "time": "11:26",
-            "price": 1531.9,
-            "avg": 1524.2777,
-            "volume": 20758
+            "price": 1535.16,
+            "avg": 1544.8875,
+            "volume": 19122
           },
           {
             "time": "11:27",
-            "price": 1534.5,
-            "avg": 1524.3828,
-            "volume": 21006
+            "price": 1535.11,
+            "avg": 1544.8556,
+            "volume": 19183
           },
           {
             "time": "11:28",
-            "price": 1534.23,
-            "avg": 1524.4425,
-            "volume": 21135
+            "price": 1534.11,
+            "avg": 1544.7926,
+            "volume": 19298
           },
           {
             "time": "11:29",
-            "price": 1533.69,
-            "avg": 1524.4837,
-            "volume": 21228
+            "price": 1534.5,
+            "avg": 1544.7615,
+            "volume": 19356
           },
           {
             "time": "11:30",
-            "price": 1533.41,
-            "avg": 1524.5231,
-            "volume": 21321
+            "price": 1534.25,
+            "avg": 1544.7088,
+            "volume": 19458
           },
           {
             "time": "13:00",
-            "price": 1533.41,
-            "avg": 1524.5231,
-            "volume": 21321
+            "price": 1534.25,
+            "avg": 1544.7088,
+            "volume": 19458
           },
           {
             "time": "13:01",
-            "price": 1534.98,
-            "avg": 1524.7146,
-            "volume": 21770
+            "price": 1534.5,
+            "avg": 1544.4851,
+            "volume": 19877
           },
           {
             "time": "13:02",
-            "price": 1536.8,
-            "avg": 1524.9722,
-            "volume": 22302
+            "price": 1536.65,
+            "avg": 1544.4171,
+            "volume": 20040
           },
           {
             "time": "13:03",
-            "price": 1537.98,
-            "avg": 1525.1624,
-            "volume": 22637
+            "price": 1536.66,
+            "avg": 1544.3793,
+            "volume": 20135
           },
           {
             "time": "13:04",
-            "price": 1542.1,
-            "avg": 1525.9556,
-            "volume": 23979
+            "price": 1537.99,
+            "avg": 1544.3544,
+            "volume": 20202
           },
           {
             "time": "13:05",
-            "price": 1542,
-            "avg": 1526.1774,
-            "volume": 24297
+            "price": 1537.79,
+            "avg": 1544.3338,
+            "volume": 20268
           },
           {
             "time": "13:06",
-            "price": 1544.53,
-            "avg": 1526.4166,
-            "volume": 24636
+            "price": 1536.22,
+            "avg": 1544.3115,
+            "volume": 20329
           },
           {
             "time": "13:07",
-            "price": 1545,
-            "avg": 1526.8727,
-            "volume": 25252
+            "price": 1537.08,
+            "avg": 1544.2837,
+            "volume": 20408
           },
           {
             "time": "13:08",
-            "price": 1543.97,
-            "avg": 1527.0117,
-            "volume": 25447
+            "price": 1536.23,
+            "avg": 1544.2449,
+            "volume": 20507
           },
           {
             "time": "13:09",
-            "price": 1542.64,
-            "avg": 1527.1481,
-            "volume": 25663
+            "price": 1536.36,
+            "avg": 1544.2227,
+            "volume": 20565
           },
           {
             "time": "13:10",
-            "price": 1543.56,
-            "avg": 1527.2919,
-            "volume": 25879
+            "price": 1536.06,
+            "avg": 1544.2006,
+            "volume": 20622
           },
           {
             "time": "13:11",
-            "price": 1545.61,
-            "avg": 1527.5599,
-            "volume": 26270
+            "price": 1536.84,
+            "avg": 1544.1579,
+            "volume": 20745
           },
           {
             "time": "13:12",
-            "price": 1545.73,
-            "avg": 1527.6852,
-            "volume": 26454
+            "price": 1537.83,
+            "avg": 1544.1294,
+            "volume": 20838
           },
           {
             "time": "13:13",
-            "price": 1544.44,
-            "avg": 1527.7938,
-            "volume": 26623
+            "price": 1536.9,
+            "avg": 1544.1087,
+            "volume": 20900
           },
           {
             "time": "13:14",
-            "price": 1545,
-            "avg": 1527.9304,
-            "volume": 26840
+            "price": 1536.89,
+            "avg": 1544.0902,
+            "volume": 20954
           },
           {
             "time": "13:15",
-            "price": 1543.57,
-            "avg": 1528.0302,
-            "volume": 27005
+            "price": 1537.53,
+            "avg": 1544.068,
+            "volume": 21024
           },
           {
             "time": "13:16",
-            "price": 1542.9,
-            "avg": 1528.1046,
-            "volume": 27132
+            "price": 1536,
+            "avg": 1544.0388,
+            "volume": 21110
           },
           {
             "time": "13:17",
-            "price": 1544.44,
-            "avg": 1528.2135,
-            "volume": 27321
+            "price": 1535,
+            "avg": 1544.001,
+            "volume": 21202
           },
           {
             "time": "13:18",
-            "price": 1545.42,
-            "avg": 1528.4101,
-            "volume": 27643
+            "price": 1533.56,
+            "avg": 1543.9482,
+            "volume": 21316
           },
           {
             "time": "13:19",
-            "price": 1544.19,
-            "avg": 1528.5624,
-            "volume": 27896
+            "price": 1534,
+            "avg": 1543.8913,
+            "volume": 21432
           },
           {
             "time": "13:20",
-            "price": 1541.68,
-            "avg": 1528.646,
-            "volume": 28060
+            "price": 1533.99,
+            "avg": 1543.8575,
+            "volume": 21504
           },
           {
             "time": "13:21",
-            "price": 1541.15,
-            "avg": 1528.7068,
-            "volume": 28196
+            "price": 1534.4,
+            "avg": 1543.8202,
+            "volume": 21588
           },
           {
             "time": "13:22",
-            "price": 1540.31,
-            "avg": 1528.7599,
-            "volume": 28319
+            "price": 1533.13,
+            "avg": 1543.7721,
+            "volume": 21691
           },
           {
             "time": "13:23",
-            "price": 1539.99,
-            "avg": 1528.8428,
-            "volume": 28531
+            "price": 1533.01,
+            "avg": 1543.6855,
+            "volume": 21867
           },
           {
             "time": "13:24",
-            "price": 1543.03,
-            "avg": 1528.922,
-            "volume": 28722
+            "price": 1531.45,
+            "avg": 1543.615,
+            "volume": 22002
           },
           {
             "time": "13:25",
-            "price": 1542.12,
-            "avg": 1528.9822,
-            "volume": 28852
+            "price": 1530.52,
+            "avg": 1543.5037,
+            "volume": 22195
           },
           {
             "time": "13:26",
-            "price": 1542.99,
-            "avg": 1529.0586,
-            "volume": 29027
+            "price": 1531.93,
+            "avg": 1543.4085,
+            "volume": 22366
           },
           {
             "time": "13:27",
-            "price": 1543.52,
-            "avg": 1529.1706,
-            "volume": 29263
+            "price": 1532.94,
+            "avg": 1543.3666,
+            "volume": 22454
           },
           {
             "time": "13:28",
-            "price": 1543.88,
-            "avg": 1529.2794,
-            "volume": 29482
+            "price": 1532.18,
+            "avg": 1543.3381,
+            "volume": 22513
           },
           {
             "time": "13:29",
-            "price": 1543.6,
-            "avg": 1529.3677,
-            "volume": 29663
+            "price": 1533.04,
+            "avg": 1543.2848,
+            "volume": 22623
           },
           {
             "time": "13:30",
-            "price": 1542.94,
-            "avg": 1529.4546,
-            "volume": 29859
+            "price": 1533.36,
+            "avg": 1543.2601,
+            "volume": 22678
           },
           {
             "time": "13:31",
-            "price": 1543.52,
-            "avg": 1529.5336,
-            "volume": 30029
+            "price": 1531.84,
+            "avg": 1543.2173,
+            "volume": 22770
           },
           {
             "time": "13:32",
-            "price": 1543.52,
-            "avg": 1529.5878,
-            "volume": 30146
+            "price": 1531.75,
+            "avg": 1543.1514,
+            "volume": 22901
           },
           {
             "time": "13:33",
-            "price": 1544.38,
-            "avg": 1529.8226,
-            "volume": 30653
+            "price": 1531.12,
+            "avg": 1543.0568,
+            "volume": 23083
           },
           {
             "time": "13:34",
-            "price": 1544,
-            "avg": 1529.8831,
-            "volume": 30783
+            "price": 1532.31,
+            "avg": 1542.9746,
+            "volume": 23251
           },
           {
             "time": "13:35",
-            "price": 1541.95,
-            "avg": 1529.9438,
-            "volume": 30923
+            "price": 1531.5,
+            "avg": 1542.9381,
+            "volume": 23327
           },
           {
             "time": "13:36",
-            "price": 1543.24,
-            "avg": 1530.0019,
-            "volume": 31063
+            "price": 1533.43,
+            "avg": 1542.8933,
+            "volume": 23433
           },
           {
             "time": "13:37",
-            "price": 1543.72,
-            "avg": 1530.0641,
-            "volume": 31208
+            "price": 1534.12,
+            "avg": 1542.8616,
+            "volume": 23512
           },
           {
             "time": "13:38",
-            "price": 1543.72,
-            "avg": 1530.1151,
-            "volume": 31326
+            "price": 1534.48,
+            "avg": 1542.84,
+            "volume": 23572
           },
           {
             "time": "13:39",
-            "price": 1544.1,
-            "avg": 1530.1782,
-            "volume": 31471
+            "price": 1534.53,
+            "avg": 1542.8227,
+            "volume": 23621
           },
           {
             "time": "13:40",
-            "price": 1545,
-            "avg": 1530.3259,
-            "volume": 31791
+            "price": 1534.3,
+            "avg": 1542.8034,
+            "volume": 23676
           },
           {
             "time": "13:41",
-            "price": 1545.75,
-            "avg": 1530.4329,
-            "volume": 32018
+            "price": 1533.13,
+            "avg": 1542.7785,
+            "volume": 23739
           },
           {
             "time": "13:42",
-            "price": 1547.94,
-            "avg": 1530.7949,
-            "volume": 32738
+            "price": 1532.09,
+            "avg": 1542.733,
+            "volume": 23847
           },
           {
             "time": "13:43",
-            "price": 1547.9,
-            "avg": 1530.8628,
-            "volume": 32868
+            "price": 1531.14,
+            "avg": 1542.6579,
+            "volume": 24005
           },
           {
             "time": "13:44",
-            "price": 1547.26,
-            "avg": 1530.9353,
-            "volume": 33011
+            "price": 1530.5,
+            "avg": 1542.605,
+            "volume": 24113
           },
           {
             "time": "13:45",
-            "price": 1549.4,
-            "avg": 1531.1643,
-            "volume": 33456
+            "price": 1530,
+            "avg": 1542.4355,
+            "volume": 24447
           },
           {
             "time": "13:46",
-            "price": 1549.95,
-            "avg": 1531.4223,
-            "volume": 33923
+            "price": 1528.79,
+            "avg": 1542.1759,
+            "volume": 24947
           },
           {
             "time": "13:47",
-            "price": 1549,
-            "avg": 1531.5622,
-            "volume": 34183
+            "price": 1527.97,
+            "avg": 1542.0816,
+            "volume": 25116
           },
           {
             "time": "13:48",
-            "price": 1549.16,
-            "avg": 1531.652,
-            "volume": 34357
+            "price": 1527.35,
+            "avg": 1542.0094,
+            "volume": 25245
           },
           {
             "time": "13:49",
-            "price": 1549.9,
-            "avg": 1531.7585,
-            "volume": 34558
+            "price": 1526.18,
+            "avg": 1541.8992,
+            "volume": 25431
           },
           {
             "time": "13:50",
-            "price": 1549.9,
-            "avg": 1531.8794,
-            "volume": 34789
+            "price": 1527.07,
+            "avg": 1541.7363,
+            "volume": 25697
           },
           {
             "time": "13:51",
-            "price": 1548.78,
-            "avg": 1531.9831,
-            "volume": 34993
+            "price": 1525.8,
+            "avg": 1541.6573,
+            "volume": 25831
           },
           {
             "time": "13:52",
-            "price": 1548.43,
-            "avg": 1532.0547,
-            "volume": 35144
+            "price": 1525.8,
+            "avg": 1541.5551,
+            "volume": 25999
           },
           {
             "time": "13:53",
-            "price": 1549.49,
-            "avg": 1532.1456,
-            "volume": 35332
+            "price": 1525.03,
+            "avg": 1541.3026,
+            "volume": 26405
           },
           {
             "time": "13:54",
-            "price": 1548,
-            "avg": 1532.2604,
-            "volume": 35573
+            "price": 1523.98,
+            "avg": 1541.2382,
+            "volume": 26507
           },
           {
             "time": "13:55",
-            "price": 1547.15,
-            "avg": 1532.3493,
-            "volume": 35777
+            "price": 1524.1,
+            "avg": 1541.1243,
+            "volume": 26684
           },
           {
             "time": "13:56",
-            "price": 1549.13,
-            "avg": 1532.4344,
-            "volume": 35964
+            "price": 1524.84,
+            "avg": 1541.0574,
+            "volume": 26793
           },
           {
             "time": "13:57",
-            "price": 1548.52,
-            "avg": 1532.5076,
-            "volume": 36119
+            "price": 1523.6,
+            "avg": 1540.9548,
+            "volume": 26957
           },
           {
             "time": "13:58",
-            "price": 1548.87,
-            "avg": 1532.5444,
-            "volume": 36200
+            "price": 1522.83,
+            "avg": 1540.8353,
+            "volume": 27139
           },
           {
             "time": "13:59",
-            "price": 1549.23,
-            "avg": 1532.6106,
-            "volume": 36346
+            "price": 1522.68,
+            "avg": 1540.6838,
+            "volume": 27363
           },
           {
             "time": "14:00",
-            "price": 1549,
-            "avg": 1532.6701,
-            "volume": 36475
+            "price": 1522.97,
+            "avg": 1540.5961,
+            "volume": 27499
           },
           {
             "time": "14:01",
-            "price": 1548.79,
-            "avg": 1532.7185,
-            "volume": 36584
+            "price": 1523.06,
+            "avg": 1540.4696,
+            "volume": 27698
           },
           {
             "time": "14:02",
-            "price": 1549,
-            "avg": 1532.79,
-            "volume": 36747
+            "price": 1523.72,
+            "avg": 1540.2797,
+            "volume": 28005
           },
           {
             "time": "14:03",
-            "price": 1548.41,
-            "avg": 1532.8571,
-            "volume": 36900
+            "price": 1522.99,
+            "avg": 1540.1576,
+            "volume": 28206
           },
           {
             "time": "14:04",
-            "price": 1549.53,
-            "avg": 1532.9622,
-            "volume": 37138
+            "price": 1522.9,
+            "avg": 1539.9984,
+            "volume": 28470
           },
           {
             "time": "14:05",
-            "price": 1549.63,
-            "avg": 1533.056,
-            "volume": 37348
+            "price": 1522,
+            "avg": 1539.8875,
+            "volume": 28650
           },
           {
             "time": "14:06",
-            "price": 1549.78,
-            "avg": 1533.182,
-            "volume": 37634
+            "price": 1521.18,
+            "avg": 1539.7624,
+            "volume": 28845
           },
           {
             "time": "14:07",
-            "price": 1549.05,
-            "avg": 1533.2669,
-            "volume": 37829
+            "price": 1522,
+            "avg": 1539.5507,
+            "volume": 29182
           },
           {
             "time": "14:08",
-            "price": 1548.77,
-            "avg": 1533.385,
-            "volume": 38118
+            "price": 1521.21,
+            "avg": 1539.4882,
+            "volume": 29284
           },
           {
             "time": "14:09",
-            "price": 1549.7,
-            "avg": 1533.4757,
-            "volume": 38338
+            "price": 1521.89,
+            "avg": 1539.3634,
+            "volume": 29493
           },
           {
             "time": "14:10",
-            "price": 1549.68,
-            "avg": 1533.5507,
-            "volume": 38516
+            "price": 1521.92,
+            "avg": 1539.2199,
+            "volume": 29742
           },
           {
             "time": "14:11",
-            "price": 1549.71,
-            "avg": 1533.6144,
-            "volume": 38669
+            "price": 1523.77,
+            "avg": 1539.1486,
+            "volume": 29874
           },
           {
             "time": "14:12",
-            "price": 1549.8,
-            "avg": 1533.7224,
-            "volume": 38929
+            "price": 1522.9,
+            "avg": 1539.0969,
+            "volume": 29971
           },
           {
             "time": "14:13",
-            "price": 1549.38,
-            "avg": 1533.7965,
-            "volume": 39111
+            "price": 1522.65,
+            "avg": 1539.008,
+            "volume": 30136
           },
           {
             "time": "14:14",
-            "price": 1548.78,
-            "avg": 1533.849,
-            "volume": 39245
+            "price": 1522.6,
+            "avg": 1538.9439,
+            "volume": 30254
           },
           {
             "time": "14:15",
-            "price": 1548.22,
-            "avg": 1533.9048,
-            "volume": 39400
+            "price": 1521.53,
+            "avg": 1538.8674,
+            "volume": 30390
           },
           {
             "time": "14:16",
-            "price": 1548.6,
-            "avg": 1533.956,
-            "volume": 39542
+            "price": 1521.51,
+            "avg": 1538.7669,
+            "volume": 30570
           },
           {
             "time": "14:17",
-            "price": 1549.39,
-            "avg": 1534.0424,
-            "volume": 39767
+            "price": 1522.14,
+            "avg": 1538.6958,
+            "volume": 30699
           },
           {
             "time": "14:18",
-            "price": 1548.46,
-            "avg": 1534.0802,
-            "volume": 39868
+            "price": 1521.23,
+            "avg": 1538.6086,
+            "volume": 30859
           },
           {
             "time": "14:19",
-            "price": 1548.8,
-            "avg": 1534.1327,
-            "volume": 40009
+            "price": 1521.71,
+            "avg": 1538.4914,
+            "volume": 31069
           },
           {
             "time": "14:20",
-            "price": 1548.99,
-            "avg": 1534.1774,
-            "volume": 40131
+            "price": 1522.28,
+            "avg": 1538.3298,
+            "volume": 31374
           },
           {
             "time": "14:21",
-            "price": 1548.16,
-            "avg": 1534.2127,
-            "volume": 40230
+            "price": 1523.45,
+            "avg": 1538.2812,
+            "volume": 31471
           },
           {
             "time": "14:22",
-            "price": 1547,
-            "avg": 1534.2522,
-            "volume": 40349
+            "price": 1524,
+            "avg": 1538.1858,
+            "volume": 31678
           },
           {
             "time": "14:23",
-            "price": 1546,
-            "avg": 1534.3163,
-            "volume": 40556
+            "price": 1523.59,
+            "avg": 1538.1446,
+            "volume": 31769
           },
           {
             "time": "14:24",
-            "price": 1546.1,
-            "avg": 1534.3719,
-            "volume": 40743
+            "price": 1523.45,
+            "avg": 1538.1054,
+            "volume": 31854
           },
           {
             "time": "14:25",
-            "price": 1545.13,
-            "avg": 1534.4355,
-            "volume": 40970
+            "price": 1523.03,
+            "avg": 1538.0595,
+            "volume": 31951
           },
           {
             "time": "14:26",
-            "price": 1547,
-            "avg": 1534.4838,
-            "volume": 41142
+            "price": 1523,
+            "avg": 1537.9884,
+            "volume": 32105
           },
           {
             "time": "14:27",
-            "price": 1548.46,
-            "avg": 1534.5539,
-            "volume": 41356
+            "price": 1523.81,
+            "avg": 1537.9081,
+            "volume": 32282
           },
           {
             "time": "14:28",
-            "price": 1547.02,
-            "avg": 1534.6779,
-            "volume": 41723
+            "price": 1524.77,
+            "avg": 1537.8378,
+            "volume": 32446
           },
           {
             "time": "14:29",
-            "price": 1545.43,
-            "avg": 1534.7981,
-            "volume": 42110
+            "price": 1523.59,
+            "avg": 1537.7998,
+            "volume": 32535
           },
           {
             "time": "14:30",
-            "price": 1545.37,
-            "avg": 1534.8424,
-            "volume": 42284
+            "price": 1523,
+            "avg": 1537.7432,
+            "volume": 32664
           },
           {
             "time": "14:31",
-            "price": 1543.64,
-            "avg": 1534.8807,
-            "volume": 42450
+            "price": 1525.64,
+            "avg": 1537.6905,
+            "volume": 32802
           },
           {
             "time": "14:32",
-            "price": 1543.1,
-            "avg": 1534.9183,
-            "volume": 42633
+            "price": 1525.38,
+            "avg": 1537.6669,
+            "volume": 32866
           },
           {
             "time": "14:33",
-            "price": 1542.8,
-            "avg": 1534.9494,
-            "volume": 42800
+            "price": 1525.62,
+            "avg": 1537.6271,
+            "volume": 32975
           },
           {
             "time": "14:34",
-            "price": 1542.14,
-            "avg": 1534.9815,
-            "volume": 42968
+            "price": 1525,
+            "avg": 1537.5976,
+            "volume": 33053
           },
           {
             "time": "14:35",
-            "price": 1542.05,
-            "avg": 1535.014,
-            "volume": 43162
+            "price": 1525.04,
+            "avg": 1537.5344,
+            "volume": 33219
           },
           {
             "time": "14:36",
-            "price": 1542.07,
-            "avg": 1535.0438,
-            "volume": 43347
+            "price": 1526.76,
+            "avg": 1537.4622,
+            "volume": 33427
           },
           {
             "time": "14:37",
-            "price": 1542.05,
-            "avg": 1535.0734,
-            "volume": 43530
+            "price": 1524.01,
+            "avg": 1537.4132,
+            "volume": 33557
           },
           {
             "time": "14:38",
-            "price": 1542.06,
-            "avg": 1535.0973,
-            "volume": 43685
+            "price": 1525.5,
+            "avg": 1537.3733,
+            "volume": 33663
           },
           {
             "time": "14:39",
-            "price": 1541.77,
-            "avg": 1535.1149,
-            "volume": 43799
+            "price": 1526.26,
+            "avg": 1537.3444,
+            "volume": 33746
           },
           {
             "time": "14:40",
-            "price": 1543,
-            "avg": 1535.1575,
-            "volume": 44073
+            "price": 1525.56,
+            "avg": 1537.2926,
+            "volume": 33894
           },
           {
             "time": "14:41",
-            "price": 1543.99,
-            "avg": 1535.1835,
-            "volume": 44215
+            "price": 1525.99,
+            "avg": 1537.2405,
+            "volume": 34052
           },
           {
             "time": "14:42",
-            "price": 1544.16,
-            "avg": 1535.2159,
-            "volume": 44377
+            "price": 1525.99,
+            "avg": 1537.2096,
+            "volume": 34145
           },
           {
             "time": "14:43",
-            "price": 1543.06,
-            "avg": 1535.2474,
-            "volume": 44538
+            "price": 1526.71,
+            "avg": 1537.1524,
+            "volume": 34323
           },
           {
             "time": "14:44",
-            "price": 1541.62,
-            "avg": 1535.2736,
-            "volume": 44706
+            "price": 1526.61,
+            "avg": 1537.1227,
+            "volume": 34419
           },
           {
             "time": "14:45",
-            "price": 1540.02,
-            "avg": 1535.3112,
-            "volume": 45038
+            "price": 1525.96,
+            "avg": 1537.0926,
+            "volume": 34514
           },
           {
             "time": "14:46",
-            "price": 1539.25,
-            "avg": 1535.3371,
-            "volume": 45348
+            "price": 1526.45,
+            "avg": 1537.0514,
+            "volume": 34645
           },
           {
             "time": "14:47",
-            "price": 1539.36,
-            "avg": 1535.3524,
-            "volume": 45552
+            "price": 1525.99,
+            "avg": 1537.017,
+            "volume": 34755
           },
           {
             "time": "14:48",
-            "price": 1539.2,
-            "avg": 1535.3735,
-            "volume": 45810
+            "price": 1525.56,
+            "avg": 1536.9921,
+            "volume": 34832
           },
           {
             "time": "14:49",
-            "price": 1539.27,
-            "avg": 1535.3874,
-            "volume": 45972
+            "price": 1525.55,
+            "avg": 1536.9395,
+            "volume": 34994
           },
           {
             "time": "14:50",
-            "price": 1540.87,
-            "avg": 1535.4103,
-            "volume": 46210
+            "price": 1526,
+            "avg": 1536.8959,
+            "volume": 35133
           },
           {
             "time": "14:51",
-            "price": 1540.52,
-            "avg": 1535.4273,
-            "volume": 46361
+            "price": 1526.54,
+            "avg": 1536.8561,
+            "volume": 35266
           },
           {
             "time": "14:52",
-            "price": 1540.78,
-            "avg": 1535.4449,
-            "volume": 46527
+            "price": 1525.98,
+            "avg": 1536.8341,
+            "volume": 35338
           },
           {
             "time": "14:53",
-            "price": 1543.93,
-            "avg": 1535.473,
-            "volume": 46756
+            "price": 1525.89,
+            "avg": 1536.7889,
+            "volume": 35484
           },
           {
             "time": "14:54",
-            "price": 1543.95,
-            "avg": 1535.5617,
-            "volume": 47214
+            "price": 1525.85,
+            "avg": 1536.7495,
+            "volume": 35611
           },
           {
             "time": "14:55",
-            "price": 1543.73,
-            "avg": 1535.592,
-            "volume": 47409
+            "price": 1525.76,
+            "avg": 1536.7073,
+            "volume": 35748
           },
           {
             "time": "14:56",
-            "price": 1543.46,
-            "avg": 1535.6375,
-            "volume": 47687
+            "price": 1525.75,
+            "avg": 1536.6641,
+            "volume": 35887
           },
           {
             "time": "14:57",
-            "price": 1541.5,
-            "avg": 1535.724,
-            "volume": 48208
+            "price": 1526.11,
+            "avg": 1536.605,
+            "volume": 36082
           },
           {
             "time": "14:58",
-            "price": 1541.5,
-            "avg": 1535.7244,
-            "volume": 48211
+            "price": 1526.11,
+            "avg": 1536.605,
+            "volume": 36082
           },
           {
             "time": "14:59",
-            "price": 1541.5,
-            "avg": 1535.7244,
-            "volume": 48211
+            "price": 1526.11,
+            "avg": 1536.605,
+            "volume": 36082
           },
           {
             "time": "15:00",
-            "price": 1542,
-            "avg": 1535.9106,
-            "volume": 49685
+            "price": 1525,
+            "avg": 1536.3518,
+            "volume": 36887
           }
         ],
         "source": "腾讯证券分时",
         "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=sh600519",
-        "note": "历史分时，非今日行情。北京时间，仅含常规时段，不含盘后交易。成交量为累计手，均价按累计成交额和成交量推算。"
+        "note": "仅展示上次行情，注意报价时间。北京时间，仅含常规时段，不含盘后交易。成交量为累计手，均价按累计成交额和成交量推算。"
       },
       "benchmark": {
         "status": "ok",
         "name": "上证指数",
         "code": "sh000001",
-        "asOf": "2026-12-11",
-        "last": 3629.1,
-        "changePct": -0.65,
+        "asOf": "2026-12-15",
+        "last": 3627.56,
+        "changePct": -0.14,
         "source": "腾讯证券指数日线",
         "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,65,qfq",
         "note": "最近可用收盘及较前收盘涨跌幅，不代表实时行情或全市场涨跌家数。"
@@ -4283,26 +4282,10 @@
     }
   },
   "stock:000001": {
-    "collectedAt": "2026-12-13T05:31:12.124Z",
+    "collectedAt": "2026-12-15T10:20:59.857Z",
     "market": {
       "name": "平安银行",
       "points": [
-        {
-          "date": "2026-04-20",
-          "close": 10.451,
-          "o": 10.401,
-          "h": 10.461,
-          "l": 10.351,
-          "volume": 630034
-        },
-        {
-          "date": "2026-04-21",
-          "close": 10.471,
-          "o": 10.431,
-          "h": 10.551,
-          "l": 10.421,
-          "volume": 806946
-        },
         {
           "date": "2026-04-22",
           "close": 10.371,
@@ -5566,55 +5549,78 @@
           "h": 12.13,
           "l": 12,
           "volume": 1750039
+        },
+        {
+          "date": "2026-12-14",
+          "close": 11.96,
+          "o": 12.06,
+          "h": 12.08,
+          "l": 11.86,
+          "volume": 1946069
+        },
+        {
+          "date": "2026-12-15",
+          "close": 11.91,
+          "o": 11.93,
+          "h": 12.01,
+          "l": 11.9,
+          "volume": 970232
         }
       ],
       "source": "腾讯自选股",
       "sourceUrl": "https://gu.qq.com/sz000001/gp",
-      "asOf": "2026-12-11",
+      "asOf": "2026-12-15",
       "priceKind": "前复权收盘价"
     },
     "evidence": {
       "items": [
         {
-          "title": "平安银行发生2笔大宗交易 合计成交1668.11万元",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBIYWNPYm1FZjJ5VEJHZEJVTmo2QmlKSTNZZy1XTjBZdmZFR2VDSGx6V1RmclNNVVUzQnRYS3Bub2xlVXlUSGdhbm1DM1RZS3BoVGZpanE5bE42eVIza3lZTnJLQmtjUQ?oc=5",
-          "date": "2026-12-11",
+          "title": "平安银行荣获3项金融科技创新与应用奖，以“AI原生”重构运营底座，让服务省心、省时、更省钱",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMU1VIeUVFNUdSZVlISFBWOERLRWZqdThrTTd1bUR1VDFRUWx0NWNhN056VG1KcWNtYWxFbk1PUU04cTBSZ3JjZGJ2cnFOdUdleTZpamtGMkEyYVFjNk5qSm56amptTTRvTVpuYWtMVDcxNE54b2c?oc=5",
+          "date": "2026-12-15",
+          "source": "新浪新闻_手机新浪网",
+          "kind": "news"
+        },
+        {
+          "title": "平安银行:投资者活动关系记录表",
+          "date": "2026-12-15",
+          "url": "https://data.eastmoney.com/notices/detail/000001/AN202612141832701395.html",
+          "source": "东方财富 · 公司公告",
+          "kind": "announcement"
+        },
+        {
+          "title": "金融为民•一线纪实｜平安银行：普惠金融的“双向突围方法论”_滚动新闻_财经",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5XNVY2LWoxUEFMWDhpLVI4R2ZxRXBoRHVVUFdFVEdtNWxzTFhsUzBTeHA1LTRzSDk0ZkFsdHFObzRPQ3o0YlltNHdTWTlYS2tLODBMMWRhaVhONzFXY2IxSQ?oc=5",
+          "date": "2026-12-14",
+          "source": "证券之星",
+          "kind": "news"
+        },
+        {
+          "title": "【调研快报】平安银行接待境外投资者调研",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ETVBuSktoaWJwREQ2XzQzY2JmME5hVzJXQ3hHSmo4ZHR5OFd6U2tQYmdsM3JfVGFFdHhMd1VNMEJGNWVKYy1OSUpXcjgyVFBUWExuclJMR2NvTXVJNHdOR3JzMA?oc=5",
+          "date": "2026-12-14",
           "source": "东方财富网",
           "kind": "news"
         },
         {
-          "title": "金融活水润泽实业，平安银行护航钢制家具产业升级",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNUk9uX0JQcWhiY0RDZmtHMTY3SDZnZlZaY0FMUEZPVzB6dkVzaTRWTUtXaHJKTGRrQkMtaFJKUFl3NEF6SlQ3ci1OekNXaHNBVlRVcDRpc1FMZXFocWZBTVN6SHZkSU90b0VzanpHbm9JYlNlVzVUZEtCZVhvblQ4dkpXNURzUQ?oc=5",
-          "date": "2026-12-11",
-          "source": "大河财立方",
+          "title": "平安银行(000001):投资者活动关系记录表",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRTEd3enl3SG9HdGZ4d0F2NW9CSk9hZGIxMFZnWDRETFB6YlgzYk5ROE1yWW9IV3hDS0JLcUVCVWswSzBVd1BDemxzLWpUcjV3VUxqcC13?oc=5",
+          "date": "2026-12-14",
+          "source": "中财网",
           "kind": "news"
         },
         {
-          "title": "存保宣传润民心平安守护伴同行——平安银行南阳分行开展存款保险主题宣传活动金融",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1nXy03MHBFMDdTQVBVUHJad3dTbXFYUExSendMOWhWWjQwYWNVNW9xSkZaZ3BLV2Etb2trRXFFa0VoeE5uZ2gyN3FGTkg?oc=5",
-          "date": "2026-12-11",
-          "source": "郑州晚报",
+          "title": "行业首家！平安银行信用卡斩获国家级数据安全双认证，守护用卡安全",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ybFVIM19kMm5UTGpmb0p1dU80aldVRzN0MU54aVp2RXcwNENUNWMxMTNTNVRkX1JPM2NnTVBRVGJPcEdzYjZIRmlBTDVsbXFmNkNCanJGTFk?oc=5",
+          "date": "2026-12-14",
+          "source": "Jiemian.com",
           "kind": "news"
         },
         {
-          "title": "平安银行社招，涉网络安全岗等",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9PT3YtZl9GVDA4bVl6d01vdU90S1BUc1JLYnBvSEZuR0hqemRLeUttcEZzbV8ybUl6OGhvd21mRjJINl85YTAyZG84R29jMFlJZF9PdWJyazJxYUJfQXYyU3BVc0d5M0xFU3gwYWZVLUhJWkY0M3c?oc=5",
-          "date": "2026-12-11",
-          "source": "新浪财经",
-          "kind": "news"
-        },
-        {
-          "title": "“代理修复征信”不可信！平安银行南阳分行开展征信知识宣传",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPaUE0a1JxY0k5bTJEZDFsdS05RzFlODVqdGstNHNNaFoyTWhMdjRPYlZzZTA1Ui00TTd1WFZiRW5wa0ZOODJXVVNieTB2VWJkS0FHTVZtNmNKdENEZDJsV2ZTZ3JqTnZGU0FpZjJycElnVkVqODBadW9rTXRqa2lHNkVDNWlhQQ?oc=5",
-          "date": "2026-12-11",
-          "source": "大河财立方",
-          "kind": "news"
-        },
-        {
-          "title": "平安银行开封分行开展存款保险宣传活动金融",
-          "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9yYzJOYnFoTnVWYlNKWG1yS3VxejlDMkd2WkJDVjZTdHlEd1ZYTUtGczRKZ2hXam5hR25MN3d5Ny1qaHM2SVI4cVVvT2E?oc=5",
-          "date": "2026-12-11",
-          "source": "郑州晚报",
+          "title": "股市必读：12月11日平安银行现1668.11万元大宗交易",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNEtkN3ZrY1lvWWlZOUNudXVfMk9qdE9hWUJiNUlSNWpEaGRRTGtrSWVmY2FmS1h0WFJqRWIxOWlpWUpLVll2Y2xhUWlBSzkyczVVUjhoSHBXSUpWRE9WaDdHaGZoTHA2VXVtSTJES3FNYjlHSFY4RkRQRG8zbUVEWEVzaWo1R290?oc=5",
+          "date": "2026-12-14",
+          "source": "Sohu",
           "kind": "news"
         },
         {
@@ -5660,1474 +5666,1474 @@
       "code": "000001",
       "minute": {
         "status": "ok",
-        "date": "2026-12-11",
-        "asOf": "2026-12-11 15:00",
+        "date": "2026-12-15",
+        "asOf": "2026-12-15 15:00",
         "period": "1m",
         "points": [
           {
             "time": "09:30",
-            "price": 12.1,
-            "avg": 12.1,
-            "volume": 9351
+            "price": 11.93,
+            "avg": 11.93,
+            "volume": 5635
           },
           {
             "time": "09:31",
-            "price": 12.08,
-            "avg": 12.1041,
-            "volume": 39180
+            "price": 11.96,
+            "avg": 11.9433,
+            "volume": 25505
           },
           {
             "time": "09:32",
-            "price": 12.1,
-            "avg": 12.0969,
-            "volume": 56970
+            "price": 11.97,
+            "avg": 11.954,
+            "volume": 41829
           },
           {
             "time": "09:33",
-            "price": 12.09,
-            "avg": 12.0964,
-            "volume": 66926
+            "price": 11.95,
+            "avg": 11.9564,
+            "volume": 53192
           },
           {
             "time": "09:34",
-            "price": 12.1,
-            "avg": 12.0966,
-            "volume": 74487
+            "price": 11.96,
+            "avg": 11.9568,
+            "volume": 66187
           },
           {
             "time": "09:35",
-            "price": 12.09,
-            "avg": 12.0962,
-            "volume": 81922
+            "price": 11.94,
+            "avg": 11.9567,
+            "volume": 73905
           },
           {
             "time": "09:36",
-            "price": 12.08,
-            "avg": 12.0957,
-            "volume": 86797
+            "price": 11.94,
+            "avg": 11.9551,
+            "volume": 82236
           },
           {
             "time": "09:37",
-            "price": 12.06,
-            "avg": 12.0927,
-            "volume": 98186
+            "price": 11.95,
+            "avg": 11.9547,
+            "volume": 88794
           },
           {
             "time": "09:38",
-            "price": 12.05,
-            "avg": 12.0879,
-            "volume": 112602
+            "price": 11.95,
+            "avg": 11.9545,
+            "volume": 99045
           },
           {
             "time": "09:39",
-            "price": 12.04,
-            "avg": 12.0849,
-            "volume": 119855
+            "price": 11.95,
+            "avg": 11.9546,
+            "volume": 103076
           },
           {
             "time": "09:40",
-            "price": 12.03,
-            "avg": 12.0812,
-            "volume": 130046
+            "price": 11.95,
+            "avg": 11.9546,
+            "volume": 105404
           },
           {
             "time": "09:41",
-            "price": 12.02,
-            "avg": 12.0789,
-            "volume": 135670
+            "price": 11.96,
+            "avg": 11.9551,
+            "volume": 113452
           },
           {
             "time": "09:42",
-            "price": 12.01,
-            "avg": 12.0682,
-            "volume": 161131
+            "price": 11.97,
+            "avg": 11.9554,
+            "volume": 119674
           },
           {
             "time": "09:43",
-            "price": 12.02,
-            "avg": 12.0671,
-            "volume": 164929
+            "price": 11.97,
+            "avg": 11.9567,
+            "volume": 129977
           },
           {
             "time": "09:44",
-            "price": 12.02,
-            "avg": 12.0654,
-            "volume": 170196
+            "price": 11.97,
+            "avg": 11.957,
+            "volume": 132471
           },
           {
             "time": "09:45",
-            "price": 12.03,
-            "avg": 12.0636,
-            "volume": 180802
+            "price": 11.97,
+            "avg": 11.9584,
+            "volume": 143347
           },
           {
             "time": "09:46",
-            "price": 12.05,
-            "avg": 12.0621,
-            "volume": 190819
+            "price": 11.97,
+            "avg": 11.9602,
+            "volume": 157835
           },
           {
             "time": "09:47",
-            "price": 12.04,
-            "avg": 12.0619,
-            "volume": 192864
+            "price": 11.97,
+            "avg": 11.961,
+            "volume": 165111
           },
           {
             "time": "09:48",
-            "price": 12.05,
-            "avg": 12.0614,
-            "volume": 198521
+            "price": 11.97,
+            "avg": 11.9615,
+            "volume": 171440
           },
           {
             "time": "09:49",
-            "price": 12.03,
-            "avg": 12.0597,
-            "volume": 209689
+            "price": 11.98,
+            "avg": 11.9631,
+            "volume": 187404
           },
           {
             "time": "09:50",
-            "price": 12.03,
-            "avg": 12.0582,
-            "volume": 218748
+            "price": 11.99,
+            "avg": 11.9647,
+            "volume": 200850
           },
           {
             "time": "09:51",
-            "price": 12.07,
-            "avg": 12.0579,
-            "volume": 227944
+            "price": 11.99,
+            "avg": 11.9656,
+            "volume": 207600
           },
           {
             "time": "09:52",
-            "price": 12.08,
-            "avg": 12.0587,
-            "volume": 237438
+            "price": 11.99,
+            "avg": 11.9664,
+            "volume": 212978
           },
           {
             "time": "09:53",
-            "price": 12.08,
-            "avg": 12.0589,
-            "volume": 241085
+            "price": 12,
+            "avg": 11.9683,
+            "volume": 225904
           },
           {
             "time": "09:54",
-            "price": 12.08,
-            "avg": 12.0591,
-            "volume": 244205
+            "price": 12,
+            "avg": 11.9693,
+            "volume": 232944
           },
           {
             "time": "09:55",
-            "price": 12.09,
-            "avg": 12.0597,
-            "volume": 250737
+            "price": 11.97,
+            "avg": 11.9703,
+            "volume": 249984
           },
           {
             "time": "09:56",
-            "price": 12.09,
-            "avg": 12.0617,
-            "volume": 267231
+            "price": 11.98,
+            "avg": 11.9704,
+            "volume": 252468
           },
           {
             "time": "09:57",
-            "price": 12.1,
-            "avg": 12.0624,
-            "volume": 274145
+            "price": 11.97,
+            "avg": 11.9705,
+            "volume": 256337
           },
           {
             "time": "09:58",
-            "price": 12.09,
-            "avg": 12.0629,
-            "volume": 278902
+            "price": 11.97,
+            "avg": 11.9704,
+            "volume": 263678
           },
           {
             "time": "09:59",
-            "price": 12.07,
-            "avg": 12.0635,
-            "volume": 288178
+            "price": 11.97,
+            "avg": 11.9704,
+            "volume": 267265
           },
           {
             "time": "10:00",
-            "price": 12.06,
-            "avg": 12.0635,
-            "volume": 298793
+            "price": 11.96,
+            "avg": 11.9704,
+            "volume": 271689
           },
           {
             "time": "10:01",
-            "price": 12.07,
-            "avg": 12.0633,
-            "volume": 304892
+            "price": 11.98,
+            "avg": 11.9702,
+            "volume": 279212
           },
           {
             "time": "10:02",
-            "price": 12.09,
-            "avg": 12.0637,
-            "volume": 312433
+            "price": 11.96,
+            "avg": 11.9701,
+            "volume": 283207
           },
           {
             "time": "10:03",
-            "price": 12.09,
-            "avg": 12.0644,
-            "volume": 320675
+            "price": 11.96,
+            "avg": 11.97,
+            "volume": 285566
           },
           {
             "time": "10:04",
-            "price": 12.09,
-            "avg": 12.0666,
-            "volume": 342399
+            "price": 11.95,
+            "avg": 11.9698,
+            "volume": 288207
           },
           {
             "time": "10:05",
-            "price": 12.07,
-            "avg": 12.0668,
-            "volume": 349373
+            "price": 11.94,
+            "avg": 11.9693,
+            "volume": 294921
           },
           {
             "time": "10:06",
-            "price": 12.08,
-            "avg": 12.0669,
-            "volume": 352439
+            "price": 11.93,
+            "avg": 11.9685,
+            "volume": 301929
           },
           {
             "time": "10:07",
-            "price": 12.06,
-            "avg": 12.0669,
-            "volume": 357391
+            "price": 11.94,
+            "avg": 11.9675,
+            "volume": 309898
           },
           {
             "time": "10:08",
-            "price": 12.08,
-            "avg": 12.0669,
-            "volume": 364441
+            "price": 11.93,
+            "avg": 11.9671,
+            "volume": 313915
           },
           {
             "time": "10:09",
-            "price": 12.06,
-            "avg": 12.0669,
-            "volume": 370904
+            "price": 11.93,
+            "avg": 11.9663,
+            "volume": 319618
           },
           {
             "time": "10:10",
-            "price": 12.08,
-            "avg": 12.0669,
-            "volume": 375752
+            "price": 11.91,
+            "avg": 11.963,
+            "volume": 341406
           },
           {
             "time": "10:11",
-            "price": 12.09,
-            "avg": 12.067,
-            "volume": 379881
+            "price": 11.91,
+            "avg": 11.9611,
+            "volume": 353056
           },
           {
             "time": "10:12",
-            "price": 12.08,
-            "avg": 12.0672,
-            "volume": 383007
+            "price": 11.91,
+            "avg": 11.9596,
+            "volume": 362335
           },
           {
             "time": "10:13",
-            "price": 12.09,
-            "avg": 12.0675,
-            "volume": 390409
+            "price": 11.92,
+            "avg": 11.9582,
+            "volume": 373681
           },
           {
             "time": "10:14",
-            "price": 12.08,
-            "avg": 12.0676,
-            "volume": 392249
+            "price": 11.92,
+            "avg": 11.9577,
+            "volume": 378995
           },
           {
             "time": "10:15",
-            "price": 12.07,
-            "avg": 12.0679,
-            "volume": 400813
+            "price": 11.94,
+            "avg": 11.9575,
+            "volume": 382080
           },
           {
             "time": "10:16",
-            "price": 12.08,
-            "avg": 12.0683,
-            "volume": 410285
+            "price": 11.93,
+            "avg": 11.9574,
+            "volume": 383566
           },
           {
             "time": "10:17",
-            "price": 12.09,
-            "avg": 12.0685,
-            "volume": 413985
+            "price": 11.92,
+            "avg": 11.9572,
+            "volume": 386835
           },
           {
             "time": "10:18",
-            "price": 12.1,
-            "avg": 12.0687,
-            "volume": 418676
+            "price": 11.93,
+            "avg": 11.9571,
+            "volume": 388012
           },
           {
             "time": "10:19",
-            "price": 12.1,
-            "avg": 12.0692,
-            "volume": 425863
+            "price": 11.94,
+            "avg": 11.9565,
+            "volume": 397715
           },
           {
             "time": "10:20",
-            "price": 12.1,
-            "avg": 12.0694,
-            "volume": 429172
+            "price": 11.92,
+            "avg": 11.9562,
+            "volume": 401772
           },
           {
             "time": "10:21",
-            "price": 12.1,
-            "avg": 12.0699,
-            "volume": 436095
+            "price": 11.92,
+            "avg": 11.9558,
+            "volume": 405943
           },
           {
             "time": "10:22",
-            "price": 12.09,
-            "avg": 12.0702,
-            "volume": 442152
+            "price": 11.92,
+            "avg": 11.9556,
+            "volume": 407835
           },
           {
             "time": "10:23",
-            "price": 12.08,
-            "avg": 12.0703,
-            "volume": 445450
+            "price": 11.93,
+            "avg": 11.9553,
+            "volume": 412029
           },
           {
             "time": "10:24",
-            "price": 12.07,
-            "avg": 12.0704,
-            "volume": 450112
+            "price": 11.92,
+            "avg": 11.9551,
+            "volume": 414039
           },
           {
             "time": "10:25",
-            "price": 12.08,
-            "avg": 12.0705,
-            "volume": 454150
+            "price": 11.93,
+            "avg": 11.955,
+            "volume": 416284
           },
           {
             "time": "10:26",
-            "price": 12.05,
-            "avg": 12.0704,
-            "volume": 461029
+            "price": 11.92,
+            "avg": 11.9545,
+            "volume": 422267
           },
           {
             "time": "10:27",
-            "price": 12.06,
-            "avg": 12.0699,
-            "volume": 472824
+            "price": 11.92,
+            "avg": 11.9544,
+            "volume": 423088
           },
           {
             "time": "10:28",
-            "price": 12.07,
-            "avg": 12.0698,
-            "volume": 476047
+            "price": 11.92,
+            "avg": 11.9541,
+            "volume": 426285
           },
           {
             "time": "10:29",
-            "price": 12.08,
-            "avg": 12.0698,
-            "volume": 479608
+            "price": 11.92,
+            "avg": 11.954,
+            "volume": 427480
           },
           {
             "time": "10:30",
-            "price": 12.06,
-            "avg": 12.0698,
-            "volume": 485483
+            "price": 11.92,
+            "avg": 11.9538,
+            "volume": 430615
           },
           {
             "time": "10:31",
-            "price": 12.07,
-            "avg": 12.0698,
-            "volume": 489559
+            "price": 11.91,
+            "avg": 11.9535,
+            "volume": 434408
           },
           {
             "time": "10:32",
-            "price": 12.07,
-            "avg": 12.0698,
-            "volume": 495433
+            "price": 11.91,
+            "avg": 11.9532,
+            "volume": 437555
           },
           {
             "time": "10:33",
-            "price": 12.06,
-            "avg": 12.0698,
-            "volume": 498216
+            "price": 11.92,
+            "avg": 11.9532,
+            "volume": 438262
           },
           {
             "time": "10:34",
-            "price": 12.07,
-            "avg": 12.0698,
-            "volume": 503176
+            "price": 11.93,
+            "avg": 11.9525,
+            "volume": 449553
           },
           {
             "time": "10:35",
-            "price": 12.07,
-            "avg": 12.0698,
-            "volume": 508115
+            "price": 11.94,
+            "avg": 11.9523,
+            "volume": 454537
           },
           {
             "time": "10:36",
-            "price": 12.08,
-            "avg": 12.0699,
-            "volume": 513132
+            "price": 11.95,
+            "avg": 11.9523,
+            "volume": 459310
           },
           {
             "time": "10:37",
-            "price": 12.08,
-            "avg": 12.07,
-            "volume": 517914
+            "price": 11.95,
+            "avg": 11.9523,
+            "volume": 460812
           },
           {
             "time": "10:38",
-            "price": 12.08,
-            "avg": 12.0701,
-            "volume": 520376
+            "price": 11.96,
+            "avg": 11.9525,
+            "volume": 472299
           },
           {
             "time": "10:39",
-            "price": 12.07,
-            "avg": 12.0702,
-            "volume": 524656
+            "price": 11.97,
+            "avg": 11.9525,
+            "volume": 474966
           },
           {
             "time": "10:40",
-            "price": 12.08,
-            "avg": 12.0702,
-            "volume": 530130
+            "price": 11.96,
+            "avg": 11.9526,
+            "volume": 481664
           },
           {
             "time": "10:41",
-            "price": 12.09,
-            "avg": 12.0703,
-            "volume": 540057
+            "price": 11.94,
+            "avg": 11.9526,
+            "volume": 484775
           },
           {
             "time": "10:42",
-            "price": 12.1,
-            "avg": 12.0706,
-            "volume": 547343
+            "price": 11.94,
+            "avg": 11.9525,
+            "volume": 485993
           },
           {
             "time": "10:43",
-            "price": 12.1,
-            "avg": 12.0709,
-            "volume": 553298
+            "price": 11.96,
+            "avg": 11.9525,
+            "volume": 488463
           },
           {
             "time": "10:44",
-            "price": 12.08,
-            "avg": 12.0711,
-            "volume": 561045
+            "price": 11.96,
+            "avg": 11.9527,
+            "volume": 494895
           },
           {
             "time": "10:45",
-            "price": 12.08,
-            "avg": 12.0712,
-            "volume": 568082
+            "price": 11.96,
+            "avg": 11.9527,
+            "volume": 497834
           },
           {
             "time": "10:46",
-            "price": 12.08,
-            "avg": 12.0712,
-            "volume": 571435
+            "price": 11.96,
+            "avg": 11.9527,
+            "volume": 501413
           },
           {
             "time": "10:47",
-            "price": 12.09,
-            "avg": 12.0714,
-            "volume": 577116
+            "price": 11.95,
+            "avg": 11.9527,
+            "volume": 502524
           },
           {
             "time": "10:48",
-            "price": 12.09,
-            "avg": 12.0715,
-            "volume": 579847
+            "price": 11.96,
+            "avg": 11.9528,
+            "volume": 507682
           },
           {
             "time": "10:49",
-            "price": 12.09,
-            "avg": 12.0717,
-            "volume": 585080
+            "price": 11.93,
+            "avg": 11.9527,
+            "volume": 520035
           },
           {
             "time": "10:50",
-            "price": 12.09,
-            "avg": 12.0718,
-            "volume": 590166
+            "price": 11.94,
+            "avg": 11.9526,
+            "volume": 521995
           },
           {
             "time": "10:51",
-            "price": 12.09,
-            "avg": 12.0719,
-            "volume": 596627
+            "price": 11.96,
+            "avg": 11.9526,
+            "volume": 523457
           },
           {
             "time": "10:52",
-            "price": 12.1,
-            "avg": 12.0722,
-            "volume": 606086
+            "price": 11.95,
+            "avg": 11.9526,
+            "volume": 524698
           },
           {
             "time": "10:53",
-            "price": 12.08,
-            "avg": 12.0724,
-            "volume": 611658
+            "price": 11.94,
+            "avg": 11.9526,
+            "volume": 526283
           },
           {
             "time": "10:54",
-            "price": 12.07,
-            "avg": 12.0724,
-            "volume": 616994
+            "price": 11.94,
+            "avg": 11.9526,
+            "volume": 527113
           },
           {
             "time": "10:55",
-            "price": 12.06,
-            "avg": 12.0724,
-            "volume": 621245
+            "price": 11.94,
+            "avg": 11.9525,
+            "volume": 529367
           },
           {
             "time": "10:56",
-            "price": 12.06,
-            "avg": 12.0724,
-            "volume": 624173
+            "price": 11.94,
+            "avg": 11.9525,
+            "volume": 530631
           },
           {
             "time": "10:57",
-            "price": 12.08,
-            "avg": 12.0724,
-            "volume": 628817
+            "price": 11.93,
+            "avg": 11.9524,
+            "volume": 532576
           },
           {
             "time": "10:58",
-            "price": 12.06,
-            "avg": 12.0723,
-            "volume": 636665
+            "price": 11.94,
+            "avg": 11.9523,
+            "volume": 536650
           },
           {
             "time": "10:59",
-            "price": 12.06,
-            "avg": 12.0722,
-            "volume": 640799
+            "price": 11.95,
+            "avg": 11.9523,
+            "volume": 537746
           },
           {
             "time": "11:00",
-            "price": 12.07,
-            "avg": 12.0721,
-            "volume": 646101
+            "price": 11.94,
+            "avg": 11.9523,
+            "volume": 539272
           },
           {
             "time": "11:01",
-            "price": 12.05,
-            "avg": 12.0719,
-            "volume": 653646
+            "price": 11.94,
+            "avg": 11.9522,
+            "volume": 541262
           },
           {
             "time": "11:02",
-            "price": 12.04,
-            "avg": 12.0716,
-            "volume": 658853
+            "price": 11.94,
+            "avg": 11.9522,
+            "volume": 544489
           },
           {
             "time": "11:03",
-            "price": 12.03,
-            "avg": 12.0713,
-            "volume": 666680
+            "price": 11.93,
+            "avg": 11.9521,
+            "volume": 547837
           },
           {
             "time": "11:04",
-            "price": 12.03,
-            "avg": 12.0707,
-            "volume": 676894
+            "price": 11.93,
+            "avg": 11.952,
+            "volume": 550651
           },
           {
             "time": "11:05",
-            "price": 12.03,
-            "avg": 12.0704,
-            "volume": 682116
+            "price": 11.93,
+            "avg": 11.9519,
+            "volume": 552860
           },
           {
             "time": "11:06",
-            "price": 12.04,
-            "avg": 12.0701,
-            "volume": 689911
+            "price": 11.93,
+            "avg": 11.9518,
+            "volume": 556216
           },
           {
             "time": "11:07",
-            "price": 12.04,
-            "avg": 12.0698,
-            "volume": 697683
+            "price": 11.93,
+            "avg": 11.9518,
+            "volume": 556874
           },
           {
             "time": "11:08",
-            "price": 12.04,
-            "avg": 12.0697,
-            "volume": 700764
+            "price": 11.94,
+            "avg": 11.9517,
+            "volume": 561201
           },
           {
             "time": "11:09",
-            "price": 12.05,
-            "avg": 12.0696,
-            "volume": 706167
+            "price": 11.94,
+            "avg": 11.9516,
+            "volume": 563001
           },
           {
             "time": "11:10",
-            "price": 12.05,
-            "avg": 12.0695,
-            "volume": 709330
+            "price": 11.95,
+            "avg": 11.9516,
+            "volume": 566884
           },
           {
             "time": "11:11",
-            "price": 12.05,
-            "avg": 12.0695,
-            "volume": 712960
+            "price": 11.94,
+            "avg": 11.9516,
+            "volume": 567966
           },
           {
             "time": "11:12",
-            "price": 12.07,
-            "avg": 12.0694,
-            "volume": 720522
+            "price": 11.93,
+            "avg": 11.9514,
+            "volume": 572739
           },
           {
             "time": "11:13",
-            "price": 12.07,
-            "avg": 12.0693,
-            "volume": 723832
+            "price": 11.93,
+            "avg": 11.9512,
+            "volume": 578545
           },
           {
             "time": "11:14",
-            "price": 12.07,
-            "avg": 12.0694,
-            "volume": 728280
+            "price": 11.94,
+            "avg": 11.9511,
+            "volume": 581953
           },
           {
             "time": "11:15",
-            "price": 12.08,
-            "avg": 12.0694,
-            "volume": 735411
+            "price": 11.94,
+            "avg": 11.9511,
+            "volume": 582281
           },
           {
             "time": "11:16",
-            "price": 12.09,
-            "avg": 12.0695,
-            "volume": 739405
+            "price": 11.94,
+            "avg": 11.9511,
+            "volume": 585690
           },
           {
             "time": "11:17",
-            "price": 12.08,
-            "avg": 12.0695,
-            "volume": 743224
+            "price": 11.94,
+            "avg": 11.9511,
+            "volume": 586287
           },
           {
             "time": "11:18",
-            "price": 12.09,
-            "avg": 12.0696,
-            "volume": 750316
+            "price": 11.94,
+            "avg": 11.951,
+            "volume": 587219
           },
           {
             "time": "11:19",
-            "price": 12.08,
-            "avg": 12.0697,
-            "volume": 757844
+            "price": 11.93,
+            "avg": 11.9508,
+            "volume": 593486
           },
           {
             "time": "11:20",
-            "price": 12.08,
-            "avg": 12.0698,
-            "volume": 761872
+            "price": 11.93,
+            "avg": 11.9508,
+            "volume": 594213
           },
           {
             "time": "11:21",
-            "price": 12.09,
-            "avg": 12.0698,
-            "volume": 767621
+            "price": 11.93,
+            "avg": 11.9507,
+            "volume": 596307
           },
           {
             "time": "11:22",
-            "price": 12.07,
-            "avg": 12.0699,
-            "volume": 770752
+            "price": 11.93,
+            "avg": 11.9506,
+            "volume": 598744
           },
           {
             "time": "11:23",
-            "price": 12.08,
-            "avg": 12.0699,
-            "volume": 776541
+            "price": 11.94,
+            "avg": 11.9506,
+            "volume": 599192
           },
           {
             "time": "11:24",
-            "price": 12.09,
-            "avg": 12.07,
-            "volume": 780445
+            "price": 11.93,
+            "avg": 11.9506,
+            "volume": 599815
           },
           {
             "time": "11:25",
-            "price": 12.08,
-            "avg": 12.0701,
-            "volume": 785003
+            "price": 11.94,
+            "avg": 11.9505,
+            "volume": 600754
           },
           {
             "time": "11:26",
-            "price": 12.08,
-            "avg": 12.0702,
-            "volume": 787819
+            "price": 11.95,
+            "avg": 11.9505,
+            "volume": 603419
           },
           {
             "time": "11:27",
-            "price": 12.08,
-            "avg": 12.0703,
-            "volume": 800994
+            "price": 11.95,
+            "avg": 11.9505,
+            "volume": 604740
           },
           {
             "time": "11:28",
-            "price": 12.09,
-            "avg": 12.0704,
-            "volume": 805485
+            "price": 11.95,
+            "avg": 11.9505,
+            "volume": 605800
           },
           {
             "time": "11:29",
-            "price": 12.07,
-            "avg": 12.0705,
-            "volume": 810765
+            "price": 11.94,
+            "avg": 11.9505,
+            "volume": 606784
           },
           {
             "time": "11:30",
-            "price": 12.07,
-            "avg": 12.0705,
-            "volume": 814795
+            "price": 11.94,
+            "avg": 11.9504,
+            "volume": 609083
           },
           {
             "time": "13:00",
-            "price": 12.07,
-            "avg": 12.0705,
-            "volume": 814795
+            "price": 11.94,
+            "avg": 11.9504,
+            "volume": 609083
           },
           {
             "time": "13:01",
-            "price": 12.07,
-            "avg": 12.0705,
-            "volume": 821158
+            "price": 11.96,
+            "avg": 11.9504,
+            "volume": 614725
           },
           {
             "time": "13:02",
-            "price": 12.09,
-            "avg": 12.0705,
-            "volume": 830409
+            "price": 11.95,
+            "avg": 11.9504,
+            "volume": 617307
           },
           {
             "time": "13:03",
-            "price": 12.09,
-            "avg": 12.0707,
-            "volume": 838010
+            "price": 11.95,
+            "avg": 11.9504,
+            "volume": 618816
           },
           {
             "time": "13:04",
-            "price": 12.11,
-            "avg": 12.0712,
-            "volume": 853356
+            "price": 11.95,
+            "avg": 11.9504,
+            "volume": 620198
           },
           {
             "time": "13:05",
-            "price": 12.09,
-            "avg": 12.0716,
-            "volume": 865106
+            "price": 11.94,
+            "avg": 11.9504,
+            "volume": 621697
           },
           {
             "time": "13:06",
-            "price": 12.08,
-            "avg": 12.0717,
-            "volume": 871069
+            "price": 11.95,
+            "avg": 11.9504,
+            "volume": 622393
           },
           {
             "time": "13:07",
-            "price": 12.08,
-            "avg": 12.0718,
-            "volume": 878781
+            "price": 11.95,
+            "avg": 11.9504,
+            "volume": 623201
           },
           {
             "time": "13:08",
-            "price": 12.07,
-            "avg": 12.0718,
-            "volume": 884491
+            "price": 11.96,
+            "avg": 11.9504,
+            "volume": 627104
           },
           {
             "time": "13:09",
-            "price": 12.09,
-            "avg": 12.0719,
-            "volume": 898707
+            "price": 11.95,
+            "avg": 11.9504,
+            "volume": 630118
           },
           {
             "time": "13:10",
-            "price": 12.09,
-            "avg": 12.072,
-            "volume": 902165
+            "price": 11.94,
+            "avg": 11.9503,
+            "volume": 634386
           },
           {
             "time": "13:11",
-            "price": 12.1,
-            "avg": 12.0722,
-            "volume": 908561
+            "price": 11.94,
+            "avg": 11.9502,
+            "volume": 638214
           },
           {
             "time": "13:12",
-            "price": 12.09,
-            "avg": 12.0724,
-            "volume": 917238
+            "price": 11.95,
+            "avg": 11.9502,
+            "volume": 639429
           },
           {
             "time": "13:13",
-            "price": 12.09,
-            "avg": 12.0725,
-            "volume": 924778
+            "price": 11.94,
+            "avg": 11.9502,
+            "volume": 640679
           },
           {
             "time": "13:14",
-            "price": 12.08,
-            "avg": 12.0726,
-            "volume": 933913
+            "price": 11.95,
+            "avg": 11.9502,
+            "volume": 641466
           },
           {
             "time": "13:15",
-            "price": 12.08,
-            "avg": 12.0726,
-            "volume": 937916
+            "price": 11.94,
+            "avg": 11.9502,
+            "volume": 642267
           },
           {
             "time": "13:16",
-            "price": 12.09,
-            "avg": 12.0727,
-            "volume": 944851
+            "price": 11.95,
+            "avg": 11.9502,
+            "volume": 643215
           },
           {
             "time": "13:17",
-            "price": 12.08,
-            "avg": 12.0727,
-            "volume": 948607
+            "price": 11.94,
+            "avg": 11.9502,
+            "volume": 644883
           },
           {
             "time": "13:18",
-            "price": 12.08,
-            "avg": 12.0728,
-            "volume": 954747
+            "price": 11.94,
+            "avg": 11.9502,
+            "volume": 645671
           },
           {
             "time": "13:19",
-            "price": 12.06,
-            "avg": 12.0728,
-            "volume": 963660
+            "price": 11.93,
+            "avg": 11.9501,
+            "volume": 650288
           },
           {
             "time": "13:20",
-            "price": 12.07,
-            "avg": 12.0727,
-            "volume": 971704
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 653111
           },
           {
             "time": "13:21",
-            "price": 12.06,
-            "avg": 12.0727,
-            "volume": 979448
+            "price": 11.95,
+            "avg": 11.95,
+            "volume": 653945
           },
           {
             "time": "13:22",
-            "price": 12.07,
-            "avg": 12.0727,
-            "volume": 984133
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 655857
           },
           {
             "time": "13:23",
-            "price": 12.06,
-            "avg": 12.0727,
-            "volume": 987320
+            "price": 11.95,
+            "avg": 11.95,
+            "volume": 663557
           },
           {
             "time": "13:24",
-            "price": 12.07,
-            "avg": 12.0726,
-            "volume": 993201
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 664332
           },
           {
             "time": "13:25",
-            "price": 12.06,
-            "avg": 12.0725,
-            "volume": 1000592
+            "price": 11.95,
+            "avg": 11.95,
+            "volume": 666978
           },
           {
             "time": "13:26",
-            "price": 12.07,
-            "avg": 12.0725,
-            "volume": 1004778
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 671319
           },
           {
             "time": "13:27",
-            "price": 12.07,
-            "avg": 12.0724,
-            "volume": 1018837
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 673797
           },
           {
             "time": "13:28",
-            "price": 12.1,
-            "avg": 12.0725,
-            "volume": 1026283
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 674664
           },
           {
             "time": "13:29",
-            "price": 12.09,
-            "avg": 12.0727,
-            "volume": 1033012
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 676101
           },
           {
             "time": "13:30",
-            "price": 12.1,
-            "avg": 12.0728,
-            "volume": 1037686
+            "price": 11.94,
+            "avg": 11.95,
+            "volume": 679893
           },
           {
             "time": "13:31",
-            "price": 12.1,
-            "avg": 12.073,
-            "volume": 1046869
+            "price": 11.93,
+            "avg": 11.9499,
+            "volume": 682538
           },
           {
             "time": "13:32",
-            "price": 12.09,
-            "avg": 12.0731,
-            "volume": 1051802
+            "price": 11.95,
+            "avg": 11.9499,
+            "volume": 687083
           },
           {
             "time": "13:33",
-            "price": 12.09,
-            "avg": 12.0732,
-            "volume": 1057722
+            "price": 11.94,
+            "avg": 11.9499,
+            "volume": 687988
           },
           {
             "time": "13:34",
-            "price": 12.09,
-            "avg": 12.0733,
-            "volume": 1062903
+            "price": 11.94,
+            "avg": 11.9499,
+            "volume": 689035
           },
           {
             "time": "13:35",
-            "price": 12.09,
-            "avg": 12.0734,
-            "volume": 1071857
+            "price": 11.95,
+            "avg": 11.9499,
+            "volume": 693470
           },
           {
             "time": "13:36",
-            "price": 12.09,
-            "avg": 12.0735,
-            "volume": 1075282
+            "price": 11.95,
+            "avg": 11.9499,
+            "volume": 697414
           },
           {
             "time": "13:37",
-            "price": 12.09,
-            "avg": 12.0736,
-            "volume": 1084525
+            "price": 11.95,
+            "avg": 11.9499,
+            "volume": 698817
           },
           {
             "time": "13:38",
-            "price": 12.09,
-            "avg": 12.0736,
-            "volume": 1090369
+            "price": 11.95,
+            "avg": 11.9499,
+            "volume": 699883
           },
           {
             "time": "13:39",
-            "price": 12.08,
-            "avg": 12.0737,
-            "volume": 1097162
+            "price": 11.95,
+            "avg": 11.9499,
+            "volume": 701149
           },
           {
             "time": "13:40",
-            "price": 12.07,
-            "avg": 12.0737,
-            "volume": 1104991
+            "price": 11.94,
+            "avg": 11.9499,
+            "volume": 703404
           },
           {
             "time": "13:41",
-            "price": 12.07,
-            "avg": 12.0737,
-            "volume": 1110152
+            "price": 11.94,
+            "avg": 11.9498,
+            "volume": 708049
           },
           {
             "time": "13:42",
-            "price": 12.07,
-            "avg": 12.0736,
-            "volume": 1120015
+            "price": 11.94,
+            "avg": 11.9498,
+            "volume": 709372
           },
           {
             "time": "13:43",
-            "price": 12.06,
-            "avg": 12.0736,
-            "volume": 1125572
+            "price": 11.95,
+            "avg": 11.9498,
+            "volume": 710294
           },
           {
             "time": "13:44",
-            "price": 12.06,
-            "avg": 12.0736,
-            "volume": 1128975
+            "price": 11.93,
+            "avg": 11.9497,
+            "volume": 715522
           },
           {
             "time": "13:45",
-            "price": 12.09,
-            "avg": 12.0736,
-            "volume": 1136787
+            "price": 11.92,
+            "avg": 11.9496,
+            "volume": 718443
           },
           {
             "time": "13:46",
-            "price": 12.08,
-            "avg": 12.0737,
-            "volume": 1145848
+            "price": 11.93,
+            "avg": 11.9496,
+            "volume": 719807
           },
           {
             "time": "13:47",
-            "price": 12.06,
-            "avg": 12.0736,
-            "volume": 1152820
+            "price": 11.93,
+            "avg": 11.9495,
+            "volume": 721218
           },
           {
             "time": "13:48",
-            "price": 12.06,
-            "avg": 12.0736,
-            "volume": 1158698
+            "price": 11.93,
+            "avg": 11.9495,
+            "volume": 722527
           },
           {
             "time": "13:49",
-            "price": 12.07,
-            "avg": 12.0735,
-            "volume": 1167903
+            "price": 11.93,
+            "avg": 11.9495,
+            "volume": 724211
           },
           {
             "time": "13:50",
-            "price": 12.07,
-            "avg": 12.0735,
-            "volume": 1175680
+            "price": 11.94,
+            "avg": 11.9494,
+            "volume": 727395
           },
           {
             "time": "13:51",
-            "price": 12.08,
-            "avg": 12.0736,
-            "volume": 1185577
+            "price": 11.94,
+            "avg": 11.9493,
+            "volume": 731567
           },
           {
             "time": "13:52",
-            "price": 12.08,
-            "avg": 12.0736,
-            "volume": 1188309
+            "price": 11.93,
+            "avg": 11.9493,
+            "volume": 732223
           },
           {
             "time": "13:53",
-            "price": 12.08,
-            "avg": 12.0736,
-            "volume": 1195374
+            "price": 11.93,
+            "avg": 11.9493,
+            "volume": 733234
           },
           {
             "time": "13:54",
-            "price": 12.08,
-            "avg": 12.0737,
-            "volume": 1200337
+            "price": 11.93,
+            "avg": 11.9492,
+            "volume": 737913
           },
           {
             "time": "13:55",
-            "price": 12.07,
-            "avg": 12.0737,
-            "volume": 1206909
+            "price": 11.93,
+            "avg": 11.9491,
+            "volume": 740417
           },
           {
             "time": "13:56",
-            "price": 12.08,
-            "avg": 12.0738,
-            "volume": 1216940
+            "price": 11.92,
+            "avg": 11.949,
+            "volume": 743161
           },
           {
             "time": "13:57",
-            "price": 12.09,
-            "avg": 12.0738,
-            "volume": 1221187
+            "price": 11.93,
+            "avg": 11.9489,
+            "volume": 745774
           },
           {
             "time": "13:58",
-            "price": 12.1,
-            "avg": 12.074,
-            "volume": 1229667
+            "price": 11.93,
+            "avg": 11.9489,
+            "volume": 748516
           },
           {
             "time": "13:59",
-            "price": 12.09,
-            "avg": 12.0741,
-            "volume": 1235802
+            "price": 11.93,
+            "avg": 11.9489,
+            "volume": 750460
           },
           {
             "time": "14:00",
-            "price": 12.09,
-            "avg": 12.0742,
-            "volume": 1240871
+            "price": 11.93,
+            "avg": 11.9488,
+            "volume": 752348
           },
           {
             "time": "14:01",
-            "price": 12.09,
-            "avg": 12.0742,
-            "volume": 1247392
+            "price": 11.94,
+            "avg": 11.9488,
+            "volume": 754207
           },
           {
             "time": "14:02",
-            "price": 12.09,
-            "avg": 12.0743,
-            "volume": 1252789
+            "price": 11.93,
+            "avg": 11.9488,
+            "volume": 754817
           },
           {
             "time": "14:03",
-            "price": 12.08,
-            "avg": 12.0743,
-            "volume": 1261928
+            "price": 11.94,
+            "avg": 11.9487,
+            "volume": 756112
           },
           {
             "time": "14:04",
-            "price": 12.08,
-            "avg": 12.0743,
-            "volume": 1269043
+            "price": 11.94,
+            "avg": 11.9487,
+            "volume": 757829
           },
           {
             "time": "14:05",
-            "price": 12.08,
-            "avg": 12.0744,
-            "volume": 1276566
+            "price": 11.94,
+            "avg": 11.9487,
+            "volume": 758890
           },
           {
             "time": "14:06",
-            "price": 12.07,
-            "avg": 12.0744,
-            "volume": 1281553
+            "price": 11.94,
+            "avg": 11.9486,
+            "volume": 761432
           },
           {
             "time": "14:07",
-            "price": 12.08,
-            "avg": 12.0744,
-            "volume": 1288848
+            "price": 11.94,
+            "avg": 11.9486,
+            "volume": 762859
           },
           {
             "time": "14:08",
-            "price": 12.08,
-            "avg": 12.0743,
-            "volume": 1296712
+            "price": 11.93,
+            "avg": 11.9486,
+            "volume": 763411
           },
           {
             "time": "14:09",
-            "price": 12.07,
-            "avg": 12.0743,
-            "volume": 1302226
+            "price": 11.95,
+            "avg": 11.9485,
+            "volume": 773232
           },
           {
             "time": "14:10",
-            "price": 12.06,
-            "avg": 12.0743,
-            "volume": 1308269
+            "price": 11.95,
+            "avg": 11.9485,
+            "volume": 774504
           },
           {
             "time": "14:11",
-            "price": 12.07,
-            "avg": 12.0743,
-            "volume": 1314168
+            "price": 11.95,
+            "avg": 11.9485,
+            "volume": 776053
           },
           {
             "time": "14:12",
-            "price": 12.07,
-            "avg": 12.0743,
-            "volume": 1320342
+            "price": 11.95,
+            "avg": 11.9485,
+            "volume": 787564
           },
           {
             "time": "14:13",
-            "price": 12.08,
-            "avg": 12.0743,
-            "volume": 1327522
+            "price": 11.95,
+            "avg": 11.9485,
+            "volume": 788438
           },
           {
             "time": "14:14",
-            "price": 12.08,
-            "avg": 12.0743,
-            "volume": 1334929
+            "price": 11.95,
+            "avg": 11.9485,
+            "volume": 791310
           },
           {
             "time": "14:15",
-            "price": 12.07,
-            "avg": 12.0743,
-            "volume": 1343135
+            "price": 11.96,
+            "avg": 11.9485,
+            "volume": 792696
           },
           {
             "time": "14:16",
-            "price": 12.06,
-            "avg": 12.0742,
-            "volume": 1352119
+            "price": 11.94,
+            "avg": 11.9485,
+            "volume": 796141
           },
           {
             "time": "14:17",
-            "price": 12.06,
-            "avg": 12.0741,
-            "volume": 1358244
+            "price": 11.94,
+            "avg": 11.9485,
+            "volume": 797257
           },
           {
             "time": "14:18",
-            "price": 12.07,
-            "avg": 12.074,
-            "volume": 1372608
+            "price": 11.95,
+            "avg": 11.9485,
+            "volume": 798711
           },
           {
             "time": "14:19",
-            "price": 12.07,
-            "avg": 12.074,
-            "volume": 1378758
+            "price": 11.94,
+            "avg": 11.9485,
+            "volume": 800396
           },
           {
             "time": "14:20",
-            "price": 12.06,
-            "avg": 12.0739,
-            "volume": 1386235
+            "price": 11.94,
+            "avg": 11.9485,
+            "volume": 804131
           },
           {
             "time": "14:21",
-            "price": 12.06,
-            "avg": 12.0739,
-            "volume": 1396629
+            "price": 11.94,
+            "avg": 11.9484,
+            "volume": 806344
           },
           {
             "time": "14:22",
-            "price": 12.06,
-            "avg": 12.0738,
-            "volume": 1404042
+            "price": 11.93,
+            "avg": 11.9484,
+            "volume": 810235
           },
           {
             "time": "14:23",
-            "price": 12.05,
-            "avg": 12.0736,
-            "volume": 1415988
+            "price": 11.94,
+            "avg": 11.9484,
+            "volume": 812239
           },
           {
             "time": "14:24",
-            "price": 12.04,
-            "avg": 12.0733,
-            "volume": 1428081
+            "price": 11.93,
+            "avg": 11.9484,
+            "volume": 813745
           },
           {
             "time": "14:25",
-            "price": 12.05,
-            "avg": 12.0732,
-            "volume": 1435283
+            "price": 11.94,
+            "avg": 11.9483,
+            "volume": 815472
           },
           {
             "time": "14:26",
-            "price": 12.05,
-            "avg": 12.073,
-            "volume": 1443278
+            "price": 11.94,
+            "avg": 11.9483,
+            "volume": 817032
           },
           {
             "time": "14:27",
-            "price": 12.04,
-            "avg": 12.0729,
-            "volume": 1449380
+            "price": 11.94,
+            "avg": 11.9482,
+            "volume": 823619
           },
           {
             "time": "14:28",
-            "price": 12.06,
-            "avg": 12.0728,
-            "volume": 1455952
+            "price": 11.94,
+            "avg": 11.9482,
+            "volume": 826968
           },
           {
             "time": "14:29",
-            "price": 12.05,
-            "avg": 12.0727,
-            "volume": 1463050
+            "price": 11.93,
+            "avg": 11.9482,
+            "volume": 829042
           },
           {
             "time": "14:30",
-            "price": 12.06,
-            "avg": 12.0725,
-            "volume": 1474600
+            "price": 11.95,
+            "avg": 11.9481,
+            "volume": 831978
           },
           {
             "time": "14:31",
-            "price": 12.05,
-            "avg": 12.0724,
-            "volume": 1481764
+            "price": 11.94,
+            "avg": 11.9481,
+            "volume": 834014
           },
           {
             "time": "14:32",
-            "price": 12.05,
-            "avg": 12.0723,
-            "volume": 1489132
+            "price": 11.94,
+            "avg": 11.9481,
+            "volume": 837622
           },
           {
             "time": "14:33",
-            "price": 12.04,
-            "avg": 12.0721,
-            "volume": 1499938
+            "price": 11.94,
+            "avg": 11.9481,
+            "volume": 838195
           },
           {
             "time": "14:34",
-            "price": 12.04,
-            "avg": 12.072,
-            "volume": 1505957
+            "price": 11.94,
+            "avg": 11.9481,
+            "volume": 842004
           },
           {
             "time": "14:35",
-            "price": 12.04,
-            "avg": 12.0718,
-            "volume": 1517128
+            "price": 11.94,
+            "avg": 11.948,
+            "volume": 846275
           },
           {
             "time": "14:36",
-            "price": 12.04,
-            "avg": 12.0716,
-            "volume": 1525610
+            "price": 11.93,
+            "avg": 11.948,
+            "volume": 847162
           },
           {
             "time": "14:37",
-            "price": 12.04,
-            "avg": 12.0715,
-            "volume": 1532135
+            "price": 11.93,
+            "avg": 11.948,
+            "volume": 848857
           },
           {
             "time": "14:38",
-            "price": 12.04,
-            "avg": 12.0713,
-            "volume": 1539736
+            "price": 11.94,
+            "avg": 11.9479,
+            "volume": 851914
           },
           {
             "time": "14:39",
-            "price": 12.04,
-            "avg": 12.071,
-            "volume": 1550137
+            "price": 11.94,
+            "avg": 11.9479,
+            "volume": 856037
           },
           {
             "time": "14:40",
-            "price": 12.03,
-            "avg": 12.0708,
-            "volume": 1560222
+            "price": 11.95,
+            "avg": 11.9479,
+            "volume": 858734
           },
           {
             "time": "14:41",
-            "price": 12.05,
-            "avg": 12.0706,
-            "volume": 1569524
+            "price": 11.95,
+            "avg": 11.9479,
+            "volume": 862503
           },
           {
             "time": "14:42",
-            "price": 12.03,
-            "avg": 12.0705,
-            "volume": 1578033
+            "price": 11.95,
+            "avg": 11.9478,
+            "volume": 867011
           },
           {
             "time": "14:43",
-            "price": 12.04,
-            "avg": 12.0703,
-            "volume": 1583375
+            "price": 11.94,
+            "avg": 11.9478,
+            "volume": 874104
           },
           {
             "time": "14:44",
-            "price": 12.02,
-            "avg": 12.07,
-            "volume": 1596372
+            "price": 11.94,
+            "avg": 11.9477,
+            "volume": 878655
           },
           {
             "time": "14:45",
-            "price": 12.03,
-            "avg": 12.0697,
-            "volume": 1607973
+            "price": 11.93,
+            "avg": 11.9476,
+            "volume": 884131
           },
           {
             "time": "14:46",
-            "price": 12.03,
-            "avg": 12.0694,
-            "volume": 1620055
+            "price": 11.93,
+            "avg": 11.9474,
+            "volume": 893115
           },
           {
             "time": "14:47",
-            "price": 12.03,
-            "avg": 12.0693,
-            "volume": 1624219
+            "price": 11.92,
+            "avg": 11.9472,
+            "volume": 901019
           },
           {
             "time": "14:48",
-            "price": 12.03,
-            "avg": 12.069,
-            "volume": 1637616
+            "price": 11.92,
+            "avg": 11.947,
+            "volume": 908642
           },
           {
             "time": "14:49",
-            "price": 12.04,
-            "avg": 12.0689,
-            "volume": 1644162
+            "price": 11.91,
+            "avg": 11.9465,
+            "volume": 924209
           },
           {
             "time": "14:50",
-            "price": 12.05,
-            "avg": 12.0688,
-            "volume": 1649411
+            "price": 11.92,
+            "avg": 11.9463,
+            "volume": 928254
           },
           {
             "time": "14:51",
-            "price": 12.04,
-            "avg": 12.0687,
-            "volume": 1656784
+            "price": 11.91,
+            "avg": 11.9462,
+            "volume": 931575
           },
           {
             "time": "14:52",
-            "price": 12.04,
-            "avg": 12.0686,
-            "volume": 1663973
+            "price": 11.92,
+            "avg": 11.9461,
+            "volume": 935794
           },
           {
             "time": "14:53",
-            "price": 12.04,
-            "avg": 12.0685,
-            "volume": 1671498
+            "price": 11.91,
+            "avg": 11.946,
+            "volume": 939286
           },
           {
             "time": "14:54",
-            "price": 12.04,
-            "avg": 12.0684,
-            "volume": 1675668
+            "price": 11.92,
+            "avg": 11.9458,
+            "volume": 944067
           },
           {
             "time": "14:55",
-            "price": 12.05,
-            "avg": 12.0683,
-            "volume": 1684793
+            "price": 11.92,
+            "avg": 11.9457,
+            "volume": 949086
           },
           {
             "time": "14:56",
-            "price": 12.04,
-            "avg": 12.0681,
-            "volume": 1694903
+            "price": 11.91,
+            "avg": 11.9455,
+            "volume": 952997
           },
           {
             "time": "14:57",
-            "price": 12.03,
-            "avg": 12.0681,
-            "volume": 1700264
+            "price": 11.92,
+            "avg": 11.9454,
+            "volume": 957189
           },
           {
             "time": "14:58",
-            "price": 12.04,
-            "avg": 12.0681,
-            "volume": 1700278
+            "price": 11.92,
+            "avg": 11.9454,
+            "volume": 957279
           },
           {
             "time": "14:59",
-            "price": 12.04,
-            "avg": 12.0681,
-            "volume": 1700278
+            "price": 11.92,
+            "avg": 11.9454,
+            "volume": 957279
           },
           {
             "time": "15:00",
-            "price": 12.1,
-            "avg": 12.069,
-            "volume": 1750039
+            "price": 11.91,
+            "avg": 11.9449,
+            "volume": 970232
           }
         ],
         "source": "腾讯证券分时",
         "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/minute/query?code=sz000001",
-        "note": "历史分时，非今日行情。北京时间，仅含常规时段，不含盘后交易。成交量为累计手，均价按累计成交额和成交量推算。"
+        "note": "仅展示上次行情，注意报价时间。北京时间，仅含常规时段，不含盘后交易。成交量为累计手，均价按累计成交额和成交量推算。"
       },
       "benchmark": {
         "status": "ok",
         "name": "深证成指",
         "code": "sz399001",
-        "asOf": "2026-12-11",
-        "last": 10684.36,
-        "changePct": -1.03,
+        "asOf": "2026-12-15",
+        "last": 10771.87,
+        "changePct": 0.21,
         "source": "腾讯证券指数日线",
         "sourceUrl": "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz399001,day,,,65,qfq",
         "note": "最近可用收盘及较前收盘涨跌幅，不代表实时行情或全市场涨跌家数。"
