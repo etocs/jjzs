@@ -1,13 +1,9 @@
 {
   "fund:110022": {
-    "collectedAt": "2026-12-15T10:20:59.857Z",
+    "collectedAt": "2026-12-16T06:08:10.028Z",
     "market": {
       "name": "易方达消费行业股票A",
       "points": [
-        {
-          "date": "2026-04-21",
-          "close": 3.141
-        },
         {
           "date": "2026-04-22",
           "close": 3.132
@@ -643,19 +639,30 @@
         {
           "date": "2026-12-14",
           "close": 3.128
+        },
+        {
+          "date": "2026-12-15",
+          "close": 3.126
         }
       ],
       "source": "天天基金",
       "sourceUrl": "https://fund.eastmoney.com/110022.html",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "priceKind": "单位净值"
     },
     "evidence": {
       "items": [
         {
-          "title": "这经理该用用心了！",
-          "date": "2026-12-15",
-          "url": "https://guba.eastmoney.com/news,of110022,1810121880.html",
+          "title": "都快到年了还是这么惨，能不能有点起色",
+          "date": "2026-12-16",
+          "url": "https://guba.eastmoney.com/news,of110022,1810288325.html",
+          "source": "天天基金 · 基金吧动态",
+          "kind": "comment"
+        },
+        {
+          "title": "消费最近挺给力的，跌了也是机会吧",
+          "date": "2026-12-16",
+          "url": "https://guba.eastmoney.com/news,of110022,1810472157.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
         },
@@ -667,16 +674,9 @@
           "kind": "comment"
         },
         {
-          "title": "半导体设备板块异动拉升，直接带动科创50走强，盘中涨超1%。我的019768今天",
+          "title": "【12.15快讯】消费税征收环节后移零售端",
           "date": "2026-12-15",
-          "url": "https://guba.eastmoney.com/news,of110022,1810022848.html",
-          "source": "天天基金 · 基金吧动态",
-          "kind": "comment"
-        },
-        {
-          "title": "算力链条里光模块热度一直在线，科技动力深耕光通信，精选产业链个股，继续看好。",
-          "date": "2026-12-15",
-          "url": "https://guba.eastmoney.com/news,of110022,1809912566.html",
+          "url": "https://guba.eastmoney.com/news,of110022,1810175120.html",
           "source": "天天基金 · 基金吧动态",
           "kind": "comment"
         }
@@ -709,14 +709,10 @@
     }
   },
   "fund:000001": {
-    "collectedAt": "2026-12-15T10:20:59.857Z",
+    "collectedAt": "2026-12-16T06:08:10.028Z",
     "market": {
       "name": "华夏成长混合",
       "points": [
-        {
-          "date": "2026-04-21",
-          "close": 1.121
-        },
         {
           "date": "2026-04-22",
           "close": 1.139
@@ -1352,11 +1348,15 @@
         {
           "date": "2026-12-14",
           "close": 1.027
+        },
+        {
+          "date": "2026-12-15",
+          "close": 1.042
         }
       ],
       "source": "天天基金",
       "sourceUrl": "https://fund.eastmoney.com/000001.html",
-      "asOf": "2026-12-14",
+      "asOf": "2026-12-15",
       "priceKind": "单位净值"
     },
     "evidence": {
@@ -1418,7 +1418,7 @@
     }
   },
   "stock:600519": {
-    "collectedAt": "2026-12-15T10:20:59.857Z",
+    "collectedAt": "2026-12-16T06:08:10.028Z",
     "market": {
       "name": "贵州茅台",
       "points": [
@@ -2711,10 +2711,31 @@
     "evidence": {
       "items": [
         {
-          "title": "贵州茅台独守千元股阵营，为何A股高价股难逃“茅台魔咒”？",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0RU5rbEV6aE10RGVPelZTSG9LZzhTNEVZV0NTMHNLdm42MUZYOExxQ19qYzJvM283T0MwdEdlYjBBMDN0d2czdEdfVkNTM3M1WTlfVUwybXNqSVpQbjZISzlvb1NGNGZCbkFEQUE2NEFBUQ?oc=5",
-          "date": "2026-12-15",
-          "source": "ThePaper.cn",
+          "title": "贵州茅台 厚植责任底色 共创美好未来",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBCc2k4X0JaUXVJekRiVUpHdzJjdUs3ejQzMnI2NTJlZkxGaHZfSmtzMy1yQjRaQnpmaDdmeFh2ZkpvanYyeVgtR19RMmJqWGhaM1dvbGdrYmZPSWYzT1J0T0ltVDVwd1l6dDF6S2NNYmdjR2R3S1pDWk5zdVZlSDg?oc=5",
+          "date": "2026-12-16",
+          "source": "人民日报",
+          "kind": "news"
+        },
+        {
+          "title": "贵州茅台：12月15日融资买入5.63亿元，融资融券余额149.38亿元",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPc3JJZ1NMSVB5T01WVkpKcGN0Yk9hSWlOMjZodVJGNHdwVnVHNE5yQjlXWjVJc1FWa2k2dFREc2lSOUo3ZGFQZlN1WmxWTW15VkR2MWtUNWdtNlRMcHhIM2VkNzdXaTFuNTJKRndwQjFUSy16WTg2VWZacndfbXhVdGVsbnNocGVr?oc=5",
+          "date": "2026-12-16",
+          "source": "Sohu",
+          "kind": "news"
+        },
+        {
+          "title": "寒武纪收盘跌破1000元，A股千元股仅剩贵州茅台",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5KVHZ2TDJjcmNRSkF3SUZzZ1pSenk5cVhXcGNzYVN5bDNUanAtZVMtTEFxamVfdjZZSWtvWkxuY1dzYng1SVRPWFh0cXp6TXRZREFONnpNdE15QmNhS3paal9McXFteUFWT2hjUU5ybUhXUQ?oc=5",
+          "date": "2026-12-16",
+          "source": "新浪网",
+          "kind": "news"
+        },
+        {
+          "title": "两个月市值蒸发2.9 万亿美元，英伟达从达哥变达弟|贵州茅台|英伟达|总市值|北美链_新浪新闻",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9Oc3dXVUtGa1FVZGFRaVhOZUhNSkNKZVZRN3ZwV0I0dGlkTmhIR1ZULUxMekUtQUJZb0hhWUdsdUpSWmRZX1FYVThhc1dMRmJkMDkzMWw5aWVJSVAySmhQbkpPQQ?oc=5",
+          "date": "2026-12-16",
+          "source": "手机新浪网",
           "kind": "news"
         },
         {
@@ -2725,24 +2746,10 @@
           "kind": "news"
         },
         {
-          "title": "贵州茅台捐赠1000万元支援甘肃会宁抗震救灾工作",
-          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBGNEZjRkF2XzgydFBxZllreTUwajhCQ28tREx0Zkd0c1cxX2V6RnFaXzBVY2FyeklycjZDQmVYdG5hRzlOTHA0Q3RqZjQyRmczUENCSURWS2NFczJnZ0ZHbjJULXk?oc=5",
-          "date": "2026-12-15",
-          "source": "新京报",
-          "kind": "news"
-        },
-        {
           "title": "A股“股王”贵州茅台，股价再创年内新高",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCcXNZUXBnNXp6YTByUzMtbWNoQy1WZE0wZkVYRFFmWjBSajFnRG1pN0R5ZW5uQkZ1S0hRVG12QktvWTRqZWszLWV1X1NFUDE4bWpLTmNGTFpPYmM1?oc=5",
           "date": "2026-12-15",
           "source": "网易新闻客户端",
-          "kind": "news"
-        },
-        {
-          "title": "A股股王“贵州茅台”再创年内新高",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUU1nYjhpS3B6WHhSbmxTRG5TcGo4cmNxRklJRlVTV2lhLVE3Q0pNUkJoa2V6Z0xfVWRIbWpiRDVNbE9SUnBUc3BNTjdiMEFsZlI2OVlua0N5SkM1eGxJM1JxMXRLRDQtTXpEX21BODFNcThJeG1pSW9MaGNwV0R2OXNLQzYwaVNKU3JtXw?oc=5",
-          "date": "2026-12-15",
-          "source": "Sohu",
           "kind": "news"
         },
         {
@@ -4282,7 +4289,7 @@
     }
   },
   "stock:000001": {
-    "collectedAt": "2026-12-15T10:20:59.857Z",
+    "collectedAt": "2026-12-16T06:08:10.028Z",
     "market": {
       "name": "平安银行",
       "points": [
@@ -5575,10 +5582,31 @@
     "evidence": {
       "items": [
         {
+          "title": "看懂产业，才等得到“窗口”：平安银行服务新质生产力一线调研",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQektkTngzaWNNamJ3X0lRdzlTeWl5TkZlWGVHUTM5NlhvOV85S2hRMjh5dzc4M2J3MDVrcTNyR2NqYlNPd19ua2RxZnYtMjJtSEFqSjhJazVjMU9TdlpGY25LYzVSeUgtdXJINlRIaUdWQy1kSDlFNjVkSHFleEhTOExLT25sUFAx?oc=5",
+          "date": "2026-12-16",
+          "source": "Sohu",
+          "kind": "news"
+        },
+        {
           "title": "平安银行荣获3项金融科技创新与应用奖，以“AI原生”重构运营底座，让服务省心、省时、更省钱",
           "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMU1VIeUVFNUdSZVlISFBWOERLRWZqdThrTTd1bUR1VDFRUWx0NWNhN056VG1KcWNtYWxFbk1PUU04cTBSZ3JjZGJ2cnFOdUdleTZpamtGMkEyYVFjNk5qSm56amptTTRvTVpuYWtMVDcxNE54b2c?oc=5",
           "date": "2026-12-15",
           "source": "新浪新闻_手机新浪网",
+          "kind": "news"
+        },
+        {
+          "title": "平安银行携手上海证券报举办安徽上市公司高管交流会",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQQm9hNXpCV1BRT29wTVJWSXJqSXdVdm5na18xZ29TeHoyUkxNM2tPTVZVZ3VlR2JjdElpUmIyQ05kQWpBLTBhRHlTSDk2TVc1LVR6OWUwc1F3RTJZMlZtOGRNMHRjX0R1azVxSnZVb0VicnVkQ29MWlZTVlZucllCY3BNbDBIWGkwMkY0bw?oc=5",
+          "date": "2026-12-15",
+          "source": "Sohu",
+          "kind": "news"
+        },
+        {
+          "title": "股票行情快报：平安银行（000001）12月15日主力资金净买入6814.83万元_主力研究",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5DNW9MbUxobkVhbng0a0NTQ2NqZGtMSk5GYTBxZy1WODF5Y0Z6d2JfVGxocXJGelZaQ1NzbDBybzNtYmd3NXptenZkamJId1J4OEdqM0U1eWZxT1hFRWlSN2pn?oc=5",
+          "date": "2026-12-15",
+          "source": "证券之星",
           "kind": "news"
         },
         {
@@ -5600,27 +5628,6 @@
           "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ETVBuSktoaWJwREQ2XzQzY2JmME5hVzJXQ3hHSmo4ZHR5OFd6U2tQYmdsM3JfVGFFdHhMd1VNMEJGNWVKYy1OSUpXcjgyVFBUWExuclJMR2NvTXVJNHdOR3JzMA?oc=5",
           "date": "2026-12-14",
           "source": "东方财富网",
-          "kind": "news"
-        },
-        {
-          "title": "平安银行(000001):投资者活动关系记录表",
-          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRTEd3enl3SG9HdGZ4d0F2NW9CSk9hZGIxMFZnWDRETFB6YlgzYk5ROE1yWW9IV3hDS0JLcUVCVWswSzBVd1BDemxzLWpUcjV3VUxqcC13?oc=5",
-          "date": "2026-12-14",
-          "source": "中财网",
-          "kind": "news"
-        },
-        {
-          "title": "行业首家！平安银行信用卡斩获国家级数据安全双认证，守护用卡安全",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5ybFVIM19kMm5UTGpmb0p1dU80aldVRzN0MU54aVp2RXcwNENUNWMxMTNTNVRkX1JPM2NnTVBRVGJPcEdzYjZIRmlBTDVsbXFmNkNCanJGTFk?oc=5",
-          "date": "2026-12-14",
-          "source": "Jiemian.com",
-          "kind": "news"
-        },
-        {
-          "title": "股市必读：12月11日平安银行现1668.11万元大宗交易",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNNEtkN3ZrY1lvWWlZOUNudXVfMk9qdE9hWUJiNUlSNWpEaGRRTGtrSWVmY2FmS1h0WFJqRWIxOWlpWUpLVll2Y2xhUWlBSzkyczVVUjhoSHBXSUpWRE9WaDdHaGZoTHA2VXVtSTJES3FNYjlHSFY4RkRQRG8zbUVEWEVzaWo1R290?oc=5",
-          "date": "2026-12-14",
-          "source": "Sohu",
           "kind": "news"
         },
         {
