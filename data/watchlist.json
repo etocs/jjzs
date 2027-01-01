@@ -709,7 +709,7 @@
     }
   },
   "fund:000001": {
-    "collectedAt": "2026-12-31T20:15:02.547Z",
+    "collectedAt": "2027-01-01T20:31:30.639Z",
     "market": {
       "name": "华夏成长混合",
       "points": [
@@ -1362,6 +1362,13 @@
     "evidence": {
       "items": [
         {
+          "title": "本基金26年表现太差劲，经理应反思，基民是血汗钱！",
+          "date": "2027-01-01",
+          "url": "https://guba.eastmoney.com/news,of000001,1817584686.html",
+          "source": "天天基金 · 基金吧动态",
+          "kind": "comment"
+        },
+        {
           "title": "华夏成长证券投资基金(华夏成长混合A)基金产品资料概要更新(2026-12-31)",
           "date": "2026-12-31",
           "url": "https://guba.eastmoney.com/news,of000001,1817537483.html",
@@ -1379,13 +1386,6 @@
           "title": "华夏成长证券投资基金恢复大额申购(含定期定额申购)及转换转入业务的公告",
           "date": "2026-12-31",
           "url": "https://guba.eastmoney.com/news,of000001,1817226811.html",
-          "source": "天天基金 · 公告动态",
-          "kind": "announcement"
-        },
-        {
-          "title": "华夏成长证券投资基金(华夏成长混合B)基金产品资料概要更新(2026-12-31)",
-          "date": "2026-12-31",
-          "url": "https://guba.eastmoney.com/news,of000001,1817130480.html",
           "source": "天天基金 · 公告动态",
           "kind": "announcement"
         }
@@ -1413,12 +1413,12 @@
       "warnings": [
         "未获取到近 30 天相关公开新闻标题",
         "公众号仅提供检索入口，未纳入本次复盘",
-        "未取到近期基金吧评论标题，仅提供讨论入口"
+        "基金吧为未核实观点，日期按列表动态时间，不作交易依据"
       ]
     }
   },
   "stock:600519": {
-    "collectedAt": "2026-12-31T20:15:02.547Z",
+    "collectedAt": "2027-01-01T20:31:30.639Z",
     "market": {
       "name": "贵州茅台",
       "points": [
@@ -2725,48 +2725,6 @@
           "kind": "announcement"
         },
         {
-          "title": "贵州茅台：2027年度日常关联交易预计不超39.39亿元",
-          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFB0cHlxVUZjSjV2WjlOTmx1aGZ5MmR0YThqSDU3QXQxTGJwcnJMY3ZfYzN1WEJzOFpGOTFscVpORHg4SkVrSGIwemRuRQ?oc=5",
-          "date": "2026-12-31",
-          "source": "新浪网",
-          "kind": "news"
-        },
-        {
-          "title": "贵州茅台最新公告：2027年度与控股股东等关联方预计开展不超39.39亿元日常关联交易",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNX2tjQmFMaFEtVlF6dWU2dktPMkFvelhnTFBKX2VXSDVROHRFajVuY3J3YmxjNkFCbGlCY003SUtOb21QMlNiZmk4dnhraDJkV3FYd0lhWjA4dUhMcUJVellIZnpSRFBORkd0dTdhZDl5R255TkZ3NDdBUVliQ2tWRFl1UkRIYmxO?oc=5",
-          "date": "2026-12-31",
-          "source": "搜狐网",
-          "kind": "news"
-        },
-        {
-          "title": "贵州茅台：融资净买入9116.33万元，融资余额142.99亿元",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1DS3dvRnZSelF0bF81N0ZlUEdBekpCbmJVZ3paNlFOUGZEZDdCQlMwcGpNS3hlLUEydnZFU1MtU0NsbFlyWU52RVEtUG0tRUs3b1FkMUYtQWljWkdUWVJNM1U5Y3VnZw?oc=5",
-          "date": "2026-12-31",
-          "source": "东方财富",
-          "kind": "news"
-        },
-        {
-          "title": "把三羊开泰装进瓶里，羊茅明日开启预售，预约数量有调整|贵州茅台酒|i 茅台|羊茅_新浪新闻",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE10TlUxNS1kRGhGSlZRR1FzdE1jQnQxN1VpdVQzaG9iekJDWTd4cUVYZDNBRElHYTNrY294QzRrclphV0U4VjhKWGl3QnZpbmxKVXNXRXc1Z1N2WklKRWpLbGMtcw?oc=5",
-          "date": "2026-12-31",
-          "source": "新浪网",
-          "kind": "news"
-        },
-        {
-          "title": "收官日，创3个月新高！贵州茅台榜一坐镇，红利质量ETF招商（159209）上演深V反转！",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSlJiTGdGaGV0VThIbnkyRWRFVUFOUzloajRoTW80ME52N25WRnZLSUZRRTM4UHhRS0wycGFHWldSX3J4ZmNBSWJQM0o4SjZBeEJNZ2V6ZTZDWEVSRnVLMUxZZ0dIUFhqd2xUTlhmWHV5MVlEUmcydnVIN1FOWXBEajhBSFNnMmJSVUxVZQ?oc=5",
-          "date": "2026-12-31",
-          "source": "21财经",
-          "kind": "news"
-        },
-        {
-          "title": "贵州茅台12月31日大宗交易成交517.44万元",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1zeEFNa19PQmtpTWFEQjRiVTBMbm1yMnVrU3VKeXFoUnRsUGtma0MxWmZYN2NxdXVmWHFRSjdrYzVfSmNZTEgxNFJONWpWMU83VTdWSm9JdG9KU3FmUnF4QVRn?oc=5",
-          "date": "2026-12-31",
-          "source": "证券之星",
-          "kind": "news"
-        },
-        {
           "title": "贵州茅台:贵州茅台2026年中期权益分派实施公告",
           "date": "2026-12-12",
           "url": "https://data.eastmoney.com/notices/detail/600519/AN202612111832628858.html",
@@ -2795,6 +2753,7 @@
         }
       ],
       "warnings": [
+        "未获取到近 30 天相关公开新闻标题",
         "公众号仅提供检索入口，未纳入本次复盘"
       ]
     },
@@ -4289,7 +4248,7 @@
     }
   },
   "stock:000001": {
-    "collectedAt": "2026-12-31T20:15:02.547Z",
+    "collectedAt": "2027-01-01T20:31:30.639Z",
     "market": {
       "name": "平安银行",
       "points": [
@@ -5582,10 +5541,10 @@
     "evidence": {
       "items": [
         {
-          "title": "平安银行泉州分行被罚190万元，涉置换他行贷款不审慎等",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE94dGEyV0YyN2hMdzl3dEs0U3BfbUoyZm0wZXJCZmNlWkUwcVR4Zno5U3hRRFFZb242WTN2VDJldDRqcEw1bFVNeXhHSFNOSy1uTkE?oc=5",
-          "date": "2026-12-31",
-          "source": "大河财立方",
+          "title": "平安银行员工“回迁”风波，员工权益如何保障？",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5QQTRQa3JhVXJLa1Z5RUNobnp1bEpaTVQ1bC03T2lqZ0lKQ2VmYllDX29WZWVhaFlpVzRDYlgwaFc0OS04T25DNDB5ajhfU0Y4MkNqTVdDbmdGRGYxOUk1RkNseWs3czQ?oc=5",
+          "date": "2027-01-01",
+          "source": "房天下",
           "kind": "news"
         },
         {
@@ -5593,6 +5552,13 @@
           "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9aMXZFWUhxaWxuTUsxVkZ1QzlPY1ZZUm9jZ3JuRDcwTnB1WXpGNlFPVWJjb3BFQzNZSkFXZndIMndsWkg2Q3RMM1VCQXpXZDBYWnZxMDU0VFJfM3ZzT0UyOQ?oc=5",
           "date": "2026-12-31",
           "source": "同花顺财经",
+          "kind": "news"
+        },
+        {
+          "title": "平安银行泉州分行被罚190万元，涉置换他行贷款不审慎等",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE94dGEyV0YyN2hMdzl3dEs0U3BfbUoyZm0wZXJCZmNlWkUwcVR4Zno5U3hRRFFZb242WTN2VDJldDRqcEw1bFVNeXhHSFNOSy1uTkE?oc=5",
+          "date": "2026-12-31",
+          "source": "大河财立方",
           "kind": "news"
         },
         {
@@ -5605,13 +5571,6 @@
         {
           "title": "平安银行（000001）12月30日主力资金净卖出5882.08万元_主力研究",
           "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1PSFlmVkNubmFVZlY0OUFJWG9aYnVrWWtNZ0xUOXRqU080dHFZbXNBREJLTXB2SGdtTjJXR2xScE1MbF9WTlNPZmxwd1NaMmxkWU5pQzlGc3pZLVVFTlczbk1R?oc=5",
-          "date": "2026-12-31",
-          "source": "证券之星",
-          "kind": "news"
-        },
-        {
-          "title": "12月30日红利低波ETF易方达基金份额减少200万份，重仓股南京银行、上海银行、平安银行_基金提醒_雷达",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9laUlPWTY2R1dlaENDXzIzdzZtVktxamphSHI4aC1pOE1ObVk1ZHVJVEM1ZUpBWjlxR3JRTjV6SjFTeVdrcEgwVVRud1lsSTRrOXN1OGo1TDhvR1c3U0lOT3NR?oc=5",
           "date": "2026-12-31",
           "source": "证券之星",
           "kind": "news"
